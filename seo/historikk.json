@@ -2169,6 +2169,83 @@
           "friksjon": null
         }
       ]
+    },
+    {
+      "dato": "2026-11-30T06:18:26.545Z",
+      "sider": [
+        {
+          "navn": "Oppskalert",
+          "klikk": 40,
+          "visninger": 22148,
+          "posisjon": 32.4,
+          "ga4Okter": null,
+          "clarityOkter": null,
+          "friksjon": null
+        },
+        {
+          "navn": "Appstart",
+          "klikk": 13,
+          "visninger": 2528,
+          "posisjon": 32.3,
+          "ga4Okter": null,
+          "clarityOkter": null,
+          "friksjon": null
+        },
+        {
+          "navn": "Katrin Brubakk",
+          "klikk": 13,
+          "visninger": 255,
+          "posisjon": 5.1,
+          "ga4Okter": null,
+          "clarityOkter": null,
+          "friksjon": null
+        },
+        {
+          "navn": "Samtaleverkstedet",
+          "klikk": 37,
+          "visninger": 555,
+          "posisjon": 5.8,
+          "ga4Okter": null,
+          "clarityOkter": null,
+          "friksjon": null
+        },
+        {
+          "navn": "Steinar Husby",
+          "klikk": 39,
+          "visninger": 368,
+          "posisjon": 2.9,
+          "ga4Okter": null,
+          "clarityOkter": null,
+          "friksjon": null
+        },
+        {
+          "navn": "Progressive Diplomacy",
+          "klikk": 17,
+          "visninger": 194,
+          "posisjon": 5.2,
+          "ga4Okter": null,
+          "clarityOkter": null,
+          "friksjon": null
+        },
+        {
+          "navn": "Melanie Dahl",
+          "klikk": 18,
+          "visninger": 204,
+          "posisjon": 4.3,
+          "ga4Okter": null,
+          "clarityOkter": null,
+          "friksjon": null
+        },
+        {
+          "navn": "AVRO",
+          "klikk": 33,
+          "visninger": 8255,
+          "posisjon": 28.3,
+          "ga4Okter": null,
+          "clarityOkter": null,
+          "friksjon": null
+        }
+      ]
     }
   ]
 }
