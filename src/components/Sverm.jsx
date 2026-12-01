@@ -1,9 +1,10 @@
 import { useEffect, useRef } from 'react';
-import { PilOpp, Sok } from './Ikon';
+import { Penn, PilOpp, Sok, Telefon } from './Ikon';
 
-/* Svermen rundt overskriften i heroen (1.12.2026). Åtte ting som svever
-   rundt teksten: tre kundesider, et søketreff, en henvendelse, søyler og
-   to ikoner. Når siden lastes skyter de ut fra midten som fargede prikker
+/* Svermen rundt overskriften i heroen (1.12.2026). Elleve ting som svever
+   rundt teksten: tre kundesider, et søketreff, en henvendelse, søyler,
+   fire ikoner og en prikk. Kundesidene er valgt så ingen farge tar over:
+   en blå, en grå og en lilla flis. Når siden lastes skyter de ut fra midten som fargede prikker
    og vokser til full størrelse. Det er ordet «oppskalert» vist som
    bevegelse: noe lite som blir stort.
 
@@ -52,7 +53,7 @@ const Sverm = () => {
 
   return (
     <div ref={ref} className="sverm" aria-hidden="true">
-      <div className="sverm-ting sverm-side-a"><div className="sverm-kropp sverm-bilde">{bilde('melanie-dahl-mobil', 2 / 3)}</div></div>
+      <div className="sverm-ting sverm-side-a"><div className="sverm-kropp sverm-bilde">{bilde('kolflaath-mobil', 2 / 3)}</div></div>
       <div className="sverm-ting sverm-sok"><div className="sverm-kropp sverm-ikon"><Sok /></div></div>
       <div className="sverm-ting sverm-treff">
         <div className="sverm-kropp sverm-kort">
@@ -62,11 +63,13 @@ const Sverm = () => {
         </div>
       </div>
       <div className="sverm-ting sverm-pil"><div className="sverm-kropp sverm-ikon"><PilOpp /></div></div>
+      <div className="sverm-ting sverm-ring"><div className="sverm-kropp sverm-ikon"><Telefon /></div></div>
       <div className="sverm-ting sverm-prikk"><div className="sverm-kropp" /></div>
-      <div className="sverm-ting sverm-side-b"><div className="sverm-kropp sverm-bilde">{bilde('woxen-hage-pc', 1)}</div></div>
+      <div className="sverm-ting sverm-side-b"><div className="sverm-kropp sverm-bilde">{bilde('progressive-diplomacy-pc', 1)}</div></div>
       <div className="sverm-ting sverm-soyler"><div className="sverm-kropp"><i /><i /><i /></div></div>
       <div className="sverm-ting sverm-ny"><div className="sverm-kropp sverm-kort"><i /> Ny henvendelse</div></div>
-      <div className="sverm-ting sverm-side-c"><div className="sverm-kropp sverm-bilde">{bilde('prana-yoga-mobil', 2 / 3)}</div></div>
+      <div className="sverm-ting sverm-penn"><div className="sverm-kropp sverm-ikon"><Penn /></div></div>
+      <div className="sverm-ting sverm-side-c"><div className="sverm-kropp sverm-bilde">{bilde('steinar-husby-mobil', 2 / 3)}</div></div>
     </div>
   );
 };

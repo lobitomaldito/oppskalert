@@ -139,9 +139,8 @@ oppskalert.no.
 - **Én farge per seksjon, ett farget ord per overskrift.** Seksjonen velger
   farge med `.farge-<navn>`, båndet med `.band`, ordet med `.ord-farge`.
   Uten klasse faller alt tilbake på oransje, som er hjemmefargen.
-- **Alle seks møtes bare i punktumet:** i ordmerket (`Layout.jsx`) og sist i
-  forsidens H1 (`.prikk-farge`), i harde hopp, én gang, og de lander på
-  oransje.
+- **Alle seks møtes i svermen og i punktumet i ordmerket** (`Layout.jsx`),
+  som går gjennom dem én gang ved første besøk.
 - **Ordbytte med farge** er `ByttOrd.jsx`: én runde, under fem sekunder,
   står stille ved redusert bevegelse.
 - **Display står i 700.** Det snur regelen «Display står i 300, aldri i
@@ -149,9 +148,14 @@ oppskalert.no.
 - `--prikk` (clay) lever videre der hvit tekst står på oransje («Anbefalt»,
   valgte svar i Utkastvelger), fordi `--oransje-ord` bare gir 3,35:1.
 - **Heroen er merkenavnet brukt som ord:** «Bedriften din, oppskalert.»
-  Første linje byttes én runde ved lasting (Bedriften, Nettsiden,
-  Synligheten), og fargen på «oppskalert.» følger ordet. Tilbudet «før du
-  betaler en krone» står i avsnittet under.
+  Første linje er liten og byttes én runde ved lasting (Bedriften,
+  Nettsiden, Synligheten). «oppskalert.» er gigantisk, skaleres opp ved
+  lasting og skifter sakte farge mellom blå, lilla og grønn. Tilbudet «før
+  du betaler en krone» står i avsnittet under.
+- **Oransjen skal ikke dominere** (Aleksander 1.12.2026). Den er igjen i
+  punktumet i ordmerket, «Anbefalt»-merket og som én av fargene punktumet
+  i heroen går gjennom. Ingen bånd og ingen overskrift på forsiden er
+  oransje. Etiketter uten seksjonsfarge har grå prikk, stjernene er gull.
 - **Svermen** (`Sverm.jsx`) er tingene rundt overskriften: kundesider, et
   søketreff, en henvendelse, søyler og ikoner. De skyter ut fra midten
   som fargede prikker og vokser til full størrelse, følger musepekeren

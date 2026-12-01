@@ -147,35 +147,37 @@ const HeroGalleri = () => {
   );
 };
 
-/* Heroen (1.12.2026, Aleksander: noe helt nytt, mer om å oppskalere).
-   Overskriften er merkenavnet brukt som det ordet det er: «Bedriften din,
-   oppskalert.» Første linje byttes én runde når siden lastes, og fargen på
-   «oppskalert.» følger ordet. Rundt teksten står Sverm.
+/* Heroen (1.12.2026, Aleksander: noe helt nytt, mer om å oppskalere, og
+   mindre oransje). Overskriften er merkenavnet brukt som det ordet det
+   er: «Bedriften din, oppskalert.» Første linje er liten og byttes én
+   runde når siden lastes. «oppskalert.» er gigantisk: ordet skaleres opp
+   fra samme størrelse som linja over, og skifter sakte farge mellom blå,
+   lilla og grønn. Rundt teksten står Sverm.
 
    «Bedriften» står først og sist fordi målet er løpende avtaler (SEO og
    synlighet), ikke bare én nettside. Etiketten over og avsnittet under
    sier hva det faktisk er, ellers kunne overskriften vært hvem som helst.
 
-   Tilbudet som sto i H1 før («før du betaler en krone») står nå i
-   avsnittet under, sammen med søkeordene «webdesign» og «hjemmeside», se
-   SEO.md punkt 12. Teksten i DOM-en er én setning med alle tre ordene,
-   og ordene som vises er pynt tegnet med attr(), som i ByttOrd.
+   Tilbudet som sto i H1 før («før du betaler en krone») står i avsnittet
+   under, sammen med søkeordene «webdesign» og «hjemmeside», se SEO.md
+   punkt 12. Teksten i DOM-en er én setning med alle tre ordene, og
+   ordene som vises er pynt tegnet med attr(), som i ByttOrd.
 
    Modulkonstant, ellers starter klokka på nytt ved hver render. */
-const HERO_ORD = [['Bedriften', 'oransje'], ['Nettsiden', 'gronn'], ['Synligheten', 'bla']];
+const HERO_ORD = ['Bedriften', 'Nettsiden', 'Synligheten'];
 
 const Hero = () => {
   const container = useReveal(100);
   const [, { i, forrige }] = useOrdbytte(HERO_ORD.length, { vedLast: true, start: 2800, hvile: 1500 });
   return (
-    <section ref={container} className="hero hero-ny">
+    <section ref={container} className="hero hero-ny farge-bla">
       <Sverm />
       <div className="wrap hero-tekst">
         <p data-reveal className="etikett hero-etikett inn" style={{ '--d': '60ms' }}>Webdesign for bedrifter</p>
         <h1 className={forrige === null ? 'tittel-ny bytt-start' : 'tittel-ny'}>
           <span className="skjult">Bedriften, nettsiden og synligheten din,</span>
           <span className="bytt-vindu tittel-bytt" aria-hidden="true">
-            {HERO_ORD.map(([tekst], k) => (
+            {HERO_ORD.map((tekst, k) => (
               <span
                 key={tekst}
                 data-ord={`${tekst} din,`}
@@ -183,11 +185,7 @@ const Hero = () => {
               />
             ))}
           </span>{' '}
-          <span className="tittel-merke" style={{ color: `var(--${HERO_ORD[i][1]}-ord)` }}>
-            <span className="ord-maske">
-              <span style={{ '--i': 3 }}>oppskalert<i className="prikk-farge">.</i></span>
-            </span>
-          </span>
+          <span className="tittel-merke"><span>oppskalert<i>.</i></span></span>
         </h1>
         <p data-reveal className="inn" style={{ '--d': '220ms' }}>
           Webdesign og ny hjemmeside for bedrifter i hele Norge, fra 8 990 kr.
@@ -243,7 +241,7 @@ const FaktaStripe = () => (
 const OmMegSeksjon = () => {
   const container = useReveal(100);
   return (
-    <section ref={container} className="seksjon">
+    <section ref={container} className="seksjon farge-gronn">
       <div className="wrap ommeg">
         <figure data-reveal className="ommeg-bilde inn">
           <img src="/founders/aleksander.webp" alt={`${kontakt.navn}, som driver Oppskalert`} width="1792" height="2400" loading="lazy" />
@@ -281,7 +279,7 @@ const SitatSeksjon = () => {
   return (
     /* Eget grått bånd med hvite kort, så omtalene leses som en egen del
        av siden (ønsket av Aleksander 26.10.2026). */
-    <section ref={container} className="sitatblokk band farge-gul">
+    <section ref={container} className="sitatblokk band farge-rosa">
       <div className="wrap"><Sitatkort /></div>
     </section>
   );
@@ -495,7 +493,7 @@ const RedigeringSeksjon = () => {
 const FaqSeksjon = () => {
   const container = useReveal(80);
   return (
-    <section ref={container} className="hvit">
+    <section ref={container} className="hvit farge-lilla">
       <div className="wrap seksjon">
         <div className="faq-rad">
           <div data-reveal className="inn">
@@ -610,9 +608,9 @@ const Home = () => (
     <RedigeringSeksjon />
     <Priser visAlltidMed={false} />
     {/* Båndene rundt to delte komponenter, så fargen bare gjelder forsiden. */}
-    <div className="band farge-rosa"><BredtSitat /></div>
+    <div className="band farge-gul"><BredtSitat /></div>
     <FaqSeksjon />
-    <div className="band farge-oransje"><Utkastvelger /></div>
+    <div className="band farge-gronn"><Utkastvelger /></div>
   </Shell>
 );
 
