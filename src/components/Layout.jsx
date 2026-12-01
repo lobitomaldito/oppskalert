@@ -77,7 +77,7 @@ export const Navbar = () => {
     const prikk = merkeRef.current?.querySelector('i');
     if (!prikk || rolig()) return;
     try { if (sessionStorage.getItem('merke-vist')) return; } catch { /* lagring sperret: spill */ }
-    let avbrutt = false, anim;
+    let avbrutt = false, anim, farger;
     fontKlar().then(() => {
       if (avbrutt) return;
       const p = maal(prikk, '.');
@@ -90,9 +90,18 @@ export const Navbar = () => {
         { transform: 'scale(4)', offset: 520 / T, easing: UT },
         { transform: 'scale(1)', offset: 1 },
       ], { duration: T, delay: 400 });
+      // Mens punktumet er stort løper det gjennom de seks fargene i harde
+      // hopp (1.12.2026), og lander på oransje når det glir tilbake.
+      const cs = getComputedStyle(prikk);
+      const rekke = ['gul', 'bla', 'oransje', 'lilla', 'rosa', 'gronn']
+        .map((navn) => cs.getPropertyValue(`--${navn}`).trim());
+      farger = prikk.animate(
+        [...rekke.map((color) => ({ color, ...hopp })), { color: cs.color }],
+        { duration: T, delay: 400 },
+      );
       anim.onfinish = () => { try { sessionStorage.setItem('merke-vist', '1'); } catch { /* ok */ } };
     });
-    return () => { avbrutt = true; anim?.cancel(); };
+    return () => { avbrutt = true; anim?.cancel(); farger?.cancel(); };
   }, []);
 
   const navKlasse = ({ isActive }) => (isActive ? 'aktiv' : undefined);

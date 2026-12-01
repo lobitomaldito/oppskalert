@@ -7,6 +7,7 @@ import Sitatkort, { Stjerner } from './components/Sitatkort';
 import Priser from './components/Priser';
 import BredtSitat from './components/BredtSitat';
 import StigendeOrd from './components/StigendeOrd';
+import ByttOrd from './components/ByttOrd';
 import PultMockup from './components/PultMockup';
 import Utkastvelger from './components/Utkastvelger';
 import { faqSchema, kontakt, ruter, vurdering } from './lib/site';
@@ -156,7 +157,7 @@ const Hero = () => {
         <p data-reveal className="etikett hero-etikett inn" style={{ '--d': '60ms' }}>Webdesign for bedrifter</p>
         <h1>
           <StigendeOrd tekst="Se den nye nettsiden din" />{' '}
-          <em className="aksent"><StigendeOrd tekst="før du betaler en krone." start={5} /></em>
+          <em className="aksent"><StigendeOrd tekst="før du betaler en krone." start={5} prikk /></em>
         </h1>
         <p data-reveal className="inn" style={{ '--d': '220ms' }}>
           Webdesign og ny hjemmeside for bedrifter i hele Norge, fra 8 990 kr.
@@ -251,7 +252,7 @@ const SitatSeksjon = () => {
   return (
     /* Eget grått bånd med hvite kort, så omtalene leses som en egen del
        av siden (ønsket av Aleksander 26.10.2026). */
-    <section ref={container} className="sitatblokk band-fersken">
+    <section ref={container} className="sitatblokk band farge-gul">
       <div className="wrap"><Sitatkort /></div>
     </section>
   );
@@ -286,13 +287,18 @@ const TJENESTER_FORSIDE = [
   },
 ];
 
+/* Ordet sist i overskriften byttes én runde, og fargen følger ordet.
+   Modulkonstant, se kommentaren i ByttOrd.jsx. Kortet under sier allerede
+   «Google og i ChatGPT», så overskriften lover ikke noe nytt. */
+const FUNNET_I = [['Google', 'bla'], ['ChatGPT', 'lilla']];
+
 const TjenesteSeksjon = () => {
   const container = useReveal(80);
   return (
-    <section ref={container} className="seksjon band-sand">
+    <section ref={container} className="seksjon band farge-bla">
       <div className="wrap">
         <div data-reveal className="seksjonstopp inn">
-          <h2>Ny side, eller flere kunder fra Google</h2>
+          <h2>Ny side, eller flere kunder fra <ByttOrd ord={FUNNET_I} /></h2>
         </div>
         <ul data-reveal className="tjenester tjenester-forside inn" style={{ '--d': '80ms' }}>
           {TJENESTER_FORSIDE.map((t) => (
@@ -378,10 +384,10 @@ const TRYGGHET = [
 const TrygghetSeksjon = () => {
   const container = useReveal(80);
   return (
-    <section ref={container} className="seksjon trygghet-band paa-blekk">
+    <section ref={container} className="seksjon trygghet-band paa-blekk farge-gronn">
       <div className="wrap trygghet">
         <div data-reveal className="inn trygghet-venstre">
-          <div className="seksjonstopp"><h2>Du eier siden.<br /> Du kan gå når du vil.</h2></div>
+          <div className="seksjonstopp"><h2><span className="ord-farge">Du eier siden.</span><br /> Du kan gå når du vil.</h2></div>
           <div className="trygghet-liste">
             {TRYGGHET.map((t, i) => (
               <details key={t.tittel} name="trygghet" open={i === 0}>
@@ -417,11 +423,11 @@ const RedigeringSeksjon = () => {
     return () => io.disconnect();
   }, []);
   return (
-    <section ref={container} className="seksjon band-sand">
+    <section ref={container} className="seksjon band farge-lilla">
       <div className="wrap redigering">
         <div data-reveal className="seksjonstopp inn">
           <p className="etikett">Redigering</p>
-          <h2>Du endrer siden selv</h2>
+          <h2>Du endrer siden <span className="ord-farge">selv</span></h2>
           <p>Klikk på teksten du vil bytte, skriv det nye og trykk Publiser. Rundt ett minutt senere ser alle den nye versjonen.</p>
           <p>Du logger inn med en PIN-kode og redigerer rett på siden, slik kundene ser den. Priser, åpningstider, bilder og nye kundeomtaler bytter du uten å ringe meg.</p>
           <p>Redigeringspanelet følger med i alle pakkene. Vil du heller at jeg gjør endringene, dekker serviceavtalen det for 550 kr i måneden.</p>
@@ -572,9 +578,9 @@ const Home = () => (
     <RedigeringSeksjon />
     <Priser visAlltidMed={false} />
     {/* Båndene rundt to delte komponenter, så fargen bare gjelder forsiden. */}
-    <div className="band-fersken"><BredtSitat /></div>
+    <div className="band farge-rosa"><BredtSitat /></div>
     <FaqSeksjon />
-    <div className="band-sand"><Utkastvelger /></div>
+    <div className="band farge-oransje"><Utkastvelger /></div>
   </Shell>
 );
 

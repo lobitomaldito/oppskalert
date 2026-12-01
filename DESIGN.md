@@ -122,6 +122,34 @@ components:
 
 # Design System: Oppskalert
 
+## 0. Fargefamilien (1. desember 2026, på gren, ikke live)
+
+Grenen `claude/jolly-meitner-p5nyca` snur rasjonert-aksent-regelen i
+seksjon 2 med vilje. Aleksander vil ha hvitt, flere farger og et snillere,
+mer levende uttrykk, lånt fra de store teknologiselskapenes reklame. Til
+grenen er godkjent og merget, er det resten av denne fila som beskriver
+oppskalert.no.
+
+- **Seks farger i tre styrker**, alle i `:root` i `src/index.css`: gul, blå,
+  oransje, lilla, rosa og grønn. Flaten (`--bla`) er til prikker, ikoner og
+  tekst på mørk bunn. `-ord` (`--bla-ord`) er til store ord på hvitt, over
+  3:1 og aldri til liten tekst. `-dis` (`--bla-dis`) er båndfargen.
+- **Gul og rosa har ingen `-ord`.** Mørk nok gul blir sennepsbrun, mørk nok
+  rosa blir rød.
+- **Én farge per seksjon, ett farget ord per overskrift.** Seksjonen velger
+  farge med `.farge-<navn>`, båndet med `.band`, ordet med `.ord-farge`.
+  Uten klasse faller alt tilbake på oransje, som er hjemmefargen.
+- **Alle seks møtes bare i punktumet:** i ordmerket (`Layout.jsx`) og sist i
+  forsidens H1 (`.prikk-farge`), i harde hopp, én gang, og de lander på
+  oransje.
+- **Ordbytte med farge** er `ByttOrd.jsx`: én runde, under fem sekunder,
+  står stille ved redusert bevegelse.
+- **Display står i 700.** Det snur regelen «Display står i 300, aldri i
+  700» i seksjon 3. Tallet er `--display-vekt`.
+- `--prikk` (clay) lever videre der hvit tekst står på oransje («Anbefalt»,
+  valgte svar i Utkastvelger), fordi `--oransje-ord` bare gir 3,35:1.
+- Bare forsiden er bygget om. Undersidene har fortsatt sand og fersken.
+
 ## 1. Overview
 
 **Dette dokumentet beskriver systemet som gjelder fra 19. august 2026.**

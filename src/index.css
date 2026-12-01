@@ -96,6 +96,32 @@
     --sand:    #f6eee3;
     --leire:   #f6d8c3;
 
+    /* Fargefamilien (1.12.2026, Aleksander: hvitt, flere farger, snillere
+       og mer levende). Seks farger i tre styrker. Flaten er den klare
+       fargen til prikker, ikoner og tekst på mørk bunn. -ord er mørk nok
+       til store ord på hvitt (over 3:1), aldri til liten tekst. -dis er
+       båndfargen, og blekk-mykt holder over 5,7:1 på alle seks.
+       Gul og rosa har ingen -ord med vilje: mørk nok gul blir sennepsbrun
+       og mørk nok rosa blir rød.
+       Regelen som holder det rolig: én farge per seksjon, ett farget ord
+       per overskrift. Seksjonen velger farge med .farge-<navn>. */
+    --gul:     #ffdf7c;
+    --bla:     #4aa8f9;
+    --oransje: #ff9e5f;
+    --lilla:   #dac7f9;
+    --rosa:    #ffd6de;
+    --gronn:   #4bce82;
+    --bla-ord:     #1787dc;
+    --oransje-ord: #ee5f0c;
+    --gronn-ord:   #14a04f;
+    --lilla-ord:   #9b6aef;
+    --gul-dis:     #fff2c8;
+    --bla-dis:     #e2f1fe;
+    --oransje-dis: #ffeadc;
+    --lilla-dis:   #efe7fc;
+    --rosa-dis:    #ffeaee;
+    --gronn-dis:   #dff6e8;
+
     /* Samme palett som RGB-tripler, for Tailwind */
     --bg:          17 17 19;      /* blekk */
     --bg-deep:     10 10 12;
@@ -133,7 +159,11 @@
     /* Cabinet Grotesk i 500. Solid Media står på 400 og -4 %, men Cabinet
        er lysere i 400 enn Geist og trenger et hakk mer vekt for å bære
        80 px. -3 % holder bokstavene fra å kollidere i «nettsiden». */
-    --display-vekt: 500;
+    /* 1.12.2026: opp til 700 sammen med fargefamilien. Retningen er svart,
+       fet grotesk med ett farget ord, og det fargede ordet trenger vekten
+       for å bære fargen. Dette snur valget over med vilje. Vil du tilbake,
+       er det dette ene tallet. */
+    --display-vekt: 700;
     --display-sperre: -.025em;
     --display-sperre-stor: -.035em;
     --tekstfont: 'Switzer', system-ui, sans-serif;
@@ -223,8 +253,23 @@
     line-height: 1;
     display: inline-block;
   }
-  .merke i { font-style: normal; color: var(--prikk); }
-  .paa-blekk .merke i { color: var(--prikk-lys); }
+  .merke i { font-style: normal; color: var(--oransje-ord); }
+  .paa-blekk .merke i { color: var(--oransje); }
+
+  /* ----------------------------------------------------------------
+     Seksjonsfarger. .farge-<navn> setter tre variabler som etiketten,
+     det fargede ordet og båndet leser. Uten klassen faller alt tilbake
+     på oransje, som er hjemmefargen.
+     ---------------------------------------------------------------- */
+  .farge-gul     { --sf: var(--gul);     --sf-dis: var(--gul-dis); }
+  .farge-bla     { --sf: var(--bla);     --sf-ord: var(--bla-ord);     --sf-dis: var(--bla-dis); }
+  .farge-oransje { --sf: var(--oransje); --sf-ord: var(--oransje-ord); --sf-dis: var(--oransje-dis); }
+  .farge-lilla   { --sf: var(--lilla);   --sf-ord: var(--lilla-ord);   --sf-dis: var(--lilla-dis); }
+  .farge-rosa    { --sf: var(--rosa);    --sf-dis: var(--rosa-dis); }
+  .farge-gronn   { --sf: var(--gronn);   --sf-ord: var(--gronn-ord);   --sf-dis: var(--gronn-dis); }
+  /* Ett farget ord per overskrift. På mørk bunn brukes den klare flaten. */
+  .ord-farge { color: var(--sf-ord, var(--oransje-ord)); }
+  .paa-blekk .ord-farge { color: var(--sf, var(--oransje)); }
 
   /* ----------------------------------------------------------------
      Piller og knapper. Sidens eneste gjennomgående komponenter.
@@ -289,10 +334,10 @@
      Målt: 3,9:1 mot feltet, over 3:1-kravet for grafikk. */
   .etikett::before {
     content: ""; width: .3125rem; height: .3125rem; border-radius: 50%;
-    background: var(--prikk); flex: none;
+    background: var(--sf-ord, var(--oransje-ord)); flex: none;
   }
   .paa-blekk .etikett { color: var(--kritt-mykt); }
-  .paa-blekk .etikett::before { background: var(--prikk-lys); }
+  .paa-blekk .etikett::before { background: var(--sf, var(--oransje)); }
 
   /* ----------------------------------------------------------------
      Toppen
@@ -368,9 +413,23 @@
     line-height: 1.02; letter-spacing: var(--display-sperre-stor);
     max-width: 16ch; margin-inline: auto; text-wrap: balance;
   }
-  /* Aksentfargen fra punktumet i ordmerket. 4,9:1 mot hvitt, godt over
-     3:1 for stor tekst. Kursiv er slått av: aksenten er fargen. */
-  .aksent { font-style: normal; color: var(--prikk); }
+  /* Aksentfargen fra punktumet i ordmerket. 3,35:1 mot hvitt, over 3:1
+     for stor tekst, og bare det: .aksent hører hjemme i overskrifter.
+     Kursiv er slått av: aksenten er fargen. */
+  .aksent { font-style: normal; color: var(--oransje-ord); }
+  /* Punktumet i overskriften løper gjennom de seks fargene én gang etter
+     at ordene har steget opp, og lander på oransje. Harde hopp, ikke
+     toning. Starter på gult, så rekka synes også mot oransje tekst. */
+  .prikk-farge { font-style: normal; animation: prikk-farger 1.5s steps(1, end) 1.1s 1 both; }
+  @keyframes prikk-farger {
+    0%   { color: var(--gul); }
+    16%  { color: var(--bla); }
+    32%  { color: var(--oransje); }
+    48%  { color: var(--lilla); }
+    64%  { color: var(--rosa); }
+    80%  { color: var(--gronn); }
+    100% { color: inherit; }
+  }
   .hero h1 + p {
     margin-top: 1.5rem; margin-inline: auto; max-width: 44ch;
     color: var(--blekk-mykt); font-size: clamp(1rem, .9rem + .35vw, 1.1875rem); line-height: 1.55;
@@ -405,10 +464,10 @@
   .stjerner { display: inline-flex; gap: .1rem; flex: none; }
   .stjerner svg {
     width: .875rem; height: .875rem;
-    fill: none; stroke: var(--prikk); stroke-width: 1.6;
+    fill: none; stroke: var(--oransje-ord); stroke-width: 1.6;
     stroke-linejoin: round;
   }
-  .stjerner svg.fylt { fill: var(--prikk); }
+  .stjerner svg.fylt { fill: var(--oransje-ord); }
 
   /* Rullende rad. Høyden er fast og bredden følger bildeformatet.
      Luften mellom bildene er margin-right, ikke gap: med gap mangler det
@@ -718,6 +777,26 @@
     animation-delay: calc(var(--i, 0) * 45ms + 80ms);
   }
   @keyframes ord-opp { from { transform: translateY(110%); } }
+
+  /* Ett ord i en overskrift som byttes ut, med ny farge (ByttOrd.jsx).
+     Alle ordene ligger i samme rutenettcelle, så bredden er det lengste
+     ordet og linjebrytingen står stille når ordet byttes. Selve ordene
+     tegnes med attr(), så den lesbare teksten i DOM-en er én setning. */
+  .bytt-vindu {
+    display: inline-grid; vertical-align: bottom;
+    overflow: visible clip;
+    /* Luft under til g og p. Nesten ingen over, ellers stikker ordet som
+       er på vei ut opp i linja over. */
+    padding-block: .03em .16em; margin-block: -.03em -.16em;
+  }
+  .bytt-ord { grid-area: 1 / 1; visibility: hidden; white-space: nowrap; }
+  .bytt-ord::after { content: attr(data-ord); }
+  .bytt-ord.er-inne, .bytt-ord.er-ute { visibility: visible; }
+  .bytt-ord.er-inne { animation: bytt-inn .55s var(--e) both; }
+  .bytt-ord.er-ute { animation: bytt-ut .55s var(--e) both; }
+  .bytt-start .bytt-ord.er-inne { animation: none; }
+  @keyframes bytt-inn { from { transform: translateY(110%); } }
+  @keyframes bytt-ut { to { transform: translateY(-110%); } }
 
   /* Laptopen på forsiden: innholdet zoomer fra 1,12 til 1 mens den rulles
      inn, knyttet til rulleposisjonen og ikke til et tidsur. */
@@ -1055,7 +1134,7 @@
     background: var(--blekk-kant); transition: background-color .2s var(--e);
   }
   .trygghet-liste summary:hover, .trygghet-liste details[open] summary { color: var(--kritt); }
-  .trygghet-liste details[open] summary::before { background: var(--prikk-lys); }
+  .trygghet-liste details[open] summary::before { background: var(--sf, var(--prikk-lys)); }
   .trygghet-liste details p {
     padding: 0 0 1.25rem 1.2rem; max-width: 52ch;
     color: var(--kritt-mykt); font-size: .9375rem; line-height: 1.6;
@@ -1382,10 +1461,17 @@
      ---------------------------------------------------------------- */
   section.band-sand, .band-sand > section { background: var(--sand); }
   section.band-fersken, .band-fersken > section { background: var(--fersken); }
+  /* 1.12.2026: forsiden bruker .band sammen med .farge-<navn>, så hvert
+     bånd får sin egen farge. Sand og fersken står igjen for de andre
+     sidene til de er bygget om. */
+  section.band, .band > section { background: var(--sf-dis, var(--oransje-dis)); }
   .band-sand .tjenester-forside .tjeneste,
   .band-fersken .omtale,
-  .band-sand .velger { background: var(--hvit); }
-  .band-sand .tjeneste-bilde { background: var(--felt-dyp); }
+  .band-sand .velger,
+  .band .tjenester-forside .tjeneste,
+  .band .omtale,
+  .band .velger { background: var(--hvit); }
+  .band-sand .tjeneste-bilde, .band .tjeneste-bilde { background: var(--felt-dyp); }
   /* Kortet var blekk-svart. Det er sidens største flate etter bunnteksten,
      og som eneste mørke blokk midt i en lys side dro den blikket til seg
      hardere enn innholdet fortjener. Nå er det et hvitt kort på feltet, som

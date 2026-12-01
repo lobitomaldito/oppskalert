@@ -8,18 +8,28 @@ import { Fragment } from 'react';
    `start` er plassen til det første ordet, så to biter i samme overskrift
    (vanlig tekst og <em>) fortsetter samme rytme. Ord med myk bindestrek
    (&shy;) masker vi ikke: en inline-block kan ikke deles over to linjer,
-   og da ville «Nettside­design» sprenge bredden på mobil. */
-const StigendeOrd = ({ tekst, start = 0 }) => {
+   og da ville «Nettside­design» sprenge bredden på mobil.
+
+   `prikk` (1.12.2026) pakker punktumet sist i teksten i .prikk-farge, så
+   det løper gjennom fargene én gang. Teksten i DOM-en er uendret. */
+const StigendeOrd = ({ tekst, start = 0, prikk = false }) => {
   if (typeof tekst !== 'string') return tekst;
   const ord = tekst.split(' ');
-  return ord.map((w, i) => (
-    <Fragment key={i}>
-      {w.includes('­') ? w : (
-        <span className="ord-maske"><span style={{ '--i': start + i }}>{w}</span></span>
-      )}
-      {i < ord.length - 1 && ' '}
-    </Fragment>
-  ));
+  return ord.map((w, i) => {
+    const sist = prikk && i === ord.length - 1 && w.endsWith('.');
+    return (
+      <Fragment key={i}>
+        {w.includes('­') ? w : (
+          <span className="ord-maske">
+            <span style={{ '--i': start + i }}>
+              {sist ? <>{w.slice(0, -1)}<i className="prikk-farge">.</i></> : w}
+            </span>
+          </span>
+        )}
+        {i < ord.length - 1 && ' '}
+      </Fragment>
+    );
+  });
 };
 
 export default StigendeOrd;
