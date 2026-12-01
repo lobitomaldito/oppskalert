@@ -74,10 +74,14 @@ const lys = (hex) => {
 };
 const tekstPaa = (hex) => (1.05 / (lys(hex) + 0.05) >= (lys(hex) + 0.05) / 0.0574 ? '#fff' : 'var(--blekk)');
 
-const Arbeider = ({ antall = 4, nivaa = 3, reveal = false, kompakt = false, tett = false }) => {
+/* `forst` er slugs som skal stå øverst, i den rekkefølgen (bransjen i lenken fra
+   mailen, se ArbeidPage). Resten beholder rekkefølgen fra site.js. */
+const Arbeider = ({ antall = 4, nivaa = 3, reveal = false, kompakt = false, tett = false, forst = [] }) => {
   const Tittel = `h${nivaa}`;
+  const plass = (slug) => (forst.includes(slug) ? forst.indexOf(slug) : forst.length);
   const kort = prosjekter
     .filter((p) => p.slug && ARBEIDER_TEKST[p.slug])
+    .sort((a, b) => plass(a.slug) - plass(b.slug))
     .slice(0, antall)
     .map((p) => ({
       ...ARBEIDER_TEKST[p.slug],

@@ -1,3 +1,4 @@
+import { useSearchParams } from 'react-router-dom';
 import SEO from '../components/SEO';
 import { Shell } from '../components/Layout';
 import Arbeider from '../components/Arbeider';
@@ -25,8 +26,36 @@ const arbeidSchema = {
   },
 };
 
+/* Lenken i kald mail og purring (ringeappen, api/track.ts) får `?fra=utkast` og
+   `bransje=` når mottakeren ikke er i salgspipen. Mailen sier at utkastet er laget og
+   ber om et ja. Før 2. des 2026 møtte siden dem med «Få et gratis utkast» og et
+   skjema, altså en bestilling av noe mailen sa var gjort: 0 av 84 mailklikk startet
+   skjemaet, og 40 forlot siden innen 10 sekunder (PostHog, 8. nov til 1. des).
+   Bransjen legger deres egne kundesider øverst. Uten parametre er siden som før. */
+const BRANSJE_FORST = {
+  terapi: ['terapihusene', 'samtaleverkstedet', 'katrin-brubakk', 'gunn-finnby', 'hfordeg', 'lillebekk', 'prana-yoga'],
+  handverk: ['gti', 'jakobsen-takst', 'woxen-hage'],
+  coach: ['melanie-dahl', 'katrin-brubakk', 'steinar-husby', 'cecile-moroni', 'tore-sunde-rasmussen', 'alpha-negotiations'],
+};
+
+const SvarPaMailen = ({ className = '' }) => (
+  <div className={`flex flex-wrap items-center gap-x-6 gap-y-3 ${className}`}>
+    <p className="font-sans font-bold text-lg w-full sm:w-auto">Vil du se utkastet? Svar ja på mailen, så sender jeg deg lenken.</p>
+    <a
+      href={`tel:${kontakt.tel}`}
+      onClick={() => track('arbeid_cta_klikket', { knapp: 'ring', fra: 'utkast' })}
+      className="min-h-11 inline-flex items-center font-sans text-sm underline underline-offset-4 hover:opacity-70 transition-opacity"
+    >
+      eller ring {kontakt.telefon}
+    </a>
+  </div>
+);
+
 const ArbeidPage = () => {
   const container = useReveal(80);
+  const [sok] = useSearchParams();
+  const fraUtkast = sok.get('fra') === 'utkast';
+  const forst = BRANSJE_FORST[sok.get('bransje')] ?? [];
 
   return (
     <Shell>
@@ -49,11 +78,13 @@ const ArbeidPage = () => {
           <div className="wrap seksjon">
             {/* Alle prosjekter med en fangst, ikke bare de seks med case-side.
                 h2 fordi seksjonen ikke har noen egen H2 over rutenettet. */}
-            <Arbeider antall={prosjekter.length} nivaa={2} reveal />
+            {fraUtkast && <SvarPaMailen className="mb-10" />}
+            <Arbeider antall={prosjekter.length} nivaa={2} reveal forst={forst} />
             {/* Handling rett under rutenettet (25.11.2026). De fleste kommer hit
                 fra lenken i purringen, og skjemaet nederst ligger bak sitatet og
                 bransjeeksemplene. Knappen hopper ned til skjemaet, telefonen er
                 for håndverkerne, som er de fleste som klikker. */}
+            {fraUtkast ? <SvarPaMailen className="mt-12" /> : (
             <div className="mt-12 flex flex-wrap items-center gap-x-6 gap-y-3">
               <p className="font-sans font-bold text-lg w-full sm:w-auto">Vil du ha et gratis utkast av din side?</p>
               <a href="#bestill-demo" className="knapp" onClick={() => track('arbeid_cta_klikket', { knapp: 'utkast' })}>
@@ -67,6 +98,7 @@ const ArbeidPage = () => {
                 eller ring {kontakt.telefon}
               </a>
             </div>
+            )}
           </div>
         </section>
 
@@ -77,13 +109,16 @@ const ArbeidPage = () => {
         </section>
       </div>
 
-      <BransjeEksempler />
+      {/* Begge ber om et nytt utkast. Den som kommer fra mailen har allerede ett. */}
+      {!fraUtkast && <BransjeEksempler />}
 
-      <DemoSkjema
-        tittel="Vil du se hvordan"
-        uthevet="din kan bli?"
-        lede="Jeg bygger et ferdig utkast med ditt innhold, helt uforpliktende. Liker du det ikke, koster det ingenting."
-      />
+      {!fraUtkast && (
+        <DemoSkjema
+          tittel="Vil du se hvordan"
+          uthevet="din kan bli?"
+          lede="Jeg bygger et ferdig utkast med ditt innhold, helt uforpliktende. Liker du det ikke, koster det ingenting."
+        />
+      )}
     </Shell>
   );
 };
