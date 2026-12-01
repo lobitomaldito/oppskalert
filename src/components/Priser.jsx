@@ -6,7 +6,7 @@ import { SeksjonTopp } from './Layout';
 import { cn } from '../lib/utils';
 import { alltidMed, driftNivaer, prisNotat, prismodeller, ruter } from '../lib/site';
 
-const seoPris = driftNivaer.find((n) => n.id === 'seo')?.fra;
+const seo = driftNivaer.find((n) => n.id === 'seo');
 import { track } from '../lib/analytics';
 
 /* Alle tre kortene er hvite på feltet. Driftskortet var tidligere tonet mot
@@ -69,7 +69,11 @@ export const PrisKort = ({ visPasserDeg = false }) => {
   );
 };
 
-export const Modell = ({ m, visPasserDeg = false, cta = 'Få et gratis utkast', className, modus = 'fast' }) => {
+/* Prikken foran merkelappen på hvert nivå. Drift og SEO har ingen farge
+   og får den grå. */
+const NIVAFARGE = { enkel: 'farge-bla', medium: 'farge-gronn', komplett: 'farge-lilla' };
+
+export const Modell = ({ m, visPasserDeg = false, cta = 'Ta kontakt', className, modus = 'fast' }) => {
   const [apen, setApen] = useState(false);
   const mnd = modus === 'mnd' && m.mnd;
   const tall = mnd ? m.mnd : m.fra;
@@ -100,7 +104,9 @@ export const Modell = ({ m, visPasserDeg = false, cta = 'Få et gratis utkast', 
       {/* Hva kunden får ut av nivået, over navnet (Aleksander 25.11.2026,
           etter merkelappene på vivr.no). */}
       {m.merkelapp && (
-        <p className={cn('font-body text-xs uppercase tracking-[0.12em] font-semibold mb-2', m.fremhevet ? 'text-current opacity-70' : 'text-room-ink/60')}>
+        /* Vanlige bokstaver og prikk, som .etikett ellers på siden. Den
+           sto i sperrede versaler, som DESIGN.md advarer mot. */
+        <p className={cn('etikett mb-2', NIVAFARGE[m.id])}>
           {m.merkelapp}
         </p>
       )}
@@ -182,9 +188,9 @@ const Priser = ({ visPasserDeg = false, visAlltidMed = true, midtstilt = false }
     <section id="priser" ref={container} className="seksjon">
       <div className="wrap">
         <SeksjonTopp
-          tittel="Tre måter å"
-          uthevet="komme i gang på."
-          lede="Alle tre starter med et gratis utkast, ferdig innen 48 timer. Du bestemmer deg når du har sett det."
+          tittel="Tre nivåer,"
+          uthevet="fast pris."
+          lede="Prisen er avtalt før jeg begynner, og den endrer seg ikke underveis."
           midtstilt={midtstilt}
         />
 
@@ -248,16 +254,34 @@ const Priser = ({ visPasserDeg = false, visAlltidMed = true, midtstilt = false }
           <>
             {/* SEO per måned sto bare på /priser, langt nede (Aleksander
                 12.11.2026). Prisen leses fra driftNivaer, ikke skrevet her. */}
-            <p data-reveal className="font-body text-sm text-room-ink mt-4 max-w-[52rem]">
-              Vil du bli funnet på flere søk, måned for måned?{' '}
-              <Link
-                to={ruter.seo}
-                onClick={() => track('seo_lenke_fra_priser', { side: window.location.pathname })}
-                className="font-bold underline underline-offset-4 hover:opacity-70 transition-opacity"
-              >
-                SEO fra {seoPris} kr/mnd
-              </Link>
-            </p>
+            {/* Den løpende avtalen som eget panel (1.12.2026). Den sto som én
+                linje under kortene, men det er den Aleksander vil selge mer
+                av. Alt innholdet leses fra driftNivaer. */}
+            {seo && (
+              <div data-reveal className="vekstpanel farge-bla">
+                <div>
+                  <p className="etikett">Løpende avtale</p>
+                  <h3>Videre vekst, måned for måned</h3>
+                  <p>{seo.tagline}</p>
+                </div>
+                <ul>
+                  {seo.inkludert.slice(1).map((f) => (
+                    <li key={f}><Check className="w-4 h-4 mt-0.5 flex-shrink-0" aria-hidden="true" />{f}</li>
+                  ))}
+                </ul>
+                <div className="vekstpanel-pris">
+                  <p><span>fra</span> <b>{seo.fra}</b> <span>{seo.enhet}</span></p>
+                  <p>{seo.periode}</p>
+                  <Link
+                    className="knapp"
+                    to={ruter.seo}
+                    onClick={() => track('seo_lenke_fra_priser', { side: window.location.pathname })}
+                  >
+                    Se avtalen <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  </Link>
+                </div>
+              </div>
+            )}
             <p data-reveal className="font-body text-sm text-room-ink/70 mt-10 max-w-[52rem]">{prisNotat}</p>
           </>
         )}

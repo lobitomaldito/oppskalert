@@ -89,7 +89,7 @@ const Bestilling = () => {
         </div>
         </div>
         <p data-reveal className="bestilling-handling inn" style={{ '--d': '160ms' }}>
-          <Link className="knapp" to={ruter.kontakt}>Start et prosjekt <PilOpp className="pil" /></Link>
+          <Link className="knapp" to={ruter.kontakt}>Ta kontakt <PilOpp className="pil" /></Link>
         </p>
       </div>
     </section>

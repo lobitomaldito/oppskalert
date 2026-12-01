@@ -119,8 +119,10 @@ export const Navbar = () => {
           ))}
         </nav>
 
+        {/* «Ta kontakt», ikke «Gratis utkast» (1.12.2026): siden skal vise
+            et etablert firma, og det gir ikke bort produktet i menyen. */}
         <Link className="knapp" to={ruter.kontakt}>
-          Gratis utkast <PilOpp className="pil" />
+          Ta kontakt <PilOpp className="pil" />
         </Link>
 
         <details className="meny" ref={menyRef}>
@@ -226,16 +228,16 @@ export const Footer = ({ utenCta = false }) => (
           rett etter den første. utenCta settes fra Shell. */}
       {!utenCta && (
         <div className="bunn-cta">
-          <h2>Første utkast er gratis.</h2>
+          <h2>Skal vi ta en prat?</h2>
           <Link className="knapp" to={ruter.kontakt}>
-            Få et gratis utkast <PilOpp className="pil" />
+            Ta kontakt <PilOpp className="pil" />
           </Link>
         </div>
       )}
 
       <a className="bunn-post" href={`mailto:${kontakt.epost}`}>{kontakt.epost}</a>
       <p style={{ marginTop: '1rem', color: 'var(--kritt-mykt)', fontSize: '.9375rem' }}>
-        Eller bare ring, jeg tar telefonen selv:{' '}
+        Eller ring{' '}
         {/* inline-block med py-3 og -my-3: 44 px trykkflate uten å flytte linjen. */}
         <a href={`tel:${kontakt.tel}`} className="inline-block py-3 -my-3" style={{ borderBottom: '1px solid var(--blekk-kant)' }}>
           {kontakt.telefon}
@@ -243,7 +245,7 @@ export const Footer = ({ utenCta = false }) => (
       </p>
 
       <p className="bunn-tagline">
-        Norsk webutvikling. Én person, hele jobben, fra første skisse til ferdig nettside.
+        Vekstpartner for norske bedrifter. Nettside, synlighet i Google og AI-søk, og oppfølging måned for måned.
       </p>
 
       <div className="signatur">
@@ -313,13 +315,10 @@ export const Footer = ({ utenCta = false }) => (
           <Link to={ruter.kontakt}>Kontakt</Link>
           <Link to={ruter.personvern}>Personvern</Link>
         </nav>
-        {/* Kapasitetssignalet sto på hver side i den gamle footeren.
-            Det er den eneste opplysningen der som endrer seg, så det er
-            også den eneste som er verdt en pulserende prikk. */}
-        <span className="pille">
-          <span className="lys" aria-hidden="true" />
-          Ledig for nye prosjekter
-        </span>
+        {/* Pillen «Ledig for nye prosjekter» sto her til 1.12.2026. Den er
+            tatt ut: den sa at det var ledig, hele tiden, og det er det
+            motsatte av etterspurt. Skal den tilbake, må den si et ekte
+            tall, som hvor mange prosjekter som tas inn i måneden. */}
       </div>
     </div>
 

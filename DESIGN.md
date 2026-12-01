@@ -160,6 +160,13 @@ resten av denne fila som beskriver oppskalert.no.
   (21 bedrifter, 4,9 på Google), og gratis utkast, 48 timer og pris er
   tatt ut av heroen. Aleksander står som ansvarlig, ikke som den som tar
   telefonen.
+- **Handlingen heter «Ta kontakt».** I menyen, på priskortene og i
+  avslutningen. De dyre norske byråene gir bort en samtale, aldri selve
+  produktet, så «Gratis utkast» står ikke på noen knapp. Utkastet før
+  betaling er fortsatt sant og står som siste punkt på Enkel og i
+  kvitteringen fra pakkevelgeren.
+- **Den løpende avtalen har eget panel** under priskortene (`.vekstpanel`),
+  lest fra `driftNivaer`. Det er den Aleksander vil selge mer av.
 - **Bestilling** (`Bestilling.jsx`) viser veien fra første melding til
   lansert side som en scene: en melding skrives, en prikk jobber, en side
   bygges. Meldingen er et eksempel og siden en skisse av fargede blokker,

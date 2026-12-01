@@ -1962,6 +1962,32 @@
   .chat-skriv button:disabled { background: var(--felt-kant); cursor: default; }
   .chat-skriv button:not(:disabled):active { transform: scale(.92); }
 
+  /* Merkelappen på priskortene er en .etikett. På det svarte kortet arver
+     den kortets tekstfarge, og prikken bruker den klare fargen. */
+  .prisvalg-svart .etikett { color: inherit; opacity: .8; }
+  .prisvalg-svart .etikett::before { background: var(--sf, var(--kritt-mykt)); }
+
+  /* Den løpende avtalen under priskortene (Priser.jsx). Like bred som
+     kortraden, tre spalter fra 64rem: hva det er, hva som er med, pris. */
+  .vekstpanel {
+    margin-top: 1.25rem; max-width: 72rem;
+    display: grid; gap: clamp(1.25rem, 3vw, 2.5rem); align-items: center;
+    padding: clamp(1.5rem, 3vw, 2.25rem); border-radius: var(--rund-panel);
+    background: var(--sf-dis);
+  }
+  .vekstpanel h3 {
+    margin-top: .6rem; font-weight: var(--display-vekt);
+    font-size: clamp(1.375rem, 2.2vw, 1.75rem); line-height: 1.15; letter-spacing: var(--display-sperre);
+  }
+  .vekstpanel h3 + p { margin-top: .6rem; color: var(--blekk-mykt); max-width: 34ch; }
+  .vekstpanel ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .6rem; font-size: .9375rem; line-height: 1.45; }
+  .vekstpanel li { display: flex; align-items: flex-start; gap: .6rem; }
+  .vekstpanel-pris { display: grid; gap: .35rem; justify-items: start; }
+  .vekstpanel-pris b { font-family: var(--displayfont); font-weight: 800; font-size: 2.5rem; line-height: 1; letter-spacing: var(--display-sperre-stor); }
+  .vekstpanel-pris p:nth-child(2) { font-size: .875rem; color: var(--blekk-mykt); }
+  .vekstpanel-pris .knapp { margin-top: .75rem; }
+  @media (min-width: 64rem) { .vekstpanel { grid-template-columns: 1.05fr 1.3fr auto; } }
+
   /* Kortet var blekk-svart. Det er sidens største flate etter bunnteksten,
      og som eneste mørke blokk midt i en lys side dro den blikket til seg
      hardere enn innholdet fortjener. Nå er det et hvitt kort på feltet, som
