@@ -165,6 +165,13 @@ resten av denne fila som beskriver oppskalert.no.
   produktet, så «Gratis utkast» står ikke på noen knapp. Utkastet før
   betaling er fortsatt sant og står som siste punkt på Enkel og i
   kvitteringen fra pakkevelgeren.
+- **Knappen har en prikk som skaleres opp.** Har knappen en pil, står pila
+  i en prikk til høyre. Under musepekeren vokser prikken til den fyller
+  knappen i seksjonens farge, og pila går ut og kommer inn igjen. Knapper
+  uten pil har flaten som glir opp. Priskortene bruker samme `.knapp`.
+- **Detaljene som løfter:** skygge i tre lag (`--skygge-kort`), toppmeny
+  med uskarphet bak og hårstrek når siden er rullet, glans over
+  kundekortene (GlareHover fra React Bits) og merket «Se casen».
 - **Den løpende avtalen har eget panel** under priskortene (`.vekstpanel`),
   lest fra `driftNivaer`. Det er den Aleksander vil selge mer av.
 - **Bestilling** (`Bestilling.jsx`) viser veien fra første melding til

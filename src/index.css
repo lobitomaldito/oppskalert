@@ -160,6 +160,10 @@
     --rund-liten: 8px;
     --rund:   14px;
     --rund-stor: 18px;
+    /* Skygge i tre lag: en hårstrek, en tett skygge rett under og en myk
+       lenger ned. Ett lag alene ser flatt ut. */
+    --skygge-kort: 0 0 0 1px rgba(17, 17, 19, .06), 0 1px 2px rgba(17, 17, 19, .05), 0 .75rem 1.5rem -1rem rgba(17, 17, 19, .16);
+    --skygge-kort-loftet: 0 0 0 1px rgba(17, 17, 19, .07), 0 2px 4px rgba(17, 17, 19, .06), 0 1.75rem 3rem -1.5rem rgba(17, 17, 19, .34);
     /* De store fargede panelene og kortene på forsiden (1.12.2026). */
     --rund-panel: clamp(1.5rem, 3vw, 2.5rem);
 
@@ -304,16 +308,28 @@
   .paa-blekk .pille { border-color: var(--blekk-kant); color: var(--kritt-mykt); }
   .paa-blekk .pille .lys { background: var(--prikk-lys); }
 
+  /* Knappen (ny form 1.12.2026). Har den en pil, står pila i en prikk
+     til høyre. Når musa går over, skaleres prikken opp til den fyller
+     hele knappen, i seksjonens farge. Det er «oppskalert» i én knapp, og
+     samme bevegelse som svermen og kortene: noe lite som blir stort.
+     Knapper uten pil beholder flaten som glir opp nedenfra.
+
+     --knapp-prikk er prikken i ro, --knapp-fyll er fargen den vokser til.
+     Den svake lyskanten øverst og skyggen under løfter knappen av flaten
+     uten at den blir blank. */
   .knapp {
     --slide: 101%;
+    --knapp-prikk: var(--kritt);
+    --knapp-fyll: var(--sf, var(--gul));
     min-height: 2.75rem; /* 44 px, regel 8 */
     position: relative; overflow: hidden; isolation: isolate;
-    display: inline-flex; align-items: center; gap: .6rem;
+    display: inline-flex; align-items: center; gap: .75rem;
     padding: .75rem 1.25rem; border-radius: 999px;
     background: var(--blekk); color: var(--kritt);
     font-size: .875rem; font-weight: 600; line-height: 1; white-space: nowrap;
     border: 1px solid var(--blekk); cursor: pointer;
-    transition: color .25s var(--e), transform 160ms var(--e);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), 0 1px 2px rgba(17, 17, 19, .18), 0 .6rem 1.1rem -.7rem rgba(17, 17, 19, .4);
+    transition: color .3s var(--e), transform 160ms var(--e);
   }
   /* Trykkrespons (25.11.2026): knappen gir litt etter når den trykkes, så
      trykket merkes også på mobil, der hover ikke finnes. */
@@ -324,18 +340,49 @@
     transform: translateY(var(--slide));
     transition: transform .4s var(--e);
   }
-  /* Hover bare med mus: på mobil ble knappen stående hvit etter et trykk. */
+  /* Lucide-ikonene fra Ikon.jsx. 1em, så de følger teksten de står i. */
+  .ikon { width: 1em; height: 1em; flex: none; display: inline-block; vertical-align: -.125em; }
+  /* Med pil: prikken er ::before, pila ligger oppå. */
+  .knapp:has(> .pil) { padding: .3125rem .3125rem .3125rem 1.25rem; }
+  .knapp:has(> .pil)::before {
+    inset: auto; right: .3125rem; top: 50%; width: 2.125rem; height: 2.125rem; margin-top: -1.0625rem;
+    border-radius: 50%; background: var(--knapp-prikk);
+    transform: none;
+    transition: transform .6s var(--e), background-color .25s var(--e);
+  }
+  .knapp > .pil {
+    width: 2.125rem; height: 2.125rem; padding: .625rem; box-sizing: border-box; flex: none;
+    color: var(--blekk); transition: color .25s var(--e);
+  }
+  .knapp-bred { width: 100%; justify-content: space-between; }
+  /* Hover bare med mus: på mobil ble knappen stående fylt etter et trykk. */
   @media (hover: hover) and (pointer: fine) {
     .knapp:hover { color: var(--blekk); }
     .knapp:hover::before { transform: translateY(0); }
-    .knapp:hover .pil { transform: translateX(.2rem); }
+    .knapp:has(> .pil):hover::before { transform: scale(22); background: var(--knapp-fyll); }
+    .knapp:hover > .pil { animation: pil-bytt .55s var(--e); }
   }
-  /* Lucide-ikonene fra Ikon.jsx. 1em, så de følger teksten de står i. */
-  .ikon { width: 1em; height: 1em; flex: none; display: inline-block; vertical-align: -.125em; }
-  .knapp .pil { transition: transform .3s var(--e); }
-  .paa-blekk .knapp { background: var(--kritt); color: var(--blekk); border-color: var(--kritt); }
-  .paa-blekk .knapp::before { background: var(--prikk-lys); }
-  .paa-blekk .knapp:hover { color: var(--blekk); }
+  /* Pila går ut til høyre og kommer inn igjen fra venstre. */
+  @keyframes pil-bytt {
+    0%   { translate: 0 0; opacity: 1; }
+    40%  { translate: 90% 0; opacity: 0; }
+    41%  { translate: -90% 0; opacity: 0; }
+    100% { translate: 0 0; opacity: 1; }
+  }
+  /* Lys knapp på mørk bunn: bunnteksten og det svarte priskortet. */
+  .paa-blekk .knapp, .prisvalg-svart .knapp {
+    background: var(--kritt); color: var(--blekk); border-color: var(--kritt);
+    --knapp-prikk: var(--blekk); --knapp-fyll: var(--sf, var(--gul));
+    box-shadow: none;
+  }
+  .paa-blekk .knapp::before, .prisvalg-svart .knapp::before { background: var(--prikk-lys); }
+  .paa-blekk .knapp:has(> .pil)::before, .prisvalg-svart .knapp:has(> .pil)::before { background: var(--knapp-prikk); }
+  .paa-blekk .knapp > .pil, .prisvalg-svart .knapp > .pil { color: var(--kritt); }
+  .paa-blekk .knapp:hover, .prisvalg-svart .knapp:hover { color: var(--blekk); }
+  @media (hover: hover) and (pointer: fine) {
+    .paa-blekk .knapp:has(> .pil):hover::before, .prisvalg-svart .knapp:has(> .pil):hover::before { background: var(--knapp-fyll); }
+    .paa-blekk .knapp:hover > .pil, .prisvalg-svart .knapp:hover > .pil { color: var(--blekk); }
+  }
 
   /* Etiketter. Liten prikk foran, aldri sperret versal-eyebrow. */
   .etikett {
@@ -357,7 +404,22 @@
   /* ----------------------------------------------------------------
      Toppen
      ---------------------------------------------------------------- */
-  .topp { position: sticky; top: 0; z-index: 80; background: var(--felt); }
+  /* Toppen er lett gjennomsiktig med uskarphet bak (1.12.2026), og får en
+     hårstrek under seg når siden er rullet. Streken er knyttet til
+     rulleposisjonen der nettleseren støtter det. */
+  .topp {
+    position: sticky; top: 0; z-index: 80;
+    background: rgb(255 255 255 / .82);
+    -webkit-backdrop-filter: saturate(1.6) blur(16px); backdrop-filter: saturate(1.6) blur(16px);
+  }
+  .topp::after {
+    content: ""; position: absolute; inset: auto 0 0; height: 1px;
+    background: var(--felt-kant); opacity: 0; pointer-events: none;
+  }
+  @supports (animation-timeline: scroll()) {
+    .topp::after { animation: topp-strek linear both; animation-timeline: scroll(root block); animation-range: 0 6rem; }
+  }
+  @keyframes topp-strek { to { opacity: 1; } }
   .topp-inn { display: flex; align-items: center; gap: 1rem; min-height: 4.75rem; }
   .topp .merke { font-size: 1.375rem; padding-block: .35rem; }
   .topp-nav { display: none; gap: 1.25rem; margin-left: auto; font-size: .875rem; color: var(--blekk-mykt); }
@@ -542,9 +604,7 @@
   }
   @keyframes sverm-rull { to { scale: 1.22; opacity: .55; } }
 
-  .sverm-bilde, .sverm-kort {
-    box-shadow: 0 0 0 1px rgba(17, 17, 19, .06), 0 1.25rem 2.5rem -1.25rem rgba(17, 17, 19, .3);
-  }
+  .sverm-bilde, .sverm-kort { box-shadow: var(--skygge-kort-loftet); }
   .sverm-bilde img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
   .sverm-kort {
     background: var(--hvit); color: var(--blekk); text-align: left;
@@ -706,9 +766,18 @@
     .galleri-pause { display: none; }
   }
 
-  .knapp-tom { background: var(--hvit); color: var(--blekk); border-color: var(--felt-kant); }
+  /* Den åpne knappen: prikken er blekk, og den fyller knappen svart. */
+  .knapp-tom {
+    background: var(--hvit); color: var(--blekk); border-color: var(--felt-kant);
+    --knapp-prikk: var(--blekk); --knapp-fyll: var(--blekk);
+    box-shadow: 0 1px 2px rgba(17, 17, 19, .05);
+  }
   .knapp-tom::before { background: var(--kort); }
   .knapp-tom:hover { color: var(--blekk); }
+  .knapp-tom > .pil { color: var(--kritt); }
+  @media (hover: hover) and (pointer: fine) {
+    .knapp-tom:has(> .pil):hover { color: var(--kritt); }
+  }
 
   /* ----------------------------------------------------------------
      Om meg. Portrett i 3:4 ved siden av ett langt utsagn.
@@ -1705,11 +1774,21 @@
   .eksempler::-webkit-scrollbar { display: none; }
   .eksempel { flex: 0 0 min(80%, 22rem); scroll-snap-align: center; }
   .eksempel a { display: grid; gap: .9rem; }
-  .eksempel img {
-    width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top;
-    border-radius: clamp(1rem, 2vw, 1.5rem); background: var(--kort);
-    box-shadow: 0 0 0 1px rgba(17, 17, 19, .07);
+  .eksempel-bilde.glare-hover {
+    display: grid; width: 100%;
+    background: var(--kort); box-shadow: var(--skygge-kort);
     transition: transform .5s var(--e), box-shadow .5s var(--e);
+  }
+  .eksempel img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+  /* «Se casen» kommer opp nede til venstre på bildet når musa går over. */
+  .eksempel-merke {
+    position: absolute; left: .75rem; bottom: .75rem; z-index: 3;
+    display: inline-flex; align-items: center; gap: .4rem; padding: .5rem .8rem;
+    border-radius: 999px; background: var(--hvit); color: var(--blekk);
+    font-size: .8125rem; font-weight: 600; line-height: 1;
+    box-shadow: 0 .5rem 1rem -.5rem rgba(17, 17, 19, .4);
+    opacity: 0; translate: 0 .5rem;
+    transition: opacity .3s var(--e), translate .4s var(--e);
   }
   .eksempel-tekst {
     display: flex; gap: .6rem; align-items: baseline;
@@ -1726,7 +1805,8 @@
   .eksempel:nth-child(6n+5) .eksempel-tekst::before { background: var(--oransje); }
   .eksempel:nth-child(6n+6) .eksempel-tekst::before { background: var(--rosa); }
   @media (hover: hover) and (pointer: fine) {
-    .eksempel a:hover img { transform: translateY(-6px) scale(1.015); box-shadow: 0 0 0 1px rgba(17, 17, 19, .07), 0 1.75rem 3rem -1.5rem rgba(17, 17, 19, .35); }
+    .eksempel a:hover .eksempel-bilde { transform: translateY(-6px); box-shadow: var(--skygge-kort-loftet); }
+    .eksempel a:hover .eksempel-merke { opacity: 1; translate: 0 0; }
   }
   @media (min-width: 48rem) {
     .eksempler {
@@ -1872,6 +1952,9 @@
   .u-kort.b { background: var(--gronn); }
   .u-kort.c { background: var(--lilla); }
   .bestilling-handling { margin-top: clamp(1.5rem, 3vw, 2.25rem); }
+  /* Markert tekst i merkefargen, og tall som står stille i bredden. */
+  ::selection { background: var(--gul); color: var(--blekk); }
+  .pris-tall, .vekstpanel-pris b, .omtalevegg-tall { font-variant-numeric: tabular-nums; }
   /* Google-merket ved vurderingen. Følger tekststørrelsen, ikke tekstfargen. */
   .google-g { display: inline-block; width: 1em; height: 1em; vertical-align: -.14em; flex: none; }
   /* Tallet teller opp, og skal ikke dytte på teksten bak seg mens det gjør det. */
