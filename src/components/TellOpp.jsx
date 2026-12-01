@@ -11,7 +11,8 @@ import { gsap } from 'gsap';
    leser. */
 const TellOpp = ({ tekst }) => {
   const ref = useRef(null);
-  const treff = /^(\d+)(.*)$/.exec(tekst);
+  // Bare hele tall med mellomrom etter. «4,9 av 5» skal stå urørt.
+  const treff = /^(\d+)(\s.*)$/.exec(tekst);
 
   useEffect(() => {
     const el = ref.current;

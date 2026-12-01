@@ -148,18 +148,22 @@ resten av denne fila som beskriver oppskalert.no.
 - **Heroen er merkenavnet brukt som ord:** «Bedriften din, oppskalert.»
   Første linje er liten og byttes én runde ved lasting (Bedriften,
   Nettsiden, Synligheten). «oppskalert.» er gigantisk, skaleres opp ved
-  lasting og skifter sakte farge mellom blå, lilla og grønn. Tilbudet «før
-  du betaler en krone» står i avsnittet under.
+  lasting og skifter sakte farge mellom blå, lilla og grønn.
 - **Én bevegelse går igjen: noe lite som blir stort.** Svermen i heroen
   (`Sverm.jsx`) skyter ut fra midten som fargede prikker. Eksemplene
   (`Eksempler.jsx`) deles ut fra en bunke. Omtalene (`OmtaleVegg.jsx`)
   spretter inn som bobler. Ingenting ruller av seg selv, så ingen
   pauseknapp trengs. Det som står på kortene skal være sant og kunne vises
   til.
-- **Bestilling** (`Bestilling.jsx`) viser tilbudet som en scene: en melding
-  skrives, en prikk jobber, et utkast bygges. Meldingen er et eksempel og
-  utkastet en skisse av fargede blokker, aldri en ekte kundeside under et
-  oppdiktet firma.
+- **Forsiden skal vise et etablert firma.** Den gir nesten ingen
+  henvendelser, jobben dens er førsteinntrykket. Derfor står bevis først
+  (21 bedrifter, 4,9 på Google), og gratis utkast, 48 timer og pris er
+  tatt ut av heroen. Aleksander står som ansvarlig, ikke som den som tar
+  telefonen.
+- **Bestilling** (`Bestilling.jsx`) viser veien fra første melding til
+  lansert side som en scene: en melding skrives, en prikk jobber, en side
+  bygges. Meldingen er et eksempel og siden en skisse av fargede blokker,
+  aldri en ekte kundeside under en oppdiktet melding.
 - **Spørsmålsboksen** (`Chat.jsx`) nede til høyre har ikke noe API. Svarene
   er `sporsmal` fra FAQ-en, og finnes det ikke svar, sier den det og viser
   telefonnummeret. Den later aldri som om en robot har tenkt.
@@ -169,9 +173,12 @@ resten av denne fila som beskriver oppskalert.no.
   er valgt bort, fordi siden selger fart.
 - **Ordbytte med farge** er `ByttOrd.jsx` og `useOrdbytte`: én runde, under
   fem sekunder, står stille ved redusert bevegelse.
-- **Rekkefølgen:** hero, eksempler, fakta, bestilling, tjenester, omtaler, om meg,
-  priser, redigering, spørsmål, pakkevelger. Trygghetsbåndet, laptopen med
-  Prana-siden og det store sitatet er tatt ut av forsiden.
+- **Rekkefølgen følger det en kald-mail-mottaker lurer på:** hero,
+  eksempler, fakta, tjenester, priser, omtaler, om meg, prosess,
+  redigering, spørsmål, pakkevelger. Ni av ti besøkende kommer fra en mail
+  og vil se arbeid, tilbud, pris og hvem som står bak. Knappene i heroen
+  går til priser og arbeid. Trygghetsbåndet, laptopen med Prana-siden og
+  det store sitatet er tatt ut av forsiden.
 - Bare forsiden er bygget om. Undersidene har fortsatt sand og fersken.
 
 ## 1. Overview

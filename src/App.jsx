@@ -121,25 +121,26 @@ const Hero = () => {
           <span className="tittel-merke"><span>oppskalert<i>.</i></span></span>
         </h1>
         <p data-reveal className="inn" style={{ '--d': '220ms' }}>
-          Webdesign og ny hjemmeside for bedrifter i hele Norge, fra 8 990 kr.
-          Vil du vokse videre, får jeg deg funnet i Google og ChatGPT, måned
-          for måned. Du ser utkastet før du betaler en krone.
+          Webdesign, hjemmeside og synlighet i Google og AI-søk for norske
+          bedrifter. 21 bedrifter har valgt Oppskalert.
         </p>
         <div data-reveal className="hero-handling inn" style={{ '--d': '320ms' }}>
           {/* Knappen trekkes litt mot musepekeren (Magnet fra React Bits).
               Virker ikke på berøring og står stille med redusert bevegelse. */}
+          {/* Ni av ti som kommer hit har fått en mail fra meg og vil se
+              pris og arbeid før de svarer (Aleksander 1.12.2026). Derfor
+              går knappene dit, og kontakt står i toppmenyen. */}
           <Magnet padding={50} magnetStrength={3}>
-            <Link className="knapp" to={ruter.kontakt}>
-              Få et gratis utkast <PilOpp className="pil" />
-            </Link>
+            <a className="knapp" href="#priser">Se priser <PilOpp className="pil" /></a>
           </Magnet>
-          <Link className="knapp knapp-tom" to={ruter.arbeid}>Se hva jeg har laget</Link>
+          <Link className="knapp knapp-tom" to={ruter.arbeid}>Se arbeidet</Link>
         </div>
-        {/* Ansiktet bak siden, rett under knappene. Hele salgsargumentet er
-            at det er én person, og da skal personen synes før folden. */}
+        {/* Ansiktet bak siden, rett under knappene. Fra 1.12.2026 står
+            han som ansvarlig, ikke som den som tar telefonen: forsiden skal
+            vise et etablert firma, se kommentaren over FAKTA. */}
         <p data-reveal className="hero-person inn" style={{ '--d': '400ms' }}>
           <img src="/founders/aleksander-160.webp" alt="" width="80" height="80" />
-          <span><b>{kontakt.navn}</b> Jeg bygger siden og tar telefonen selv.</span>
+          <span><b>{kontakt.navn}</b> Grunnlegger. Ansvarlig for hvert prosjekt, fra plan til lansering.</span>
         </p>
         <Vurdering />
       </div>
@@ -147,19 +148,22 @@ const Hero = () => {
   );
 };
 
-/* Fire korte fakta under kunderaden. Grepet er fra en konkurrents
-   gratis-SEO-side (lest 11.11.2026): en stripe som svarer på det folk
-   lurer på før de leser videre. Her er det skepsisen mot en leverandør
-   som er én person og ny.
+/* Fire korte fakta under eksemplene. Fra 1.12.2026 er det bevis først:
+   hvor mange som har valgt Oppskalert, og hva de sier. Aleksander: siden
+   gir nesten ingen henvendelser, jobben dens er førsteinntrykket, og to
+   store kunder sa nei fordi firmaet er nytt. «48 timer til utkastet» sto
+   først før, og er tatt ut av forsiden sammen med resten av
+   gratis-utkast-tonen i heroen.
 
    21 er prospects med stage='sold' i ringeappen, talt 11.11.2026. Tallet
-   oppdateres for hånd, og det skal være talt, aldri rundet opp. */
+   oppdateres for hånd, og det skal være talt, aldri rundet opp. Det står
+   også i avsnittet i heroen. */
 const FAKTA = [
-  ['48 timer', 'til du ser utkastet'],
+  ['21 bedrifter', 'har valgt Oppskalert'],
+  vurdering && [`${String(vurdering.score).replace('.', ',')} av 5`, `på ${vurdering.kilde}`],
   ['Fast pris', 'avtalt før jeg begynner'],
   ['Ingen binding', 'på noen av avtalene'],
-  ['21 bedrifter', 'har valgt Oppskalert'],
-];
+].filter(Boolean);
 
 const FaktaStripe = () => (
   <div className="wrap">
@@ -439,17 +443,20 @@ const Home = () => (
         fjernes igjen, og dempet med redusert bevegelse. */}
     <ClickSpark sparkColor={GNISTER} shape="dot" sparkCount={10} sparkRadius={38} sparkWidth={4} duration={650}>
     <Hero />
-    {/* Rekkefølgen er lagt om 1.12.2026 (Aleksander: alt skal være nytt,
-        og siden tok for mye høyde). Ut: trygghetsbåndet («Du eier siden»),
-        som FAQ-en allerede svarer på, laptopen med Prana-siden og det
-        store sitatet. Redigeringen er flyttet ned under prisene. */}
+    {/* Rekkefølgen er lagt om 1.12.2026. Ni av ti besøkende kommer fra en
+        kald mail og vil vite fire ting før de svarer: er han seriøs, hva
+        tilbyr han, hva koster det, og hvem er han. Seksjonene står i den
+        rekkefølgen: arbeid og tall, tjenester, priser, omtaler, om meg.
+        Prosessen og redigeringen kommer etterpå.
+        Ut av forsiden: trygghetsbåndet («Du eier siden»), som FAQ-en
+        allerede svarer på, laptopen med Prana-siden og det store sitatet. */}
     <Eksempler />
     <FaktaStripe />
-    <Bestilling />
     <TjenesteSeksjon />
+    <Priser visAlltidMed={false} />
     <OmtaleVegg />
     <OmMegSeksjon />
-    <Priser visAlltidMed={false} />
+    <Bestilling />
     <RedigeringSeksjon />
     <FaqSeksjon />
     <div className="band farge-gronn"><Utkastvelger /></div>

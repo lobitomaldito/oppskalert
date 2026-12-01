@@ -991,7 +991,9 @@
   .bytt-ord.er-ute { animation: bytt-ut .55s var(--e) both; }
   .bytt-start .bytt-ord.er-inne { animation: none; }
   @keyframes bytt-inn { from { transform: translateY(110%); } }
-  @keyframes bytt-ut { to { transform: translateY(-110%); } }
+  /* 140 %, ikke 110: ordet blir stående der det ender, og med 110 stakk
+     halene på g og y ned i vinduet igjen. */
+  @keyframes bytt-ut { to { transform: translateY(-140%); } }
 
   /* Laptopen på forsiden: innholdet zoomer fra 1,12 til 1 mens den rulles
      inn, knyttet til rulleposisjonen og ikke til et tidsur. */
