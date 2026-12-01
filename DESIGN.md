@@ -122,13 +122,14 @@ components:
 
 # Design System: Oppskalert
 
-## 0. Ny forside (1. desember 2026, på gren, ikke live)
+## 0. Ny forside (live 1. desember 2026)
 
-Grenen `claude/jolly-meitner-p5nyca` snur rasjonert-aksent-regelen i
-seksjon 2 med vilje. Aleksander vil ha hvitt, flere farger og et snillere,
-mer levende uttrykk, lånt fra de store teknologiselskapenes reklame, og
-alt på forsiden skal være nytt. Til grenen er godkjent og merget, er det
-resten av denne fila som beskriver oppskalert.no.
+Den nye forsiden (grenen `claude/jolly-meitner-p5nyca`, merget 1. desember)
+snur rasjonert-aksent-regelen i seksjon 2 med vilje. Aleksander vil ha hvitt,
+flere farger og et snillere, mer levende uttrykk, lånt fra de store
+teknologiselskapenes reklame, og alt på forsiden skal være nytt. Der denne
+seksjonen og resten av fila er uenige, gjelder denne seksjonen. Resten er
+ikke skrevet om ennå.
 
 - **Seks farger i tre styrker**, alle i `:root` i `src/index.css`: gul, blå,
   oransje, lilla, rosa og grønn. Flaten (`--bla`) er til prikker, ikoner og

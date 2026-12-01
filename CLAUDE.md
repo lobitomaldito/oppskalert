@@ -27,7 +27,7 @@ og **Switzer** (tekst) fra fontbiblioteket, begge ITF Free Font License.
 Suisse Int'l er fjernet fra repoet. Plus Jakarta Sans 800 er låst til
 ordmerket.
 
-På grenen `claude/jolly-meitner-p5nyca` (1. desember 2026, ikke live) står
+Fra den nye forsiden (live 1. desember 2026) står
 overskriftene i Plus Jakarta Sans som variabel fil, under CSS-navnet
 `Jakarta`. SIL Open Font License, se `public/fonts/OFL-plus-jakarta-sans.txt`.
 
