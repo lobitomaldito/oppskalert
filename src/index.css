@@ -1872,6 +1872,8 @@
   .u-kort.b { background: var(--gronn); }
   .u-kort.c { background: var(--lilla); }
   .bestilling-handling { margin-top: clamp(1.5rem, 3vw, 2.25rem); }
+  /* Google-merket ved vurderingen. Følger tekststørrelsen, ikke tekstfargen. */
+  .google-g { display: inline-block; width: 1em; height: 1em; vertical-align: -.14em; flex: none; }
   /* Tallet teller opp, og skal ikke dytte på teksten bak seg mens det gjør det. */
   .tell-opp { font-variant-numeric: tabular-nums; }
 

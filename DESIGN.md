@@ -145,9 +145,9 @@ resten av denne fila som beskriver oppskalert.no.
   Etiketter uten seksjonsfarge har grå prikk, stjernene er gull.
 - **Overskriftene står i Plus Jakarta Sans 700**, samme font som ordmerket.
   Det snur regelen «Display står i 300, aldri i 700» i seksjon 3.
-- **Heroen er merkenavnet brukt som ord:** «Bedriften din, oppskalert.»
-  Første linje er liten og byttes én runde ved lasting (Bedriften,
-  Nettsiden, Synligheten). «oppskalert.» er gigantisk, skaleres opp ved
+- **Heroen er merkenavnet brukt som ord:** «Få bedriften oppskalert.»
+  Første linje er liten og byttes én runde ved lasting (bedriften,
+  nettsiden, synligheten). «oppskalert.» er gigantisk, skaleres opp ved
   lasting og skifter sakte farge mellom blå, lilla og grønn.
 - **Én bevegelse går igjen: noe lite som blir stort.** Svermen i heroen
   (`Sverm.jsx`) skyter ut fra midten som fargede prikker. Eksemplene

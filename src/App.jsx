@@ -19,7 +19,7 @@ import { sporsmal } from './lib/demo-innhold';
 import { useReveal } from './lib/useReveal';
 import { useOrdbytte } from './lib/useOrdbytte';
 import { SideVeksler, SokDemo } from './components/TjenesteBilder';
-import { LinkedIn, PilHoyre, PilOpp } from './components/Ikon';
+import { GoogleG, LinkedIn, PilHoyre, PilOpp } from './components/Ikon';
 import { track } from './lib/analytics';
 
 /* Studio-mal-forsiden, portert ord for ord fra demoen (mal3.src.html,
@@ -72,7 +72,7 @@ const Vurdering = () => {
       <span>
         {score} av 5 på{' '}
         <a href={vurdering.url} target="_blank" rel="noopener noreferrer">
-          {vurdering.kilde}
+          <GoogleG /> {vurdering.kilde}
           <span className="skjult"> (åpnes i ny fane)</span>
         </a>
       </span>
@@ -82,7 +82,8 @@ const Vurdering = () => {
 
 /* Heroen (1.12.2026, Aleksander: noe helt nytt, mer om å oppskalere, og
    mindre oransje). Overskriften er merkenavnet brukt som det ordet det
-   er: «Bedriften din, oppskalert.» Første linje er liten og byttes én
+   er: «Få bedriften oppskalert.» (Den het «Bedriften din, oppskalert.»
+   først, som er engelsk setningsbygning.) Første linje er liten og byttes én
    runde når siden lastes. «oppskalert.» er gigantisk: ordet skaleres opp
    fra samme størrelse som linja over, og skifter sakte farge mellom blå,
    lilla og grønn. Rundt teksten står Sverm.
@@ -97,7 +98,7 @@ const Vurdering = () => {
    ordene som vises er pynt tegnet med attr(), som i ByttOrd.
 
    Modulkonstant, ellers starter klokka på nytt ved hver render. */
-const HERO_ORD = ['Bedriften', 'Nettsiden', 'Synligheten'];
+const HERO_ORD = ['bedriften', 'nettsiden', 'synligheten'];
 
 const Hero = () => {
   const container = useReveal(100);
@@ -108,12 +109,12 @@ const Hero = () => {
       <div className="wrap hero-tekst">
         <p data-reveal className="etikett hero-etikett inn" style={{ '--d': '60ms' }}>Webdesign for bedrifter</p>
         <h1 className={forrige === null ? 'tittel-ny bytt-start' : 'tittel-ny'}>
-          <span className="skjult">Bedriften, nettsiden og synligheten din,</span>
+          <span className="skjult">Få bedriften, nettsiden og synligheten</span>
           <span className="bytt-vindu tittel-bytt" aria-hidden="true">
             {HERO_ORD.map((tekst, k) => (
               <span
                 key={tekst}
-                data-ord={`${tekst} din,`}
+                data-ord={`Få ${tekst}`}
                 className={`bytt-ord${k === i ? ' er-inne' : k === forrige ? ' er-ute' : ''}`}
               />
             ))}
@@ -121,8 +122,9 @@ const Hero = () => {
           <span className="tittel-merke"><span>oppskalert<i>.</i></span></span>
         </h1>
         <p data-reveal className="inn" style={{ '--d': '220ms' }}>
-          Webdesign, hjemmeside og synlighet i Google og AI-søk for norske
-          bedrifter. 21 bedrifter har valgt Oppskalert.
+          Oppskalert er vekstpartner for norske bedrifter. Jeg står for
+          webdesign og hjemmeside, og sørger for at kundene finner deg i
+          Google og AI-søk.
         </p>
         <div data-reveal className="hero-handling inn" style={{ '--d': '320ms' }}>
           {/* Knappen trekkes litt mot musepekeren (Magnet fra React Bits).
@@ -131,9 +133,9 @@ const Hero = () => {
               pris og arbeid før de svarer (Aleksander 1.12.2026). Derfor
               går knappene dit, og kontakt står i toppmenyen. */}
           <Magnet padding={50} magnetStrength={3}>
-            <a className="knapp" href="#priser">Se priser <PilOpp className="pil" /></a>
+            <Link className="knapp" to={ruter.arbeid}>Se arbeidet <PilOpp className="pil" /></Link>
           </Magnet>
-          <Link className="knapp knapp-tom" to={ruter.arbeid}>Se arbeidet</Link>
+          <a className="knapp knapp-tom" href="#priser">Se priser</a>
         </div>
         {/* Ansiktet bak siden, rett under knappene. Fra 1.12.2026 står
             han som ansvarlig, ikke som den som tar telefonen: forsiden skal
@@ -160,7 +162,7 @@ const Hero = () => {
    også i avsnittet i heroen. */
 const FAKTA = [
   ['21 bedrifter', 'har valgt Oppskalert'],
-  vurdering && [`${String(vurdering.score).replace('.', ',')} av 5`, `på ${vurdering.kilde}`],
+  vurdering && [`${String(vurdering.score).replace('.', ',')} av 5`, <>på <GoogleG /> {vurdering.kilde}</>],
   ['Fast pris', 'avtalt før jeg begynner'],
   ['Ingen binding', 'på noen av avtalene'],
 ].filter(Boolean);
@@ -190,8 +192,8 @@ const OmMegSeksjon = () => {
         <div data-reveal className="inn" style={{ '--d': '100ms' }}>
           <p className="etikett">Om meg</p>
           <h2 className="utsagn">
-            Jeg heter Aleksander og bygger hver side selv.{' '}
-            <span>Du får ett telefonnummer og samme person fra første skisse til siden er oppe.</span>
+            Jeg heter Aleksander MacKee og driver Oppskalert.{' '}
+            <span>Den som planlegger prosjektet ditt, er den som bygger det og følger det opp etterpå.</span>
           </h2>
           <p className="ommeg-lenke">
             <Link className="knapp knapp-tom" to={ruter.om}>Mer om meg <PilHoyre className="pil" /></Link>
@@ -231,8 +233,8 @@ const TJENESTER_FORSIDE = [
   {
     navn: 'Ny nettside',
     til: ruter.nyNettside,
-    kort: 'Du får et utkast innen 48 timer.',
-    mer: 'Liker du det, er siden ute på en til to uker.',
+    kort: 'En side som forklarer hva du gjør og får folk til å ta kontakt.',
+    mer: 'Ute på ditt eget domene på en til to uker.',
     bilde: <SideVeksler />,
   },
   {
@@ -255,7 +257,7 @@ const TjenesteSeksjon = () => {
     <section ref={container} className="seksjon band farge-bla">
       <div className="wrap">
         <div data-reveal className="seksjonstopp inn">
-          <h2>Ny side, eller flere kunder fra <ByttOrd ord={FUNNET_I} /></h2>
+          <h2>Flere kunder fra <ByttOrd ord={FUNNET_I} /></h2>
         </div>
         <ul data-reveal className="tjenester tjenester-forside inn" style={{ '--d': '80ms' }}>
           {TJENESTER_FORSIDE.map((t) => (

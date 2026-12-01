@@ -15,7 +15,7 @@ import { PilHoyre } from './Ikon';
    vokser til full størrelse, samme bevegelse som svermen i heroen. På
    mobil er det én rad som brukeren selv drar i, så ingenting ruller av
    seg selv og ingen pauseknapp trengs. */
-const UTVALG = ['prana-yoga', 'woxen-hage', 'jakobsen-takst', 'progressive-diplomacy', 'steinar-husby', 'terapihusene'];
+const UTVALG = ['alpha-negotiations', 'terapihusene', 'jakobsen-takst', 'lillebekk', 'woxen-hage', 'prana-yoga'];
 const kort = UTVALG.map((slug) => caser.find((c) => c.slug === slug)).filter(Boolean);
 
 const Eksempler = () => {
@@ -24,8 +24,8 @@ const Eksempler = () => {
     <section ref={container} className="seksjon farge-gronn">
       <div className="wrap">
         <div data-reveal className="seksjonstopp eksempler-topp inn">
-          <h2>Sider som er ute og <span className="ord-farge">jobber</span></h2>
-          <Link className="knapp knapp-tom" to={ruter.arbeid}>Se alt jeg har laget <PilHoyre className="pil" /></Link>
+          <h2>Kunder fra Kristiansand til <span className="ord-farge">Harstad</span></h2>
+          <Link className="knapp knapp-tom" to={ruter.arbeid}>Se alt arbeidet <PilHoyre className="pil" /></Link>
         </div>
         <ul data-reveal className="eksempler inn">
           {kort.map((c, n) => (

@@ -55,7 +55,7 @@ const Sverm = () => {
 
   return (
     <div ref={ref} className="sverm" aria-hidden="true">
-      <div className="sverm-ting sverm-side-a"><div className="sverm-kropp sverm-bilde">{bilde('prana-yoga')}</div></div>
+      <div className="sverm-ting sverm-side-a"><div className="sverm-kropp sverm-bilde">{bilde('alpha-negotiations')}</div></div>
       <div className="sverm-ting sverm-sok"><div className="sverm-kropp sverm-ikon"><Sok /></div></div>
       <div className="sverm-ting sverm-treff">
         <div className="sverm-kropp sverm-kort">
@@ -67,11 +67,11 @@ const Sverm = () => {
       <div className="sverm-ting sverm-pil"><div className="sverm-kropp sverm-ikon"><PilOpp /></div></div>
       <div className="sverm-ting sverm-ring"><div className="sverm-kropp sverm-ikon"><Telefon /></div></div>
       <div className="sverm-ting sverm-prikk"><div className="sverm-kropp" /></div>
-      <div className="sverm-ting sverm-side-b"><div className="sverm-kropp sverm-bilde">{bilde('progressive-diplomacy')}</div></div>
+      <div className="sverm-ting sverm-side-b"><div className="sverm-kropp sverm-bilde">{bilde('terapihusene')}</div></div>
       <div className="sverm-ting sverm-soyler"><div className="sverm-kropp"><i /><i /><i /></div></div>
       <div className="sverm-ting sverm-ny"><div className="sverm-kropp sverm-kort"><i /> Ny henvendelse</div></div>
       <div className="sverm-ting sverm-penn"><div className="sverm-kropp sverm-ikon"><Penn /></div></div>
-      <div className="sverm-ting sverm-side-c"><div className="sverm-kropp sverm-bilde">{bilde('woxen-hage')}</div></div>
+      <div className="sverm-ting sverm-side-c"><div className="sverm-kropp sverm-bilde">{bilde('lillebekk')}</div></div>
     </div>
   );
 };

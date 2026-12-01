@@ -1,7 +1,7 @@
 import { googleOmtaler } from '../lib/demo-innhold';
 import { vurdering } from '../lib/site';
 import { useReveal } from '../lib/useReveal';
-import { PilOpp } from './Ikon';
+import { GoogleG, PilOpp } from './Ikon';
 import { Stjerner } from './Sitatkort';
 
 /* Omtalene på forsiden som en vegg av fargede bobler (1.12.2026). De sto
@@ -29,7 +29,7 @@ const OmtaleVegg = () => {
                 <span className="omtalevegg-tall">{score}</span>
                 <span>
                   <Stjerner score={vurdering.score} />
-                  <span className="omtalevegg-kilde">av 5 på {vurdering.kilde}</span>
+                  <span className="omtalevegg-kilde">av 5 på <GoogleG /> {vurdering.kilde}</span>
                 </span>
               </h2>
             )}
