@@ -271,6 +271,7 @@
     text-transform: lowercase;
     line-height: 1;
     display: inline-block;
+    white-space: nowrap; /* punktumet brakk ned på egen linje ved 320 px */
   }
   .merke i { font-style: normal; color: var(--oransje-ord); }
   .paa-blekk .merke i { color: var(--oransje); }

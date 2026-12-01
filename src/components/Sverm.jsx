@@ -106,7 +106,7 @@ const Sverm = () => {
 
   return (
     <div ref={ref} className="sverm" aria-hidden="true">
-      <div className="sverm-ting sverm-side-a"><div className="sverm-kropp sverm-bilde">{bilde('alpha-negotiations')}</div></div>
+      <div className="sverm-ting sverm-side-a"><div className="sverm-kropp sverm-bilde">{bilde('cecile-moroni')}</div></div>
       <div className="sverm-ting sverm-sok"><div className="sverm-kropp sverm-ikon"><Sok /></div></div>
       <div className="sverm-ting sverm-treff">
         <div className="sverm-kropp sverm-kort">

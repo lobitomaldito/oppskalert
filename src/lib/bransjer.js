@@ -211,7 +211,7 @@ export const bransjer = [
       'Pris eller fra-pris, hvis du vil vise den',
       'Rask lasting på mobil, også med video',
     ],
-    caser: ['steinar-husby', 'katrin-brubakk', 'tore-sunde-rasmussen', 'alpha-negotiations'],
+    caser: ['cecile-moroni', 'steinar-husby', 'katrin-brubakk', 'tore-sunde-rasmussen', 'alpha-negotiations'],
     faq: [
       { q: 'Hva koster en nettside for en foredragsholder?', a: prisSvar('et bookingskjema som regner ut pris') },
       {
