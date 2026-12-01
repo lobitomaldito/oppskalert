@@ -1,22 +1,27 @@
 import { useEffect, useRef } from 'react';
-import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import SEO from './components/SEO';
 import { Shell } from './components/Layout';
-import Sitatkort, { Stjerner } from './components/Sitatkort';
+import { Stjerner } from './components/Sitatkort';
 import Priser from './components/Priser';
-import BredtSitat from './components/BredtSitat';
-import StigendeOrd from './components/StigendeOrd';
-import PultMockup from './components/PultMockup';
+import ByttOrd from './components/ByttOrd';
+import Sverm from './components/Sverm';
+import Merkeord from './components/Merkeord';
+import Flom from './components/Flom';
+import Eksempler from './components/Eksempler';
+import OmtaleVegg from './components/OmtaleVegg';
+import Bestilling from './components/Bestilling';
+import Chat from './components/Chat';
+import TellOpp from './components/TellOpp';
+import ClickSpark from './components/reactbits/ClickSpark';
+import Magnet from './components/reactbits/Magnet';
 import Utkastvelger from './components/Utkastvelger';
 import { faqSchema, kontakt, ruter, vurdering } from './lib/site';
 import { sporsmal } from './lib/demo-innhold';
 import { useReveal } from './lib/useReveal';
-import Film from './components/Film';
+import { useOrdbytte } from './lib/useOrdbytte';
 import { SideVeksler, SokDemo } from './components/TjenesteBilder';
-import {
-  Hengelas, LinkedIn, Pause, PilHoyre, PilOpp, Spill,
-} from './components/Ikon';
+import { GoogleG, LinkedIn, PilHoyre, PilOpp } from './components/Ikon';
 import { track } from './lib/analytics';
 
 /* Studio-mal-forsiden, portert ord for ord fra demoen (mal3.src.html,
@@ -69,7 +74,7 @@ const Vurdering = () => {
       <span>
         {score} av 5 på{' '}
         <a href={vurdering.url} target="_blank" rel="noopener noreferrer">
-          {vurdering.kilde}
+          <GoogleG /> {vurdering.kilde}
           <span className="skjult"> (åpnes i ny fane)</span>
         </a>
       </span>
@@ -77,130 +82,99 @@ const Vurdering = () => {
   );
 };
 
-/* Kundesidene i én rad under heroen, slik solidmedia.no viser
-   kundecasene sine rett under folden. Bildene er de ferdige flisene i
-   public/websider/vegg (laget av scripts/vegg-mockups.py), med det ekte
-   skjermbildet av kundens side på skjermen.
+/* Heroen (1.12.2026, Aleksander: noe helt nytt, mer om å oppskalere, og
+   mindre oransje). Overskriften er merkenavnet brukt som det ordet det
+   er: «Få bedriften oppskalert.» (Den het «Bedriften din, oppskalert.»
+   først, som er engelsk setningsbygning.) Første linje er liten og byttes én
+   runde når siden lastes. «oppskalert.» er gigantisk: ordet skaleres opp
+   fra samme størrelse som linja over, og skifter sakte farge mellom blå,
+   lilla og grønn. Rundt teksten står Sverm.
 
-   Raden ruller sakte mot venstre (ønsket av Aleksander 26.10.2026). Sporet
-   har bildene to ganger og flyttes halve bredden sin, så sløyfen er sømløs
-   uten JavaScript. JavaScript styrer bare pauseknappen: WCAG 2.2.2 krever
-   at bevegelse som varer over fem sekunder kan stoppes. Dekor for skjermlesere:
-   knappen «Se hva jeg har laget» rett over går til /arbeid, der de samme
-   prosjektene står med navn og lenke.
+   «Bedriften» står først og sist fordi målet er løpende avtaler (SEO og
+   synlighet), ikke bare én nettside. Etiketten over og avsnittet under
+   sier hva det faktisk er, ellers kunne overskriften vært hvem som helst.
 
-   Prana Yoga Studio fikk første plass 9.11.2026, og Katrin Brubakk ble
-   flyttet bakerst, begge etter ønske fra Aleksander.
+   Tilbudet som sto i H1 før («før du betaler en krone») står i avsnittet
+   under, sammen med søkeordene «webdesign» og «hjemmeside», se SEO.md
+   punkt 12. Teksten i DOM-en er én setning med alle tre ordene, og
+   ordene som vises er pynt tegnet med attr(), som i ByttOrd.
 
-   Seksjonen «Sider som er i drift nå» sto rett under til 26.10.2026.
-   Aleksander tok den ut: raden viser allerede eksemplene. */
-/* Tredje felt er en film som spilles i flisen i stedet for stillbildet.
-   Prana-filmen (23.11.2026) er et opptak av pranayogakristiansand.no på
-   390 px, lagt perspektivriktig inn i telefonskjermen i samme mockup.
-   Jakobsen-flisen er opptaket av jtob.no rett, og stillbildet er første
-   bilde i filmen, så plakaten og filmen er like. */
-const GALLERI = [
-  ['prana-yoga-mobil', 2 / 3, '/websider/film/prana-yoga-vegg.mp4'],
-  ['woxen-hage-pc', 1],
-  ['melanie-dahl-mobil', 2 / 3],
-  ['alpha-negotiations-pc', 4 / 5],
-  ['jakobsen-takst-mobil', 2 / 3, '/websider/film/jakobsen-takst-vegg.mp4'],
-  ['appstart-pc', 1],
-  ['katrin-brubakk-mobil', 2 / 3],
-];
-
-const HeroGalleri = () => {
-  const [pause, setPause] = useState(false);
-  return (
-    <div className={pause ? 'hero-galleri er-pauset' : 'hero-galleri'}>
-      <div className="galleri-spor" aria-hidden="true">
-        {[...GALLERI, ...GALLERI].map(([fil, forhold, film], i) => (
-          film ? (
-            <Film
-              key={i}
-              spill={!pause}
-              src={film}
-              poster={`/websider/vegg/${fil}.webp`}
-              width="480"
-              height={Math.round(480 / forhold)}
-              style={{ aspectRatio: forhold }}
-            />
-          ) : (
-            <img
-              key={i}
-              src={`/websider/vegg/${fil}.webp`}
-              alt=""
-              width="480"
-              height={Math.round(480 / forhold)}
-              style={{ aspectRatio: forhold }}
-              decoding="async"
-            />
-          )
-        ))}
-      </div>
-      <button type="button" className="galleri-pause" aria-pressed={pause} onClick={() => setPause((p) => !p)}>
-        {pause ? <><Spill /> Spill av</> : <><Pause /> Pause</>}
-      </button>
-    </div>
-  );
-};
+   Modulkonstant, ellers starter klokka på nytt ved hver render. */
+const HERO_ORD = ['bedriften', 'nettsiden', 'synligheten'];
 
 const Hero = () => {
   const container = useReveal(100);
+  const [, { i, forrige }] = useOrdbytte(HERO_ORD.length, { vedLast: true, start: 2800, hvile: 1500 });
   return (
-    <section ref={container} className="hero">
-      <div className="wrap">
-        {/* Overskriften selger det kunden får, søkeordene står i etiketten
-            og i title-taggen. Se SEO.md, punkt 12. Aksentfargen ligger på
-            løftet, ikke på «nettsiden». */}
+    <section ref={container} className="hero hero-ny farge-bla">
+      <Flom />
+      <Sverm />
+      <div className="wrap hero-tekst">
         <p data-reveal className="etikett hero-etikett inn" style={{ '--d': '60ms' }}>Webdesign for bedrifter</p>
-        <h1>
-          <StigendeOrd tekst="Se den nye nettsiden din" />{' '}
-          <em className="aksent"><StigendeOrd tekst="før du betaler en krone." start={5} /></em>
+        <h1 className={forrige === null ? 'tittel-ny bytt-start' : 'tittel-ny'}>
+          <span className="skjult">Få bedriften, nettsiden og synligheten</span>
+          <span className="bytt-vindu tittel-bytt" aria-hidden="true">
+            {HERO_ORD.map((tekst, k) => (
+              <span
+                key={tekst}
+                data-ord={`Få ${tekst}`}
+                className={`bytt-ord${k === i ? ' er-inne' : k === forrige ? ' er-ute' : ''}`}
+              />
+            ))}
+          </span>{' '}
+          <span className="tittel-merke"><Merkeord /></span>
         </h1>
         <p data-reveal className="inn" style={{ '--d': '220ms' }}>
-          Webdesign og ny hjemmeside for bedrifter i hele Norge, fra 8 990 kr.
-          Design, tekst, koding og lansering, gjort av én person du kan ringe.
-          Utkastet er klart på 48 timer.
+          Oppskalert hjelper norske bedrifter å få flere kunder. Jeg står
+          for webdesign og hjemmeside, og sørger for at kundene finner deg
+          på Google og i AI-søk.
         </p>
         <div data-reveal className="hero-handling inn" style={{ '--d': '320ms' }}>
-          <Link className="knapp" to={ruter.kontakt}>
-            Få et gratis utkast <PilOpp className="pil" />
-          </Link>
-          <Link className="knapp knapp-tom" to={ruter.arbeid}>Se hva jeg har laget</Link>
+          {/* Knappen trekkes litt mot musepekeren (Magnet fra React Bits).
+              Virker ikke på berøring og står stille med redusert bevegelse. */}
+          {/* Ni av ti som kommer hit har fått en mail fra meg og vil se
+              pris og arbeid før de svarer (Aleksander 1.12.2026). Derfor
+              går knappene dit, og kontakt står i toppmenyen. */}
+          <Magnet padding={50} magnetStrength={3}>
+            <Link className="knapp" to={ruter.arbeid}>Se arbeidet <PilOpp className="pil" /></Link>
+          </Magnet>
+          <a className="knapp knapp-tom" href="#priser">Se priser</a>
         </div>
-        {/* Ansiktet bak siden, rett under knappene. Hele salgsargumentet er
-            at det er én person, og da skal personen synes før folden. */}
+        {/* Ansiktet bak siden, rett under knappene. Fra 1.12.2026 står
+            han som ansvarlig, ikke som den som tar telefonen: forsiden skal
+            vise et etablert firma, se kommentaren over FAKTA. */}
         <p data-reveal className="hero-person inn" style={{ '--d': '400ms' }}>
           <img src="/founders/aleksander-160.webp" alt="" width="80" height="80" />
-          <span><b>{kontakt.navn}</b> Jeg bygger siden og tar telefonen selv.</span>
+          <span><b>{kontakt.navn}</b> Grunnlegger. Ansvarlig for hvert prosjekt, fra plan til lansering.</span>
         </p>
         <Vurdering />
       </div>
-      <HeroGalleri />
     </section>
   );
 };
 
-/* Fire korte fakta under kunderaden. Grepet er fra en konkurrents
-   gratis-SEO-side (lest 11.11.2026): en stripe som svarer på det folk
-   lurer på før de leser videre. Her er det skepsisen mot en leverandør
-   som er én person og ny.
+/* Fire korte fakta under eksemplene. Fra 1.12.2026 er det bevis først:
+   hvor mange som har valgt Oppskalert, og hva de sier. Aleksander: siden
+   gir nesten ingen henvendelser, jobben dens er førsteinntrykket, og to
+   store kunder sa nei fordi firmaet er nytt. «48 timer til utkastet» sto
+   først før, og er tatt ut av forsiden sammen med resten av
+   gratis-utkast-tonen i heroen.
 
    21 er prospects med stage='sold' i ringeappen, talt 11.11.2026. Tallet
-   oppdateres for hånd, og det skal være talt, aldri rundet opp. */
+   oppdateres for hånd, og det skal være talt, aldri rundet opp. Det står
+   også i avsnittet i heroen. */
 const FAKTA = [
-  ['48 timer', 'til du ser utkastet'],
+  ['21 bedrifter', 'har valgt Oppskalert'],
+  vurdering && [`${String(vurdering.score).replace('.', ',')} av 5`, <>på <GoogleG /> {vurdering.kilde}</>],
   ['Fast pris', 'avtalt før jeg begynner'],
   ['Ingen binding', 'på noen av avtalene'],
-  ['21 bedrifter', 'har valgt Oppskalert'],
-];
+].filter(Boolean);
 
 const FaktaStripe = () => (
   <div className="wrap">
     <ul className="faktastripe">
       {FAKTA.map(([tall, tekst]) => (
-        <li key={tall}><b>{tall}</b> {tekst}</li>
+        <li key={tall}><b><TellOpp tekst={tall} /></b> {tekst}</li>
       ))}
     </ul>
   </div>
@@ -213,7 +187,7 @@ const FaktaStripe = () => (
 const OmMegSeksjon = () => {
   const container = useReveal(100);
   return (
-    <section ref={container} className="seksjon">
+    <section ref={container} className="seksjon farge-rosa">
       <div className="wrap ommeg">
         <figure data-reveal className="ommeg-bilde inn">
           <img src="/founders/aleksander.webp" alt={`${kontakt.navn}, som driver Oppskalert`} width="1792" height="2400" loading="lazy" />
@@ -221,8 +195,8 @@ const OmMegSeksjon = () => {
         <div data-reveal className="inn" style={{ '--d': '100ms' }}>
           <p className="etikett">Om meg</p>
           <h2 className="utsagn">
-            Jeg heter Aleksander og bygger hver side selv.{' '}
-            <span>Du får ett telefonnummer og samme person fra første skisse til siden er oppe.</span>
+            Jeg heter Aleksander MacKee og driver Oppskalert.{' '}
+            <span>Den som planlegger prosjektet ditt, er den som bygger det og følger det opp etterpå.</span>
           </h2>
           <p className="ommeg-lenke">
             <Link className="knapp knapp-tom" to={ruter.om}>Mer om meg <PilHoyre className="pil" /></Link>
@@ -246,17 +220,6 @@ const OmMegSeksjon = () => {
    fjernet 17. oktober 2026. Den gjentok toppmenyen og skjøv de første
    kundesidene 1,6 skjermhøyder ned på mobil. */
 
-const SitatSeksjon = () => {
-  const container = useReveal(100);
-  return (
-    /* Eget grått bånd med hvite kort, så omtalene leses som en egen del
-       av siden (ønsket av Aleksander 26.10.2026). */
-    <section ref={container} className="sitatblokk band-fersken">
-      <div className="wrap"><Sitatkort /></div>
-    </section>
-  );
-};
-
 /* To tjenester i grå kort. Chatbot og drift står som egne priskort rett
    under. Nettbutikk ble tatt ut av forsiden 26.10.2026 etter ønske fra
    Aleksander.
@@ -264,7 +227,7 @@ const SitatSeksjon = () => {
    26.11.2026: ikonruten er byttet mot et bilde av det kunden får, etter
    designjoy.co (referansen står i MANIFEST.md). Aleksander syntes kortene
    så generiske ut. Samme kveld ba han om bevegelse: «Ny nettside» bytter
-   mellom de nyeste sidene, «Bli funnet i Google» skriver ut søk og viser
+   mellom de nyeste sidene, «Bli funnet på Google» skriver ut søk og viser
    treffet. Begge ligger i components/TjenesteBilder.jsx.
 
    `kort` vises alltid, `mer` først fra 40rem (regel 2). Teksten står her
@@ -273,26 +236,31 @@ const TJENESTER_FORSIDE = [
   {
     navn: 'Ny nettside',
     til: ruter.nyNettside,
-    kort: 'Du får et utkast innen 48 timer.',
-    mer: 'Liker du det, er siden ute på en til to uker.',
+    kort: 'En side som forklarer hva du gjør og får folk til å ta kontakt.',
+    mer: 'Ute på ditt eget domene på en til to uker.',
     bilde: <SideVeksler />,
   },
   {
-    navn: 'Bli funnet i Google',
+    navn: 'Bli funnet på Google',
     til: ruter.seo,
     kort: 'Sidene skrives for det kundene dine søker etter.',
-    mer: 'Da dukker du opp i Google og i ChatGPT.',
+    mer: 'Da dukker du opp på Google og i ChatGPT.',
     bilde: <SokDemo />,
   },
 ];
 
+/* Ordet sist i overskriften byttes én runde, og fargen følger ordet.
+   Modulkonstant, se kommentaren i ByttOrd.jsx. Kortet under sier allerede
+   «Google og i ChatGPT», så overskriften lover ikke noe nytt. */
+const FUNNET_I = [['Google', 'bla'], ['ChatGPT', 'lilla']];
+
 const TjenesteSeksjon = () => {
   const container = useReveal(80);
   return (
-    <section ref={container} className="seksjon band-sand">
+    <section ref={container} className="seksjon band farge-bla">
       <div className="wrap">
         <div data-reveal className="seksjonstopp inn">
-          <h2>Ny side, eller flere kunder fra Google</h2>
+          <h2>Flere kunder fra <ByttOrd ord={FUNNET_I} /></h2>
         </div>
         <ul data-reveal className="tjenester tjenester-forside inn" style={{ '--d': '80ms' }}>
           {TJENESTER_FORSIDE.map((t) => (
@@ -306,94 +274,6 @@ const TjenesteSeksjon = () => {
             </li>
           ))}
         </ul>
-      </div>
-    </section>
-  );
-};
-
-/* Trygghet (11.11.2026, ny form 26.11.2026). Mørkt bånd etter
-   mercury.com: fire løfter som en liste der ett står åpent om gangen, og
-   et bilde til høyre som bytter med det åpne punktet. Lista er
-   <details name>, så den virker uten JavaScript, og bildet byttes med
-   :has() i CSS. Mobil får bare lista (regel 2).
-
-   «Hva skjer hvis du blir borte?» står bevisst ikke her, bare i FAQ-en
-   (Aleksander 11.11.2026): lista skal ikke minne folk på en tanke de ikke
-   har tenkt. Av samme grunn nevner teksten ikke at Oppskalert er én
-   person.
-
-   Vilkårene er fra ~/.claude/assets/tilbud/MAL.md: domenet står i kundens
-   navn, siden får kunden når de vil flytte, leie til eie blir kundens
-   etter 12 måneder, ingen binding. Endres vilkårene der, må lista endres
-   her. Ordet SSL står ikke (Aleksander 11.11.2026): hengelåsen er det
-   folk har sett. */
-const TRYGGHET = [
-  {
-    tittel: 'Domenet står i ditt navn',
-    tekst: 'Vil du flytte, får du hele siden med deg. Leier du til eie, er den din når 12 måneder er betalt.',
-    bilde: (
-      <div className="bevis-kort">
-        <p className="bevis-stor">dittfirma.no</p>
-        <dl>
-          <div><dt>Eier</dt><dd>Ditt Firma AS</dd></div>
-          <div><dt>Siden</dt><dd>Din, også om du flytter</dd></div>
-        </dl>
-      </div>
-    ),
-  },
-  {
-    tittel: 'Hengelåsen er på fra dag én',
-    tekst: 'Ingen besøkende får advarsel om usikker side. Sikker forbindelse og hosting er med i prisen.',
-    bilde: (
-      <div className="bevis-kort">
-        <p className="bevis-adresse"><Hengelas /> dittfirma.no</p>
-        <p className="bevis-linje"><Hengelas /> Tilkoblingen er sikker</p>
-      </div>
-    ),
-  },
-  {
-    tittel: 'Ingen WordPress å oppdatere',
-    tekst: 'Siden er bygget uten WordPress og programtillegg, så det finnes færre veier inn for den som vil bryte seg inn.',
-    bilde: (
-      <div className="bevis-kort">
-        <p className="bevis-tall">0</p>
-        <p className="bevis-linje">programtillegg som må oppdateres</p>
-      </div>
-    ),
-  },
-  {
-    tittel: 'Ingen bindingstid',
-    tekst: 'Ingen av pakkene har bindingstid. Serviceavtalen sier du opp når du vil.',
-    bilde: (
-      <div className="bevis-kort">
-        <dl>
-          <div><dt>Bindingstid</dt><dd>Ingen</dd></div>
-          <div><dt>Serviceavtale</dt><dd>Sies opp når du vil</dd></div>
-        </dl>
-      </div>
-    ),
-  },
-];
-
-const TrygghetSeksjon = () => {
-  const container = useReveal(80);
-  return (
-    <section ref={container} className="seksjon trygghet-band paa-blekk">
-      <div className="wrap trygghet">
-        <div data-reveal className="inn trygghet-venstre">
-          <div className="seksjonstopp"><h2>Du eier siden.<br /> Du kan gå når du vil.</h2></div>
-          <div className="trygghet-liste">
-            {TRYGGHET.map((t, i) => (
-              <details key={t.tittel} name="trygghet" open={i === 0}>
-                <summary>{t.tittel}</summary>
-                <p>{t.tekst}</p>
-              </details>
-            ))}
-          </div>
-        </div>
-        <div data-reveal className="inn trygghet-bevis" aria-hidden="true" style={{ '--d': '80ms' }}>
-          {TRYGGHET.map((t) => <div key={t.tittel} className="bevis">{t.bilde}</div>)}
-        </div>
       </div>
     </section>
   );
@@ -417,11 +297,11 @@ const RedigeringSeksjon = () => {
     return () => io.disconnect();
   }, []);
   return (
-    <section ref={container} className="seksjon band-sand">
+    <section ref={container} className="seksjon band farge-lilla">
       <div className="wrap redigering">
         <div data-reveal className="seksjonstopp inn">
           <p className="etikett">Redigering</p>
-          <h2>Du endrer siden selv</h2>
+          <h2>Du redigerer siden <span className="ord-farge">selv</span></h2>
           <p>Klikk på teksten du vil bytte, skriv det nye og trykk Publiser. Rundt ett minutt senere ser alle den nye versjonen.</p>
           <p>Du logger inn med en PIN-kode og redigerer rett på siden, slik kundene ser den. Priser, åpningstider, bilder og nye kundeomtaler bytter du uten å ringe meg.</p>
           <p>Redigeringspanelet følger med i alle pakkene. Vil du heller at jeg gjør endringene, dekker serviceavtalen det for 550 kr i måneden.</p>
@@ -460,7 +340,7 @@ const RedigeringSeksjon = () => {
 const FaqSeksjon = () => {
   const container = useReveal(80);
   return (
-    <section ref={container} className="hvit">
+    <section ref={container} className="hvit farge-gul">
       <div className="wrap seksjon">
         <div className="faq-rad">
           <div data-reveal className="inn">
@@ -518,6 +398,10 @@ const homeSchema = {
   sameAs: ['https://oppskalert.no'],
 };
 
+/* Fargene til ClickSpark. Lerretet trenger ekte fargekoder, ikke
+   CSS-variabler, så verdiene fra :root står her en gang til. */
+const GNISTER = ['#4aa8f9', '#4bce82', '#ffdf7c', '#ff9e5f', '#9b6aef'];
+
 /* Modulkonstant, ikke et array-literal i JSX. Ellers ser SEO-effekten
    en ny referanse ved hver render og kjører om igjen hver gang. */
 const homeJsonLd = [homeSchema, faqSchema];
@@ -559,22 +443,34 @@ const Home = () => (
       canonical="https://oppskalert.no/"
       jsonLd={homeJsonLd}
     />
+    {/* Hvert klikk på forsiden gir en liten sky av prikker i fargene
+        (ClickSpark fra React Bits). Ren pynt, tegnet på et lerret som
+        fjernes igjen, og dempet med redusert bevegelse. */}
+    {/* height: auto med vilje. Komponenten setter height: 100 %, og det
+        ble én skjermhøyde da siden manglet doctype, så bunnteksten havnet
+        rett etter heroen. Innholdet skal bestemme høyden uansett. */}
+    <ClickSpark sparkColor={GNISTER} shape="dot" sparkCount={10} sparkRadius={38} sparkWidth={4} duration={650} style={{ height: 'auto' }}>
     <Hero />
+    {/* Rekkefølgen er lagt om 1.12.2026. Ni av ti besøkende kommer fra en
+        kald mail og vil vite fire ting før de svarer: er han seriøs, hva
+        tilbyr han, hva koster det, og hvem er han. Seksjonene står i den
+        rekkefølgen: arbeid og tall, tjenester, priser, omtaler, om meg.
+        Prosessen og redigeringen kommer etterpå.
+        Ut av forsiden: trygghetsbåndet («Du eier siden»), som FAQ-en
+        allerede svarer på, laptopen med Prana-siden og det store sitatet. */}
+    <Eksempler />
     <FaktaStripe />
-    {/* Om meg flyttet ned etter omtalene 12.11.2026 (Aleksander): ansiktet
-        står allerede i heroen, og «én person» leses som en fordel først
-        etter at leseren har sett tjenestene, tryggheten og omtalene. */}
     <TjenesteSeksjon />
-    <TrygghetSeksjon />
-    <PultMockup />
-    <SitatSeksjon />
-    <OmMegSeksjon />
-    <RedigeringSeksjon />
     <Priser visAlltidMed={false} />
-    {/* Båndene rundt to delte komponenter, så fargen bare gjelder forsiden. */}
-    <div className="band-fersken"><BredtSitat /></div>
+    <OmtaleVegg />
+    <OmMegSeksjon />
+    <Bestilling />
+    <RedigeringSeksjon />
     <FaqSeksjon />
-    <div className="band-sand"><Utkastvelger /></div>
+    <div className="band farge-gronn"><Utkastvelger /></div>
+    </ClickSpark>
+    {/* Utenfor ClickSpark, så et klikk i chatten ikke gir prikker. */}
+    <Chat />
   </Shell>
 );
 

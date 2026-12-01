@@ -213,9 +213,9 @@ const Utkastvelger = () => {
     <section id="bestill-demo" className="seksjon velger-seksjon">
       <div className="wrap">
         <div className="seksjonstopp velger-topp">
-          <p className="etikett">Gratis utkast</p>
-          <h2>Finn pakken som passer deg</h2>
-          <p>Svar på fire korte spørsmål, så ser du hvilken pakke som passer deg. Etterpå kan du be om et gratis utkast, klart på 48 timer.</p>
+          <p className="etikett">Ta kontakt</p>
+          <h2>Usikker på hva du trenger?</h2>
+          <p>Svar på fire korte spørsmål, så ser du hvilket nivå som passer. Etterpå kan du sende meg en forespørsel.</p>
         </div>
 
         <div className="velger">
@@ -282,13 +282,13 @@ const Utkastvelger = () => {
               {status === 'success' ? (
                 <div className="velger-kvittering" role="status">
                   <p className="velger-skjema-tittel">Takk{fornavn ? `, ${fornavn}` : ''}.</p>
-                  <p>Jeg sender deg utkastet på e-post innen 48 timer. Haster det, ring meg på{' '}
+                  <p>Jeg tar kontakt, og du får et utkast av siden på e-post innen 48 timer. Haster det, ring meg på{' '}
                     <a href={`tel:${kontakt.tel}`} onClick={() => track('utkastvelger_ring', { sted: 'kvittering' })}>{kontakt.telefon}</a>.
                   </p>
                 </div>
               ) : (
                 <form className="velger-skjema" onSubmit={send} noValidate>
-                  <p className="velger-skjema-tittel">Få et gratis utkast av siden din</p>
+                  <p className="velger-skjema-tittel">Send en forespørsel</p>
                   <input
                     type="text" name="nettadresse" value={honeypot} tabIndex={-1} autoComplete="off" aria-hidden="true"
                     onChange={(e) => setHoneypot(e.target.value)} className="velger-lokk"
@@ -321,7 +321,7 @@ const Utkastvelger = () => {
                     />
                   </label>
                   <button type="submit" className="knapp velger-send" disabled={status === 'sending'}>
-                    {status === 'sending' ? 'Sender …' : <>Få et gratis utkast <PilHoyre className="pil" /></>}
+                    {status === 'sending' ? 'Sender …' : <>Send forespørsel <PilHoyre className="pil" /></>}
                   </button>
                   {status === 'feilet' && (
                     <p role="alert" className="velger-feil">

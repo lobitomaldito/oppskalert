@@ -5,7 +5,8 @@ import reactRefresh from 'eslint-plugin-react-refresh'
 import { defineConfig, globalIgnores } from 'eslint/config'
 
 export default defineConfig([
-  globalIgnores(['dist']),
+  // reactbits: hentet utenfra og holdt uendret, se kommentaren i hver fil.
+  globalIgnores(['dist', 'src/components/reactbits']),
   {
     files: ['**/*.{js,jsx}'],
     extends: [

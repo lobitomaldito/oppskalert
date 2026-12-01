@@ -833,7 +833,7 @@ export const sporsmal = [
   ],
   [
     "Hvorfor er prisen lavere enn hos andre?",
-    "Fordi jeg er \u00e9n person uten kontorleie, selgere eller prosjektledere, og fordi jeg bygger med AI som fjerner ukene som pleide \u00e5 g\u00e5 med til f\u00f8rsteutkast og standardkode. Derfor koster alle sidene du har i dag, med tekster skrevet for Google og AI-søk, 15 900 kroner hos meg, der mange byr\u00e5er starter p\u00e5 25 000."
+    "Fordi omfanget er avgrenset før jeg begynner, og arbeidet er satt i system. Det står ingen selgere eller prosjektledere mellom deg og den som bygger, og jeg bruker AI til førsteutkast og standardkode, som pleide å ta uker. Det som er igjen, er vurderingene, og de er mine."
   ],
   [
     "Hva forplikter et gratis utkast meg til?",
@@ -856,8 +856,12 @@ export const sporsmal = [
     "Kanskje ikke. Send meg adressen, så ser jeg over den gratis og sier ærlig fra om det holder å fikse det som er der. Noen ganger er det bare farten eller teksten som er problemet, og da er det dumt av deg å betale for en helt ny side."
   ],
   [
+    "Er siden sikker?",
+    "Ja. Sikker forbindelse er på fra første dag, så ingen besøkende får advarsel om usikker side. Siden er bygget uten WordPress og programtillegg, og da finnes det færre veier inn for den som vil bryte seg inn. Hosting er med i prisen."
+  ],
+  [
     "Hvem er det jeg snakker med?",
-    "Meg. Aleksander. Jeg tegner, koder, skriver og setter opp serveren selv. Sender du en e-post, blir den lest av personen som faktisk bygger siden din, ikke av en support-adresse."
+    "Aleksander MacKee, som driver Oppskalert. Den som planlegger prosjektet ditt, er den som bygger det og følger det opp etterpå, så ingenting blir borte mellom en selger og en utvikler."
   ]
 ];
 
