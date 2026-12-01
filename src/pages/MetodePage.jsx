@@ -1,11 +1,10 @@
-import { useState } from 'react';
 import { Check, X } from 'lucide-react';
 import SEO from '../components/SEO';
-import { Shell } from '../components/Layout';
+import { Foto, Shell } from '../components/Layout';
 import DemoSkjema from '../components/DemoSkjema';
 import Metode from '../components/Metode';
+import SitatKarusell from '../components/SitatKarusell';
 import { useReveal } from '../lib/useReveal';
-import { omtaler } from '../lib/demo-innhold';
 
 /* De to listene under er ordrett fra den gamle MetodePage.jsx (før
    studio-mal-redesignet), git show origin/master:src/pages/MetodePage.jsx.
@@ -38,7 +37,7 @@ const Kontrast = () => {
           <h2>Hvorfor jeg gjør det motsatt vei.</h2>
           <p>De fleste vil ha betalt for å tenke. Jeg vil heller bygge noe du kan se på, og la det avgjøre.</p>
         </div>
-        <div data-reveal className="grid gap-5 md:grid-cols-2 max-w-[52rem] inn" style={{ '--d': '80ms' }}>
+        <div data-reveal className="grid gap-5 md:grid-cols-2 max-w-[52rem] farget omvendt inn" style={{ '--d': '80ms' }}>
           <div className="tjeneste">
             <h3>Den vanlige veien</h3>
             <ul className="flex flex-col gap-3">
@@ -65,45 +64,6 @@ const Kontrast = () => {
   );
 };
 
-/* Sitatkort med to piler som blar gjennom omtaler. Samme data og samme
-   frem/tilbake-logikk som studio-mal-demoen sin data-sitatkort, portert
-   til React state i stedet for direkte DOM-manipulasjon. */
-const SitatKort = () => {
-  const [n, setN] = useState(0);
-  const omtale = omtaler[n];
-  const initial = omtale.navn.split(' ').map((d) => d[0]).slice(0, 2).join('');
-  const skift = (retning) => setN((i) => (i + retning + omtaler.length) % omtaler.length);
-
-  return (
-    <div className="sitatkort paa-blekk inn">
-      <div className="sitat-topp">
-        <div className="sitat-styring">
-          <button type="button" onClick={() => skift(-1)} aria-label="Forrige omtale">
-            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
-              <path d="M14 5 7 12l7 7" />
-            </svg>
-          </button>
-          <button type="button" onClick={() => skift(1)} aria-label="Neste omtale">
-            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
-              <path d="m10 5 7 7-7 7" />
-            </svg>
-          </button>
-        </div>
-        <p className="sitat-teller">{n + 1} / {omtaler.length}</p>
-        <p className="etikett" style={{ marginLeft: 'auto' }}>Fra kundene</p>
-      </div>
-      <blockquote>«{omtale.sitat}»</blockquote>
-      <div className="sitat-kilde">
-        <span className="initial" aria-hidden="true">{initial}</span>
-        <div>
-          <p className="navn">{omtale.navn}</p>
-          <p className="rolle">{omtale.rolle}</p>
-        </div>
-      </div>
-    </div>
-  );
-};
-
 const MetodePage = () => (
   <Shell>
     <SEO
@@ -113,14 +73,19 @@ const MetodePage = () => (
       canonical="https://oppskalert.no/metode"
     />
 
-    <section className="wrap sidetopp">
-      <p className="etikett inn">Metode</p>
-      <h1 className="inn" style={{ '--d': '60ms' }}>Du ser resultatet før du betaler.</h1>
-      <p className="inn" style={{ '--d': '140ms' }}>
-        Fire steg. De tre første koster deg ingenting, og det første er ferdig innen
-        48 timer. Slik viser jeg at jobben er verdt pengene, i stedet for å påstå
-        det.
-      </p>
+    <section className="wrap sidetopp sidetopp-med-bilde">
+      <div>
+        <p className="etikett inn">Metode</p>
+        <h1 className="inn" style={{ '--d': '60ms' }}>Du ser resultatet før du betaler.</h1>
+        <p className="inn" style={{ '--d': '140ms' }}>
+          Fire steg. De tre første koster deg ingenting, og det første er ferdig innen
+          48 timer. Slik viser jeg at jobben er verdt pengene, i stedet for å påstå
+          det.
+        </p>
+      </div>
+      <figure className="sidetopp-bilde farget-ramme inn" style={{ '--d': '200ms' }}>
+        <Foto navn="metode" alt="En notatbok med skisser av nettsider ved siden av en mobil og to penner." />
+      </figure>
     </section>
 
     {/* Den utdypede stegvisningen, ikke demoens korte liste.
@@ -138,7 +103,7 @@ const MetodePage = () => (
 
     <section className="sitatblokk" style={{ paddingTop: 'var(--luft)' }}>
       <div className="wrap">
-        <SitatKort />
+        <SitatKarusell className="paa-blekk inn" />
       </div>
     </section>
 

@@ -5,7 +5,8 @@
    Kilden er mal3.src.html, se inspirasjon/demo-studio-mal.md.
 
    Prisene er det ene unntaket: demoen sier 9 999, siden har tre nivåer
-   (6 990, 12 900 og fra 19 900) fra 4. november 2026, se prismodeller i site.js.
+   (6 990, 12 900 og fra 19 900) fra 4. november 2026, og 8 990, 15 900 og fra 24 900
+   fra 26.11.2026, se prismodeller i site.js.
 
    Feltet ikon er ra SVG-innmat og settes med dangerouslySetInnerHTML. Det er
    trygt her fordi strengene er vare egne konstanter i denne fila, ikke noe
@@ -15,6 +16,70 @@
 /* En side per prosjekt, med tanken bak i stedet for bare et bilde.
    Feltet i peker pa indeksen i prosjekter i site.js, som eier bildene. */
 export const caser = [
+  {
+    "slug": "cecile-moroni",
+    "tittel": "Konferansier, stand-up og foredrag, på norsk og engelsk",
+    "ingress": "Cécile Moroni er fransk komiker i Norge. Hun leder konferanser, står på scenen med stand-up og holder foredrag om kulturforskjeller, på norsk og engelsk. Den som booker en konferansier, leter etter noe annet enn den som vil se et show.",
+    "gjort": [
+      "Ny nettside fra bunnen, 22 sider på norsk og engelsk",
+      "Egen side for konferansier, stand-up, foredrag og boka",
+      "Alle 57 kundeomtaler samlet, og en side for TV, radio og presse",
+      "Kontrollpanel for show, omtaler og logoer",
+      "Søkeoppsett, domeneflytting, hosting og drift"
+    ],
+    "tek": [
+      "Håndkodet front-end med redigering rett på siden",
+      "Instagram hentes inn hver natt, uten skript fra Meta",
+      "Besøkstelling uten informasjonskapsler"
+    ],
+    "utfordring": {
+      "t": "Tre jobber og to språk",
+      "a": [
+        "En arrangør som skal booke konferansier, vil se hvem Cécile har ledet arrangementer for. Den som vil på stand-up, vil vite når neste show er. Den som booker et foredrag, vil vite hva det handler om.",
+        "Hun opptrer på norsk og engelsk og har rundt 600 show bak seg. Omtalene og logoene fra kundene sto samlet på én referanseside."
+      ]
+    },
+    "losning": {
+      "t": "Scenen først, så en dør per oppdrag",
+      "a": [
+        "Forsiden åpner med en film fra scenen og de tre neste showene i en boks over filmen. Rett under velger du konferansier, stand-up, foredrag eller boka, og hver av dem har <b>sin egen side</b> med bilder, omtaler og bookingskjema.",
+        "Kundelogoene ruller i en stripe, og omtalene står på forsiden i stedet for på en egen side. Hele siden finnes på engelsk, med et flagg øverst til høyre.",
+        "Cécile oppdaterer siden selv. Nye show legges inn i kontrollpanelet og forsvinner når datoen har passert. Omtaler som kommer inn via skjemaet, vises først når hun publiserer dem. Bookingforespørsler går rett til hennes egen e-post."
+      ]
+    }
+  },
+  {
+    "slug": "terapihjelp",
+    "tittel": "Parterapi i Tønsberg, med pris og terapeut før du tar kontakt",
+    "ingress": "Erik Hovden og Elisabeth Røst er gestaltterapeuter i Tønsberg og tar imot par, enkeltpersoner og grupper. Den som tar kontakt vil gjerne vite hva en time koster og hvem de skal snakke med før de ringer.",
+    "gjort": [
+      "Ny nettside fra bunnen",
+      "Egen side for hvert tilbud og hver samtalegruppe",
+      "Tre spørsmål som finner riktig time, pris og terapeut",
+      "Flytting fra Wix, gamle adresser sendes videre",
+      "Hosting og synlighet, med Google Ads fra romjula"
+    ],
+    "tek": [
+      "Håndkodet front-end",
+      "Kontaktskjema og påmelding til gruppene",
+      "Redigering rett på siden"
+    ],
+    "utfordring": {
+      "t": "Seks tilbud, to terapeuter",
+      "a": [
+        "Terapihjelp tilbyr parterapi, individuell terapi, relasjonsterapi, coaching, veiledning og samtalegrupper. Prisen avhenger av tilbud og timelengde, og klienten kan velge Erik, Elisabeth eller begge.",
+        "På den gamle siden sto prisene på en egen underside, og den besøkende måtte selv finne ut hvilket tilbud som passet."
+      ]
+    },
+    "losning": {
+      "t": "Tre spørsmål før timebestillingen",
+      "a": [
+        "Forsiden har en velger med tre spørsmål: hvem det gjelder, hva det gjelder og hvilken terapeut man vil snakke med. Svaret er et tilbud med pris, terapeut og et skjema for å bestille time.",
+        "Prisen står også <b>på kortet for hvert tilbud</b>, rett under navnet, og hvert av dem har sin egen side.",
+        "Erik endrer tekst og priser selv, rett på siden. Samtalegruppene har egne påmeldingsskjemaer som sendes på e-post til terapeutene."
+      ]
+    }
+  },
   {
     "slug": "terapihusene",
     "i": 6,
@@ -49,35 +114,73 @@ export const caser = [
     }
   },
   {
-    "slug": "terapihjelp",
-    "i": 5,
-    "tittel": "Parterapi i Tønsberg, med pris og terapeut før du tar kontakt",
-    "ingress": "Erik Hovden og Elisabeth Røst er gestaltterapeuter i Tønsberg og tar imot par, enkeltpersoner og grupper. Den som tar kontakt vil gjerne vite hva en time koster og hvem de skal snakke med før de ringer.",
+    "slug": "lillebekk",
+    "tittel": "Osteopat på Lysaker, med en egen side for hver plage",
+    "ingress": "John Lillebekk er autorisert osteopat ved Lysaker stasjon. Den som leter har vondt et sted, og vil vite hva en time koster, om de trenger henvisning og om forsikringen dekker behandlingen.",
     "gjort": [
       "Ny nettside fra bunnen",
-      "Egen side for hver behandling og hver samtalegruppe",
-      "Tre spørsmål som finner riktig time, pris og terapeut",
-      "Flytting fra Wix, gamle adresser sendes videre",
-      "Hosting, synlighet og Google Ads"
+      "Egen side for sju plager og for trykkbølgebehandling",
+      "Side om behandlingsforsikring med tretten selskaper",
+      "Fem fagartikler, lest gjennom av John",
+      "Søkeoppsett, domeneflytting, hosting og drift"
     ],
     "tek": [
       "Håndkodet front-end",
-      "Kontaktskjema og påmelding til gruppene",
-      "Redigering rett på siden"
+      "Timebestilling i bestille.no, som før",
+      "Måling av trykk på ring og bestill, uten informasjonskapsler"
     ],
     "utfordring": {
-      "t": "Seks tilbud, to terapeuter",
+      "t": "Nettsiden var timeboken",
       "a": [
-        "Terapihjelp tilbyr parterapi, individuell terapi, relasjonsterapi, coaching, veiledning og samtalegrupper. Prisen avhenger av tilbud og timelengde, og klienten kan velge Erik, Elisabeth eller begge.",
-        "På den gamle siden sto prisene på en egen underside, og den besøkende måtte selv finne ut hvilket tilbud som passet."
+        "Lillebekk Osteopati hadde ingen egen nettside. Adressen viste bookingsiden fra bestille.no, med en sommerhilsen og en knapp for å finne time. Google fant én side uten tittel, og hovedoverskriften var «LOADING.....».",
+        "Pasienter søker på det som gjør vondt, som «vondt i nakken», eller på behandlingen, som trykkbølge. Uten sider om plagene kom klinikken ikke opp på de søkene."
       ]
     },
     "losning": {
-      "t": "Tre spørsmål før timebestillingen",
+      "t": "En side per plage, med pris og forsikring",
       "a": [
-        "Forsiden har en velger med tre spørsmål: hvem det gjelder, hva det gjelder og hvilken terapeut man vil snakke med. Svaret er et tilbud med pris, terapeut og et skjema for å bestille time.",
-        "Prisen står også <b>på kortet for hvert tilbud</b>, rett under navnet, og hver behandling har sin egen side.",
-        "Erik endrer tekst og priser selv, rett på siden. Samtalegruppene har egne påmeldingsskjemaer som sendes på e-post til terapeutene."
+        "Forsiden viser pris for første time, at du ikke trenger henvisning, og telefonnummeret før du har rullet. Rett under velger du hvor det gjør vondt.",
+        "Hver plage og trykkbølgebehandlingen har <b>sin egen side</b>, med hva John gjør, hvor mange behandlinger det vanligvis tar og når du heller bør gå til lege. Teksten er skrevet sammen med John og lest gjennom av ham.",
+        "En egen side forklarer behandlingsforsikring: hvilke selskaper pasientene kan bruke, og hva du må ordne før første time. Bestill time går fortsatt til bestille.no, timeboken John brukte fra før."
+      ]
+    },
+    "forEtter": {
+      "for": {
+        "bilde": "/websider/for/lillebekk.webp",
+        "tatt": "november 2026"
+      },
+      "kilde": "Den gamle siden er frosset 20. november 2026. Den nye er målt 27. november 2026.",
+      "rader": [
+        {
+          "punkt": "Sider Google kan finne",
+          "for": "Én, bookingsiden",
+          "na": "19, blant dem sju plagesider og fem fagartikler",
+          "hvorfor": "Hver side kan komme opp på sitt eget søk, som «osteopat nakkesmerter»."
+        },
+        {
+          "punkt": "Tittelen i søkeresultatet",
+          "for": "Ingen",
+          "na": "«Osteopat på Lysaker | Lillebekk Osteopati»",
+          "hvorfor": "Tittelen er den blå linja folk klikker på i Google."
+        },
+        {
+          "punkt": "Hovedoverskrift på forsiden",
+          "for": "«LOADING.....»",
+          "na": "«Osteopat på Lysaker»",
+          "hvorfor": "Google bruker hovedoverskriften til å forstå hva siden handler om."
+        },
+        {
+          "punkt": "Andre selskaper som får beskjed om hvert besøk",
+          "for": "Ni adresser, blant dem Facebook og Google",
+          "na": "Ingen",
+          "hvorfor": "Hver av dem ser IP-adressen til den som åpner siden."
+        },
+        {
+          "punkt": "Språket siden sier den er skrevet på",
+          "for": "Engelsk",
+          "na": "Norsk",
+          "hvorfor": "Skjermlesere for blinde og svaksynte leser teksten med engelsk uttale når siden sier at den er engelsk."
+        }
       ]
     }
   },
@@ -598,6 +701,38 @@ export const caser = [
         "Én setning midt på siden navngir tilstanden leseren er i. Det er den setningen folk husker, og den gjør mer for konverteringen enn noen knapp."
       ]
     }
+  },
+  {
+    "slug": "appstart",
+    "tittel": "Apper til fast pris, med prisen på forsiden",
+    "ingress": "Appstart er mitt eget selskap, sammen med Magnus. Vi bygger apper for folk som har gått med en idé i årevis og har hørt at en app koster flere hundre tusen.",
+    "gjort": [
+      "Nettside fra bunnen",
+      "Tekster og prisstruktur",
+      "Idéskjema steg for steg",
+      "Blogg med fast publiseringsrutine",
+      "Søkeoppsett"
+    ],
+    "tek": [
+      "Next.js",
+      "Forhåndsrendret på Vercel",
+      "Samtykke før sporing"
+    ],
+    "utfordring": {
+      "t": "Kjøperen tror en app koster 300 000 kr",
+      "a": [
+        "Appstart selger til folk med én idé og ingen utviklere: privatpersoner og små bedrifter. Tallet de har hørt fra bransjen, er flere hundre tusen kroner. Der stopper de fleste før de har spurt noen.",
+        "De er også redde for to ting: at idéen blir tatt, og at regningen vokser underveis. Begge deler må være besvart før de tør å fortelle hva idéen er."
+      ]
+    },
+    "losning": {
+      "t": "Prisen står før alt annet",
+      "a": [
+        "Siden sier rett ut at en app kostet 300 000 kr før, og at Appstart bygger <b>fra 15 000 kr</b>. Alle priser står eks. mva.",
+        "Skjemaet spør om én ting av gangen. Under står det at idéen behandles konfidensielt og at du eier den.",
+        "Siden sier også hva vi ikke bygger: «neste Facebook», datingapper og apper med sensitive helsedata. Den som har en slik idé, får vite det før praten."
+      ]
+    }
   }
 ];
 
@@ -758,11 +893,11 @@ export const googleOmtaler = [
 export const sporsmal = [
   [
     "Hva kommer dette til å koste meg?",
-    "En enkel landingsside koster 6 990 kroner eks. mva. Alle sidene du har i dag, med tekstene skrevet for Google og AI-søk, koster 12 900. Oppskaler, med priskalkulator eller booking og tre måneder SEO, begynner på 19 900. Uansett nivå eier du alt med en gang, du endrer tekst og bilder selv i et redigeringspanel, og hosting er med i prisen. Vil du heller betale 0 kroner i dag, kan du leie Medium til eie: 1 590 i måneden uten binding, og siden er din når 12 måneder er betalt. Du får alltid en fast pris fra meg før jeg begynner. Og du får se utkastet først, så du vet nøyaktig hva du betaler for."
+    "En enkel landingsside koster 8 990 kroner eks. mva. Alle sidene du har i dag, med tekstene skrevet for Google og AI-søk, koster 15 900. Oppskaler, med priskalkulator eller booking og tre måneder SEO, begynner på 24 900. Uansett nivå eier du alt med en gang, du endrer tekst og bilder selv i et redigeringspanel, og hosting er med i prisen. Vil du heller betale 0 kroner i dag, kan du leie siden til eie, fra 1 350 i måneden uten binding, og siden er din når 12 måneder er betalt. Du får alltid en fast pris fra meg før jeg begynner. Og du får se utkastet først, så du vet nøyaktig hva du betaler for."
   ],
   [
     "Hvorfor er prisen lavere enn hos andre?",
-    "Fordi jeg er \u00e9n person uten kontorleie, selgere eller prosjektledere, og fordi jeg bygger med AI som fjerner ukene som pleide \u00e5 g\u00e5 med til f\u00f8rsteutkast og standardkode. Derfor koster alle sidene du har i dag, med tekster skrevet for Google og AI-søk, 12 900 kroner hos meg, der mange byr\u00e5er starter p\u00e5 25 000."
+    "Fordi omfanget er avgrenset før jeg begynner, og arbeidet er satt i system. Det står ingen selgere eller prosjektledere mellom deg og den som bygger, og jeg bruker AI til førsteutkast og standardkode, som pleide å ta uker. Det som er igjen, er vurderingene, og de er mine."
   ],
   [
     "Hva forplikter et gratis utkast meg til?",
@@ -785,8 +920,12 @@ export const sporsmal = [
     "Kanskje ikke. Send meg adressen, så ser jeg over den gratis og sier ærlig fra om det holder å fikse det som er der. Noen ganger er det bare farten eller teksten som er problemet, og da er det dumt av deg å betale for en helt ny side."
   ],
   [
+    "Er siden sikker?",
+    "Ja. Sikker forbindelse er på fra første dag, så ingen besøkende får advarsel om usikker side. Siden er bygget uten WordPress og programtillegg, og da finnes det færre veier inn for den som vil bryte seg inn. Hosting er med i prisen."
+  ],
+  [
     "Hvem er det jeg snakker med?",
-    "Meg. Aleksander. Jeg tegner, koder, skriver og setter opp serveren selv. Sender du en e-post, blir den lest av personen som faktisk bygger siden din, ikke av en support-adresse."
+    "Aleksander MacKee, som driver Oppskalert. Den som planlegger prosjektet ditt, er den som bygger det og følger det opp etterpå, så ingenting blir borte mellom en selger og en utvikler."
   ]
 ];
 

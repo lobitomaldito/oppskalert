@@ -6,7 +6,7 @@ import { SeksjonTopp } from './Layout';
 import { cn } from '../lib/utils';
 import { alltidMed, driftNivaer, prisNotat, prismodeller, ruter } from '../lib/site';
 
-const seoPris = driftNivaer.find((n) => n.id === 'seo')?.fra;
+const seo = driftNivaer.find((n) => n.id === 'seo');
 import { track } from '../lib/analytics';
 
 /* Alle tre kortene er hvite på feltet. Driftskortet var tidligere tonet mot
@@ -28,8 +28,56 @@ import { track } from '../lib/analytics';
    med full liste var hvert kort rundt 600 px høyt. Fra md står listen
    alltid åpen. Listen ligger i DOM-en uansett, så den prerendrede HTML-en
    har den med. */
-export const Modell = ({ m, visPasserDeg = false, cta = 'Få et gratis utkast', className }) => {
+/* Bryteren fast/månedlig (fra 26.11.2026, Aleksander 25.11.2026).
+   Fast er standard, så prisene som står i HTML-en og søkeresultatene er
+   engangsprisene. Månedlig er leie til eie: 12 måneder med serviceavtalen
+   inkludert, så er siden kundens. Tallene står som `mnd` i prismodeller.
+   To vanlige knapper med aria-pressed: lettere å treffe på mobil enn en
+   radiogruppe, og de virker med Tab og Enter. */
+export const Prisbryter = ({ modus, settModus }) => (
+  <div className="prisbryter" data-modus={modus}>
+    <span className="prisbryter-tommel" aria-hidden="true" />
+    <button type="button" aria-pressed={modus === 'fast'} onClick={() => settModus('fast')}>Fast pris</button>
+    <button
+      type="button"
+      aria-pressed={modus === 'mnd'}
+      onClick={() => { settModus('mnd'); track('prisbryter_maanedlig', { side: window.location.pathname }); }}
+    >
+      Månedlig
+    </button>
+  </div>
+);
+
+/* Bryteren og kortene sammen, brukt på forsiden og /priser. */
+export const PrisKort = ({ visPasserDeg = false }) => {
+  const [modus, settModus] = useState('fast');
+  return (
+    <>
+      <div data-reveal className="mb-8"><Prisbryter modus={modus} settModus={settModus} /></div>
+      <PrisRad>
+        {prismodeller.map((m, i) => (
+          <Modell
+            key={m.id}
+            m={m}
+            modus={modus}
+            visPasserDeg={visPasserDeg}
+            className={cn(i === prismodeller.length - 1 && 'md:col-span-2 lg:col-span-1')}
+          />
+        ))}
+      </PrisRad>
+    </>
+  );
+};
+
+/* Prikken foran merkelappen på hvert nivå. Drift og SEO har ingen farge
+   og får den grå. */
+const NIVAFARGE = { enkel: 'farge-bla', medium: 'farge-gronn', komplett: 'farge-lilla' };
+
+export const Modell = ({ m, visPasserDeg = false, cta = 'Ta kontakt', className, modus = 'fast' }) => {
   const [apen, setApen] = useState(false);
+  const mnd = modus === 'mnd' && m.mnd;
+  const tall = mnd ? m.mnd : m.fra;
+  const fra = mnd ? m.id === 'komplett' : !m.fast;
   return (
     <div
       data-reveal
@@ -53,17 +101,28 @@ export const Modell = ({ m, visPasserDeg = false, cta = 'Få et gratis utkast', 
         </span>
       )}
 
+      {/* Hva kunden får ut av nivået, over navnet (Aleksander 25.11.2026,
+          etter merkelappene på vivr.no). */}
+      {m.merkelapp && (
+        /* Vanlige bokstaver og prikk, som .etikett ellers på siden. Den
+           sto i sperrede versaler, som DESIGN.md advarer mot. */
+        <p className={cn('etikett mb-2', NIVAFARGE[m.id])}>
+          {m.merkelapp}
+        </p>
+      )}
       <h3 className="font-sans font-bold text-xl">{m.navn}</h3>
       <p className="font-body text-[0.95rem] mt-1.5 md:mt-2.5 leading-relaxed md:min-h-[3em] text-room-ink/70">
         {m.tagline}
       </p>
 
       <div className="mt-4 md:mt-6 flex items-baseline gap-1.5 md:min-h-[2.75rem]">
-        {!m.fast && <span className="font-body text-base text-room-ink">fra</span>}
-        <span className="font-display font-medium text-[2.75rem] leading-none tracking-[-0.03em]">{m.fra}</span>
-        <span className="font-body text-sm text-room-ink/70">{m.enhet}</span>
+        {fra && <span className="font-body text-base text-room-ink">fra</span>}
+        {/* key monterer tallet på nytt ved bytte, så .pris-tall spiller
+            inn-animasjonen hver gang. */}
+        <span key={tall} className="pris-tall font-display font-medium text-[2.75rem] leading-none tracking-[-0.03em]">{tall}</span>
+        <span className="font-body text-sm text-room-ink/70">{mnd ? 'kr/mnd' : m.enhet}</span>
       </div>
-      <span className="font-body text-sm mt-1.5 text-room-ink/70">{m.periode}</span>
+      <span className="font-body text-sm mt-1.5 text-room-ink/70">{mnd ? '0 kr i dag, din etter 12 måneder' : m.periode}</span>
 
       {/* Hva nivået gir kunden, i vanlige ord. Bare engangsnivåene har den. */}
       {m.verdi && (
@@ -103,9 +162,9 @@ export const Modell = ({ m, visPasserDeg = false, cta = 'Få et gratis utkast', 
 
       <Link
         to={ruter.kontakt}
-        className="mt-4 md:mt-8 inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 font-sans font-bold text-sm transition-transform duration-300 hover:scale-[1.03] bg-room-ink text-surface"
+        className="knapp knapp-bred mt-4 md:mt-8"
       >
-        {cta} <ArrowRight className="w-4 h-4" />
+        {cta} <ArrowRight className="pil" />
       </Link>
     </div>
   );
@@ -129,9 +188,9 @@ const Priser = ({ visPasserDeg = false, visAlltidMed = true, midtstilt = false }
     <section id="priser" ref={container} className="seksjon">
       <div className="wrap">
         <SeksjonTopp
-          tittel="Tre måter å"
-          uthevet="komme i gang på."
-          lede="Alle tre starter med et gratis utkast, ferdig innen 48 timer. Du bestemmer deg når du har sett det."
+          tittel="Tre nivåer,"
+          uthevet="fast pris."
+          lede="Prisen er avtalt før jeg begynner, og den endrer seg ikke underveis."
           midtstilt={midtstilt}
         />
 
@@ -144,20 +203,10 @@ const Priser = ({ visPasserDeg = false, visAlltidMed = true, midtstilt = false }
             Dyreste først, også på mobil (tilbud/MAL.md 3e punkt 2). Fram til
             4. november 2026 sto det anbefalte kortet først på mobil.
 
-            lg:items-start: med lik høyde fikk Engangspris rundt 250 px
-            tomrom over knappen på 1440 og så uferdig ut. */}
-        <PrisRad className="lg:items-start">
-          {prismodeller.map((m, i) => (
-            <Modell
-              key={m.id}
-              m={m}
-              visPasserDeg={visPasserDeg}
-              className={cn(
-                i === prismodeller.length - 1 && 'md:col-span-2 lg:col-span-1',
-              )}
-            />
-          ))}
-        </PrisRad>
+            Like høye kort med knappene på samme linje (Aleksander 25.11.2026:
+            ujevne kort så usymmetriske ut). lg:items-start fra før er tatt ut;
+            punktlisten har flex-1, så luften havner over knappen. */}
+        <PrisKort visPasserDeg={visPasserDeg} />
 
         {/* Lenke til utkastvelgeren på forsiden (Aleksander 11.11.2026), for
             den som har lest tre kort og fortsatt ikke vet hvilket. Vanlig
@@ -205,16 +254,34 @@ const Priser = ({ visPasserDeg = false, visAlltidMed = true, midtstilt = false }
           <>
             {/* SEO per måned sto bare på /priser, langt nede (Aleksander
                 12.11.2026). Prisen leses fra driftNivaer, ikke skrevet her. */}
-            <p data-reveal className="font-body text-sm text-room-ink mt-4 max-w-[52rem]">
-              Vil du bli funnet på flere søk, måned for måned?{' '}
-              <Link
-                to={ruter.seo}
-                onClick={() => track('seo_lenke_fra_priser', { side: window.location.pathname })}
-                className="font-bold underline underline-offset-4 hover:opacity-70 transition-opacity"
-              >
-                SEO fra {seoPris} kr/mnd
-              </Link>
-            </p>
+            {/* Den løpende avtalen som eget panel (1.12.2026). Den sto som én
+                linje under kortene, men det er den Aleksander vil selge mer
+                av. Alt innholdet leses fra driftNivaer. */}
+            {seo && (
+              <div data-reveal className="vekstpanel farge-bla">
+                <div>
+                  <p className="etikett">Løpende avtale</p>
+                  <h3>Videre vekst, måned for måned</h3>
+                  <p>{seo.tagline}</p>
+                </div>
+                <ul>
+                  {seo.inkludert.slice(1).map((f) => (
+                    <li key={f}><Check className="w-4 h-4 mt-0.5 flex-shrink-0" aria-hidden="true" />{f}</li>
+                  ))}
+                </ul>
+                <div className="vekstpanel-pris">
+                  <p><span>fra</span> <b>{seo.fra}</b> <span>{seo.enhet}</span></p>
+                  <p>{seo.periode}</p>
+                  <Link
+                    className="knapp"
+                    to={ruter.seo}
+                    onClick={() => track('seo_lenke_fra_priser', { side: window.location.pathname })}
+                  >
+                    Se avtalen <ArrowRight className="pil" aria-hidden="true" />
+                  </Link>
+                </div>
+              </div>
+            )}
             <p data-reveal className="font-body text-sm text-room-ink/70 mt-10 max-w-[52rem]">{prisNotat}</p>
           </>
         )}

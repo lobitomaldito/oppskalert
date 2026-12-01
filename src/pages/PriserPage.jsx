@@ -1,10 +1,11 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, Check, Minus } from 'lucide-react';
 import SEO from '../components/SEO';
+import StigendeOrd from '../components/StigendeOrd';
 import { Shell } from '../components/Layout';
 import Utkastvelger from '../components/Utkastvelger';
 import { ArbeidSeksjon } from '../components/Arbeider';
-import { Modell, PrisRad } from '../components/Priser';
+import { Modell, PrisKort, PrisRad } from '../components/Priser';
 import Sitatkort from '../components/Sitatkort';
 import { track } from '../lib/analytics';
 import { lagFaqSchema, prisNotat, prismodeller, leieTilEie, driftNivaer, driftNotat, ruter } from '../lib/site';
@@ -51,7 +52,7 @@ const rader = [
   ['Du eier siden', true, true, true],
   ['Hosting og sikker forbindelse', true, true, true],
   ['Serviceavtale: endringer, backup og support', '550 kr/mnd', '550 kr/mnd', 'Med i tre måneder, så 550 kr/mnd'],
-  ['Betaling', 'Én faktura når du er fornøyd', 'Én faktura, eller 1 590 kr/mnd som leie til eie', 'Én faktura når du er fornøyd'],
+  ['Betaling', 'Én faktura, eller 1 350 kr/mnd i 12 mnd', 'Én faktura, eller 1 940 kr/mnd i 12 mnd', 'Én faktura, eller fra 2 690 kr/mnd i 12 mnd'],
 ];
 
 const Celle = ({ v }) => {
@@ -68,16 +69,16 @@ const Sammenligning = () => (
         <h2>Hva inngår i hvert nivå?</h2>
       </div>
       {/* På mobil er tabellen bredere enn skjermen. Radnavnene står fast
-          til venstre, og Medium stikker halvveis inn som hint om å sveipe. */}
-      <p className="md:hidden font-body text-sm text-room-ink/70 mb-3" aria-hidden="true">Sveip sidelengs for Medium og Oppskaler →</p>
+          til venstre, og Synlig stikker halvveis inn som hint om å sveipe. */}
+      <p className="md:hidden font-body text-sm text-room-ink/70 mb-3" aria-hidden="true">Sveip sidelengs for Synlig og Oppskaler →</p>
       <div className="inn overflow-x-auto rounded-kort border border-room-ink/15" style={{ '--d': '80ms' }}>
         <table className="w-full border-collapse min-w-[35.5rem] md:min-w-[42rem]">
-          <caption className="sr-only">Sammenligning av Enkel, Medium og Oppskaler</caption>
+          <caption className="sr-only">Sammenligning av Enkel, Synlig og Oppskaler</caption>
           <thead>
             <tr className="border-b border-room-ink/15 bg-room-ink/5">
               <th scope="col" className="sticky left-0 z-10 bg-room shadow-[inset_0_0_0_999px_rgb(var(--room-ink)/0.05)] border-r border-room-ink/10 md:static md:border-r-0 w-[8.5rem] md:w-auto text-left font-body text-xs uppercase tracking-widest text-room-ink/70 py-3.5 px-4 font-semibold">Inkludert</th>
               <th scope="col" className="font-sans font-bold text-sm py-3.5 px-4 w-[9rem]">Enkel</th>
-              <th scope="col" className="font-sans font-bold text-sm py-3.5 px-4 w-[9rem] underline decoration-room-ink/40 underline-offset-4">Medium</th>
+              <th scope="col" className="font-sans font-bold text-sm py-3.5 px-4 w-[9rem] underline decoration-room-ink/40 underline-offset-4">Synlig</th>
               <th scope="col" className="font-sans font-bold text-sm py-3.5 px-4 w-[9rem]">Oppskaler</th>
             </tr>
           </thead>
@@ -104,48 +105,48 @@ const PriserPage = () => (
   <Shell>
     <SEO
       title="Pris på nettside, fast og uten overraskelser"
-      description="Pris på hjemmeside og nettside: landingsside 6 990 kr, alle sidene dine med tekster for Google 12 900 kr, Oppskaler fra 19 900 kr. Hosting inkludert, fast pris og gratis utkast før du bestemmer deg."
+      description="Pris på hjemmeside og nettside: landingsside 8 990 kr, alle sidene dine med tekster for Google 15 900 kr, Oppskaler fra 24 900 kr. Hosting inkludert, fast pris og gratis utkast før du bestemmer deg."
       keywords={['nettside pris', 'pris på hjemmeside', 'hjemmesider pris', 'priser for hjemmeside']}
       canonical="https://oppskalert.no/priser"
       jsonLd={[prisFaqSchema, priserSchema]}
     />
 
-    <section className="wrap sidetopp">
-      <p className="etikett inn">Priser</p>
-      <h1 className="inn" style={{ '--d': '60ms' }}>Fast pris på nettside og drift.</h1>
-      <p className="inn" style={{ '--d': '140ms' }}>
-        Du får en fast pris fra meg før jeg skriver en linje kode, og du ser utkastet
-        innen 48 timer. Prisen endrer seg ikke underveis.
-      </p>
+    {/* Toppen fikk et bilde i høyre spalte 25.11.2026: på 1440 sto halve
+        bredden tom (Aleksander: «kaldt og dødt og masse tomrom»). Pexels
+        461064 med Prana-siden lagt inn på skjermen. */}
+    <section className="wrap sidetopp sidetopp-med-bilde">
+      <div>
+        <p className="etikett inn">Priser</p>
+        <h1><StigendeOrd tekst="Fast pris på nettside og drift." /></h1>
+        <p className="inn" style={{ '--d': '140ms' }}>
+          Du får en fast pris fra meg før jeg skriver en linje kode, og du ser utkastet
+          innen 48 timer. Prisen endrer seg ikke underveis.
+        </p>
+      </div>
+      <figure className="sidetopp-bilde">
+        <img
+          src="/mockup/pult-prana-900.webp"
+          srcSet="/mockup/pult-prana-900.webp 900w, /mockup/pult-prana-1400.webp 1400w"
+          sizes="(min-width: 64rem) 36rem, 100vw"
+          width="900"
+          height="675"
+          alt="Nettsiden til Prana Yoga Studio på en laptop, sett ovenfra, med kaffe og en plante på pulten."
+          fetchPriority="high"
+        />
+      </figure>
     </section>
 
     <section className="hvit">
       <div className="wrap seksjon">
-        <div className="seksjonstopp inn">
-          <p className="etikett">Tre nivåer</p>
-          <h2>Enkel, Medium eller Oppskaler</h2>
-          {/* Ett løfte, og bevisene for det (tilbud/MAL.md 3e punkt 5):
-              før-og-etter-målingene på casene under /arbeid. */}
-          <p>Uansett nivå skal siden gjøre det lettere å finne deg på Google.
-          Se hva som ble målt før og etter for{' '}
-          <Link to="/arbeid/steinar-husby" className="text-room-ink underline underline-offset-4 decoration-room-ink/40 hover:decoration-room-ink transition-colors">Steinar Husby</Link>,{' '}
-          <Link to="/arbeid/melanie-dahl" className="text-room-ink underline underline-offset-4 decoration-room-ink/40 hover:decoration-room-ink transition-colors">Mélanie Dahl</Link>,{' '}
-          <Link to="/arbeid/alpha-negotiations" className="text-room-ink underline underline-offset-4 decoration-room-ink/40 hover:decoration-room-ink transition-colors">Alpha Negotiations</Link> og{' '}
-          <Link to="/arbeid/jakobsen-takst" className="text-room-ink underline underline-offset-4 decoration-room-ink/40 hover:decoration-room-ink transition-colors">Jakobsen Takst</Link>.</p>
-        </div>
+        {/* «Tre nivåer / Enkel, Synlig eller Oppskaler» og lenkene til
+            før-og-etter-casene er fjernet 26.11.2026 (Aleksander: kortene
+            forklarer det selv). Overskriften står for skjermlesere. */}
+        <h2 className="sr-only">Tre nivåer: Enkel, Synlig og Oppskaler</h2>
         {/* Kortene bygges fra prismodeller i site.js, og rendres av det
             samme Modell-kortet som forsiden. De hadde tidligere sin egen
             CSS-utgave her: serif-tall, punktumliste, ingen knapp. Samme
             data, to ulike produkter for den som så begge rutene. */}
-        <PrisRad>
-          {prismodeller.map((m, i) => (
-            <Modell
-              key={m.id}
-              m={m}
-              className={[i === prismodeller.length - 1 && 'md:col-span-2 lg:col-span-1'].filter(Boolean).join(' ') || undefined}
-            />
-          ))}
-        </PrisRad>
+        <PrisKort />
         {/* Samme lenke som under prisene på forsiden, men her hopper den bare
             ned til velgeren nederst på siden (12.11.2026). */}
         <a
@@ -174,15 +175,17 @@ const PriserPage = () => (
       <div className="wrap">
         <div className="seksjonstopp inn">
           <p className="etikett">Etter lansering</p>
-          <h2>Serviceavtale og SEO</h2>
-          <p>Hosting er med i prisen på siden. Vil du at jeg gjør endringene, eller
-          jobber med søk hver måned, er dette tilleggene. Ingen oppsigelsestid.</p>
+          <h2>Drift, SEO og annonser</h2>
+          <p>Hosting og redigeringspanel er med i prisen på siden. Vil du at jeg gjør
+          endringene, jobber med søk eller tar annonsene, er dette trinnene. Ingen
+          oppsigelsestid.</p>
         </div>
         {/* Samme kort som over, bare med driftsnivåenes egen knappetekst:
             «Få et gratis utkast» ville lovet et utkast av en driftsavtale. */}
-        <PrisRad className="lg:grid-cols-2 lg:max-w-[52rem]">
+        {/* Fire trinn fra 24.11.2026: to og to fra md, fire i linje fra xl. */}
+        <PrisRad className="lg:grid-cols-2 xl:grid-cols-4 lg:max-w-none">
           {driftNivaer.map((n) => (
-            <Modell key={n.id} m={n} cta={`Velg ${n.navn}`} />
+            <Modell key={n.id} m={n} cta={n.cta ?? `Velg ${n.navn}`} />
           ))}
         </PrisRad>
         <p className="font-body text-sm text-room-ink/70 mt-6 max-w-[52rem]">{driftNotat}</p>

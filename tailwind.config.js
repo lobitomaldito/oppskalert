@@ -34,11 +34,12 @@ export default {
         flyt: '60',
       },
       fontFamily: {
-        // Switzer til tekst, Cabinet Grotesk til overskrifter. Byttet fra
+        // Switzer til tekst, Plus Jakarta Sans til overskrifter (fra 1.12.2026,
+        // før det Cabinet Grotesk). Byttet fra
         // Suisse Int'l 26.10.2026, se SKRIFT øverst i src/index.css.
         body: ['Switzer', 'system-ui', 'sans-serif'],
         sans: ['Switzer', 'system-ui', 'sans-serif'],
-        display: ['Cabinet Grotesk', 'Switzer', 'system-ui', 'sans-serif'],
+        display: ['Jakarta', 'Switzer', 'system-ui', 'sans-serif'],
         // GT Sectra Fine, bare for demosiden under /eksempler.
         serif: ['SectraFine', 'Georgia', 'serif'],
         // Ordmerket, og kun det. Plus Jakarta Sans 800.

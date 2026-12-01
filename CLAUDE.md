@@ -27,6 +27,10 @@ og **Switzer** (tekst) fra fontbiblioteket, begge ITF Free Font License.
 Suisse Int'l er fjernet fra repoet. Plus Jakarta Sans 800 er låst til
 ordmerket.
 
+Fra den nye forsiden (live 1. desember 2026) står
+overskriftene i Plus Jakarta Sans som variabel fil, under CSS-navnet
+`Jakarta`. SIL Open Font License, se `public/fonts/OFL-plus-jakarta-sans.txt`.
+
 **Ett unntak gjenstår:** GT Sectra Fine ligger fortsatt i `public/fonts/` for
 `font-serif` i `FrisorDemo.jsx` under `/eksempler`. Filen er en ulisensiert
 konvertering, se `FONTLISENS.md`. Ikke bruk den noe annet sted.
@@ -92,6 +96,11 @@ Innholdet ble hentet live fra Opinlys API. Det er migrert ut. Kildene er:
 - `src/lib/articles.js` for de håndskrevne artiklene
 - `src/content/generated/*.js` for genererte og migrerte, registrert i
   `index.js` i samme mappe
+
+**Endrer du innholdet i en artikkel, sett `updatedDate: "ÅÅÅÅ-MM-DD"` ved siden av
+`publishDate`.** Sitemapens `lastmod` og `dateModified` i schemaet leses derfra.
+Uten den står `lastmod` på publiseringsdatoen, og Google ser ingen grunn til å
+crawle siden på nytt (målt 26. oktober 2026).
 
 `scripts/migrate-opinly.mjs` er engangsskriptet som hentet dem ut. Det virker
 fortsatt så lenge abonnementet lever, men henter kun **publiserte** innlegg.

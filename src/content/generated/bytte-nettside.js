@@ -1,3 +1,6 @@
+/* SEO-rutinen 23. nov 2026, GSC 28 dager: artikkelen lå på pos 20,1 på «drift av nettside» (228 visninger),
+   foran FAQ-siden (pos 22,4) og /drift, uten å handle om drift. Lenke til /drift og FAQ lagt inn i tegn 3
+   så lenkeverdien havner på siden som skal eie søket. Mål igjen rundt 21. des. */
 export default {
   slug: "bytte-nettside",
   klynge: "nettside",
@@ -23,11 +26,13 @@ Sjekk Largest Contentful Paint på Google PageSpeed Insights. Ligger tallet over
 
 ## Tegn 2: Den ser utdatert ut sammenlignet med bransjen
 
-Design dateres i praksis over tre til fem år, ikke fordi teknologien blir dårlig, men fordi besøkerforventningene endrer seg. Sammenlign forsiden din med tre andre nettsider i din bransje, publisert det siste året. Skiller din seg tydelig ut i negativ retning, altså tregere animasjoner, eldre skrifttyper eller en layout som ikke tilpasser seg mobil skjermbredde, leser besøkende det som et signal om at bedriften selv ikke er oppdatert. Det er sjelden rettferdig, men det er hvordan et førsteinntrykk fungerer.
+Design dateres i praksis over tre til fem år, ikke fordi teknologien blir dårlig, men fordi besøkerforventningene endrer seg. Sammenlign forsiden din med tre andre nettsider i din bransje, publisert det siste året. Skiller din seg tydelig ut i negativ retning, altså tregere animasjoner, eldre skrifttyper eller en layout som ikke tilpasser seg mobil skjermbredde, leser besøkende det som et signal om at bedriften selv ikke er oppdatert. Det er sjelden rettferdig, men det er hvordan et førsteinntrykk fungerer. Hva kundene forventer i håndverksbransjen, har jeg samlet på siden om [nettside for håndverkere](/nettside-for-handverker).
 
 ## Tegn 3: Du kan ikke oppdatere den selv lenger
 
 Krever hver eneste tekstendring at du kontakter noen andre og venter dager på svar, er det et driftsmessig problem, ikke bare et irritasjonsmoment. En nettside bør la deg endre åpningstider, priser og enkel tekst selv, uten å måtte betale timepris for det. Sitter du fast med en løsning der selv en liten endring krever en utvikler, betaler du reelt sett en skjult avgift hver gang bedriften din endrer seg, og det skjer oftere enn de fleste tror.
+
+Slipper du å bytte side og bare trenger at noen passer på den, er [drift av nettside](/drift) det billigere svaret: hosting, backup og endringer for 550 kroner i måneden. Se [hva drift og vedlikehold koster](/vanlige-sporsmal/hva-koster-drift-av-nettside) før du bestemmer deg.
 
 ## Tegn 4: Den konverterer dårligere enn før
 

@@ -21,7 +21,7 @@ const pris = (id) => prismodeller.find((p) => p.id === id)?.fra;
 /* Prissvaret er likt i form for alle bransjer, men eksemplet i siste setning
    er bransjens eget. Tallene hentes fra prismodeller, så de følger prissiden. */
 const prisSvar = (hvaDeTrenger) =>
-  `Enkel, én side med det viktigste, koster ${pris('enkel')} kr eks. mva. Medium, med alle sidene du har i dag og tekster skrevet for Google og AI-søk, koster ${pris('medium')} kr. Oppskaler, med ${hvaDeTrenger} og tre måneder SEO, starter på ${pris('komplett')} kr. Hosting er med i prisen, du eier siden, og du ser et gratis utkast før du bestemmer deg.`;
+  `Enkel, én side med det viktigste, koster ${pris('enkel')} kr eks. mva. Synlig, med alle sidene du har i dag og tekster skrevet for Google og AI-søk, koster ${pris('medium')} kr. Oppskaler, med ${hvaDeTrenger} og tre måneder SEO, starter på ${pris('komplett')} kr. Hosting er med i prisen, du eier siden, og du ser et gratis utkast før du bestemmer deg.`;
 
 /* Bildene er fra Pexels (gratis til kommersiell bruk). Fotografene står i
    public/bransjer/KREDITT.md. */
@@ -144,7 +144,7 @@ export const bransjer = [
       'Google-profilen koblet til siden, med samme navn, adresse og telefon',
       'Ingen Meta-piksel, og ingen sporing av besøkende uten samtykke',
     ],
-    caser: [],
+    caser: ['lillebekk'],
     eksempel: { rute: '/eksempler/tannlege', tekst: 'Se et eksempel på en klinikkside' },
     faq: [
       { q: 'Hva koster en nettside for en klinikk?', a: prisSvar('timebestilling') },
@@ -211,7 +211,7 @@ export const bransjer = [
       'Pris eller fra-pris, hvis du vil vise den',
       'Rask lasting på mobil, også med video',
     ],
-    caser: ['steinar-husby', 'katrin-brubakk', 'tore-sunde-rasmussen', 'alpha-negotiations'],
+    caser: ['cecile-moroni', 'steinar-husby', 'katrin-brubakk', 'tore-sunde-rasmussen', 'alpha-negotiations'],
     faq: [
       { q: 'Hva koster en nettside for en foredragsholder?', a: prisSvar('et bookingskjema som regner ut pris') },
       {

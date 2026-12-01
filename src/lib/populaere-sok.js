@@ -142,7 +142,7 @@ export const populaereSok = [
     q: 'Er en billig nettside verdt det?',
     tittel: 'Er en billig nettside verdt det?',
     beskrivelse: 'Noen ganger, ja. Trenger du bare åpningstider og et telefonnummer, holder en enkel side lenge. Problemet er når den er treg, låst til leverandøren eller ulesbar for Google.',
-    a: 'Noen ganger, ja. Den enkleste siden jeg lager koster 6 990 kr eks. mva. Trenger du bare et sted å vise åpningstider og et telefonnummer, holder det lenge med en enkel side. Problemet oppstår når den billige siden er treg, ikke kan endres uten leverandøren, eller er bygget slik at Google ikke får lest den. Da har du betalt lite for noe som ikke gjør en jobb, og det er dyrere enn å gjøre det riktig en gang.',
+    a: 'Noen ganger, ja. Den enkleste siden jeg lager koster 8 990 kr eks. mva. Trenger du bare et sted å vise åpningstider og et telefonnummer, holder det lenge med en enkel side. Problemet oppstår når den billige siden er treg, ikke kan endres uten leverandøren, eller er bygget slik at Google ikke får lest den. Da har du betalt lite for noe som ikke gjør en jobb, og det er dyrere enn å gjøre det riktig en gang.',
     utdyping: [
       {
         t: 'Når billig faktisk er riktig valg',
@@ -161,8 +161,8 @@ export const populaereSok = [
     slug: 'hva-koster-webdesign-i-oslo',
     q: 'Hva koster webdesign i Oslo?',
     tittel: 'Hva koster webdesign i Oslo?',
-    beskrivelse: 'Prisnivået i Oslo ligger typisk fra 25 000 kroner for en skreddersydd bedriftsside. Jeg holder til i Oslo og starter på 6 990 kroner eks. mva.',
-    a: 'Prisnivået i Oslo ligger typisk fra 25 000 kroner og oppover for en skreddersydd bedriftsside. Jeg holder til i Oslo og starter på 6 990 kroner, fordi jeg er én person uten kontorleie og fordi jeg bygger med AI som fjerner ukene som pleide å gå med til førsteutkast og standardkode. Du kan møte meg fysisk hvis du vil, men de fleste tar det på telefon.',
+    beskrivelse: 'Prisnivået i Oslo ligger typisk fra 25 000 kroner for en skreddersydd bedriftsside. Jeg holder til i Oslo og starter på 8 990 kroner eks. mva.',
+    a: 'Prisnivået i Oslo ligger typisk fra 25 000 kroner og oppover for en skreddersydd bedriftsside. Jeg holder til i Oslo og starter på 8 990 kroner, fordi jeg er én person uten kontorleie og fordi jeg bygger med AI som fjerner ukene som pleide å gå med til førsteutkast og standardkode. Du kan møte meg fysisk hvis du vil, men de fleste tar det på telefon.',
     utdyping: [
       {
         t: 'Hvorfor Oslo-prisene ligger høyere',
@@ -216,9 +216,14 @@ export const populaereSok = [
   },
   {
     // «lage nettbutikk» 210/mnd KD 15
+    // GSC 28 dager til 12. okt 2026: «lage nettbutikk» delt mellom denne
+    // (pos 12,3, 7 visninger) og /lage-nettbutikk (pos 21,6, 108). Samtidig
+    // «nettbutikk pris» pos 44,6 (61) og «hva koster en nettbutikk» pos 18,2
+    // (33). «lage» ut av title og spørsmål: denne eier prisen,
+    // /lage-nettbutikk eier «lage».
     slug: 'hva-koster-nettbutikk',
-    q: 'Hva koster det å lage nettbutikk?',
-    tittel: 'Hva koster det å lage nettbutikk?',
+    q: 'Hva koster en nettbutikk?',
+    tittel: 'Hva koster en nettbutikk? Pris og drift',
     beskrivelse: 'En nettbutikk starter et sted mellom 2 og 3 ganger prisen på en vanlig nettside, fordi betaling, frakt og lager må virke sammen.',
     a: 'En nettbutikk koster mer enn en vanlig nettside, fordi betaling, frakt og lager må virke sammen. Regn med at det starter et sted mellom 2 og 3 ganger prisen på en vanlig side. Til gjengjeld er det ett av få nettsideprosjekter der du kan regne hjem investeringen direkte, siden butikken selger mens du sover.',
     utdyping: [
@@ -232,7 +237,7 @@ export const populaereSok = [
       },
     ],
     relatert: ['hvor-lang-tid-tar-en-nettside'],
-    til: { tekst: 'Om nettbutikk', rute: '/lage-nettbutikk' },
+    til: { tekst: 'Lage nettbutikk: stegene fra samtale til første ordre', rute: '/lage-nettbutikk' },
   },
   {
     slug: 'wordpress-wix-eller-handkodet',

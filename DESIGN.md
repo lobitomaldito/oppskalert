@@ -122,6 +122,91 @@ components:
 
 # Design System: Oppskalert
 
+## 0. Ny forside (live 1. desember 2026)
+
+Den nye forsiden (grenen `claude/jolly-meitner-p5nyca`, merget 1. desember)
+snur rasjonert-aksent-regelen i seksjon 2 med vilje. Aleksander vil ha hvitt,
+flere farger og et snillere, mer levende uttrykk, lånt fra de store
+teknologiselskapenes reklame, og alt på forsiden skal være nytt. Der denne
+seksjonen og resten av fila er uenige, gjelder denne seksjonen. Resten er
+ikke skrevet om ennå.
+
+- **Seks farger i tre styrker**, alle i `:root` i `src/index.css`: gul, blå,
+  oransje, lilla, rosa og grønn. Flaten (`--bla`) er til prikker, ikoner og
+  tekst på mørk bunn. `-ord` (`--bla-ord`) er til store ord på hvitt, over
+  3:1 og aldri til liten tekst. `-dis` (`--bla-dis`) er panelfargen.
+- **Gul og rosa har ingen `-ord`.** Mørk nok gul blir sennepsbrun, mørk nok
+  rosa blir rød.
+- **Én farge per seksjon, ett farget ord per overskrift.** Seksjonen velger
+  farge med `.farge-<navn>`, ordet med `.ord-farge`.
+- **Paneler, ikke bånd.** `.band` er en avrundet farget flate inni
+  kolonnen, på hvit side.
+- **Oransjen skal ikke dominere.** Den er igjen i punktumet i ordmerket,
+  «Anbefalt»-merket og som én av fargene punktumet i heroen går gjennom.
+  Etiketter uten seksjonsfarge har grå prikk, stjernene er gull.
+- **Overskriftene står i Plus Jakarta Sans 700**, samme font som ordmerket.
+  Det snur regelen «Display står i 300, aldri i 700» i seksjon 3.
+- **Heroen er merkenavnet brukt som ord:** «Få bedriften oppskalert.»
+  Første linje er liten og byttes én runde ved lasting (bedriften,
+  nettsiden, synligheten). «oppskalert.» er gigantisk, skaleres opp ved
+  lasting og skifter sakte farge mellom blå, lilla og grønn.
+- **Én bevegelse går igjen: noe lite som blir stort.** Svermen i heroen
+  (`Sverm.jsx`) skyter ut fra midten som fargede prikker. Eksemplene
+  (`Eksempler.jsx`) deles ut fra en bunke. Omtalene (`OmtaleVegg.jsx`)
+  spretter inn som bobler. Ingenting ruller av seg selv, så ingen
+  pauseknapp trengs. Det som står på kortene skal være sant og kunne vises
+  til.
+- **Tre ting i heroen kan tas på, og alle tre er navnet.** Bokstavene i
+  «oppskalert.» vokser der musepekeren er (`Merkeord.jsx`), naboene
+  flytter seg så ingen overlapper. Tingene i svermen kan dras og spretter
+  tilbake når de slippes. Punktumet er en gul firkant som vokser til den
+  fyller heroen når siden rulles (`Flom.jsx`), og ender i fargen til
+  seksjonen under, som derfor står på `--gul-dis`. Alt er styrt av
+  brukeren, ingenting går i løkke. Uten mus går det én bølge gjennom ordet
+  ved lasting. Med redusert bevegelse står heroen stille og hvit.
+- **Merkeordet står én gang i DOM-en.** Bokstavene som vises tegnes med
+  `attr()` og er skjult for skjermlesere, så H1 leses som «Få bedriften,
+  nettsiden og synligheten oppskalert.»
+- **Forsiden skal vise et etablert firma.** Den gir nesten ingen
+  henvendelser, jobben dens er førsteinntrykket. Derfor står bevis først
+  (21 bedrifter, 4,9 på Google), og gratis utkast, 48 timer og pris er
+  tatt ut av heroen. Aleksander står som ansvarlig, ikke som den som tar
+  telefonen.
+- **Handlingen heter «Ta kontakt».** I menyen, på priskortene og i
+  avslutningen. De dyre norske byråene gir bort en samtale, aldri selve
+  produktet, så «Gratis utkast» står ikke på noen knapp. Utkastet før
+  betaling er fortsatt sant og står som siste punkt på Enkel og i
+  kvitteringen fra pakkevelgeren.
+- **Knappen har en prikk som skaleres opp.** Har knappen en pil, står pila
+  i en prikk til høyre. Under musepekeren vokser prikken til den fyller
+  knappen i seksjonens farge, og pila går ut og kommer inn igjen. Knapper
+  uten pil har flaten som glir opp. Priskortene bruker samme `.knapp`.
+- **Detaljene som løfter:** skygge i tre lag (`--skygge-kort`), toppmeny
+  med uskarphet bak og hårstrek når siden er rullet, glans over
+  kundekortene (GlareHover fra React Bits) og merket «Se casen».
+- **Den løpende avtalen har eget panel** under priskortene (`.vekstpanel`),
+  lest fra `driftNivaer`. Det er den Aleksander vil selge mer av.
+- **Bestilling** (`Bestilling.jsx`) viser veien fra første melding til
+  lansert side som en scene: en melding skrives, en prikk jobber, en side
+  bygges. Meldingen er et eksempel og siden en skisse av fargede blokker,
+  aldri en ekte kundeside under en oppdiktet melding.
+- **Spørsmålsboksen** (`Chat.jsx`) nede til høyre har ikke noe API. Svarene
+  er `sporsmal` fra FAQ-en, og finnes det ikke svar, sier den det og viser
+  telefonnummeret. Den later aldri som om en robot har tenkt.
+- **Hentet utenfra:** `src/components/reactbits/` har fire komponenter fra
+  React Bits (shadcn-registeret): TextType, SpotlightCard, ClickSpark og
+  Magnet. Ingen av dem trenger nye pakker. Komponenter som krever `motion`
+  er valgt bort, fordi siden selger fart.
+- **Ordbytte med farge** er `ByttOrd.jsx` og `useOrdbytte`: én runde, under
+  fem sekunder, står stille ved redusert bevegelse.
+- **Rekkefølgen følger det en kald-mail-mottaker lurer på:** hero,
+  eksempler, fakta, tjenester, priser, omtaler, om meg, prosess,
+  redigering, spørsmål, pakkevelger. Ni av ti besøkende kommer fra en mail
+  og vil se arbeid, tilbud, pris og hvem som står bak. Knappene i heroen
+  går til priser og arbeid. Trygghetsbåndet, laptopen med Prana-siden og
+  det store sitatet er tatt ut av forsiden.
+- Bare forsiden er bygget om. Undersidene har fortsatt sand og fersken.
+
 ## 1. Overview
 
 **Dette dokumentet beskriver systemet som gjelder fra 19. august 2026.**

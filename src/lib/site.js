@@ -51,12 +51,15 @@ export const navLenker = [
 export const prisNotat = 'Alle priser er eks. mva. Du får alltid fast pris før jeg skriver en linje kode.';
 
 /* Tre nivåer fra 4. november 2026 (var to fra 17. oktober). Enkel er nå én
-   landingsside. Medium er det som het Komplett 17. oktober til 3. november: alle sidene kunden har i
-   dag, med tekstene skrevet om for Google og AI-søk. Oppskaler er Medium
+   landingsside. Synlig (het Medium 4.–26. november og Komplett 17. oktober
+   til 3. november) er alle sidene kunden har i dag, med tekstene skrevet
+   om for Google og AI-søk. Oppskaler er Synlig
    pluss en lead-modul og tre måneder SEO, summert fra tilbud/MAL.md:
    6 990 + 4 900 + 3 900 + 3 x 1 490 = 20 260, rundet ned til 19 900.
-   SEO gikk til 2 990 9. november 2026 (3 x 2 990 = 24 760), men
-   Oppskaler står fortsatt fra 19 900.
+   SEO gikk til 2 990 9. november 2026 (3 x 2 990 = 24 760).
+   Ny stige fra 26.11.2026 (Aleksander 25.11.2026): 8 990, 15 900 og
+   fra 24 900. Prutekundene tok mest tid, og noen leads syntes prisen var så
+   lav at de ble skeptiske. Se tilbud/MAL.md.
    Oppskaler har «fra» og ingen makspris.
    Toppnivået het Komplett til 14. november 2026, da Aleksander byttet
    navn til Oppskaler.
@@ -67,15 +70,20 @@ export const prisNotat = 'Alle priser er eks. mva. Du får alltid fast pris før
    (Aleksander, 9. november 2026). I tilbud og på telefon gjelder
    fortsatt dyreste først, se tilbud/MAL.md 3e punkt 2.
 
-   Leie til eie (1 590 kr/mnd) er ikke et eget kort lenger, men en
-   betalingsmåte for Medium, se `leieTilEie` under. 1 590 x 12 = 19 080
-   er regnet mot Medium 12 900 pluss serviceavtalen det første året.
+   Leie til eie er ikke et eget kort, men en betalingsmåte. Fra 26.11.2026
+   har alle tre nivåene den (`mnd` på hvert kort, vist med bryteren
+   fast/månedlig): 1 350, 1 940 og fra 2 690 kr i 12 måneder, med
+   serviceavtalen inkludert. Regelen fra MAL.md: over tre år skal leie
+   koste 600 til 800 kr mer enn kjøp pluss serviceavtale (550 kr/mnd).
+   Enkel 610, Synlig 780, Oppskaler 780.
    Endres et tall her, endres MAL.md også. */
 export const prismodeller = [
   {
     id: 'enkel',
     navn: 'Enkel',
-    fra: '6 990',
+    merkelapp: 'Vis hva du gjør',
+    fra: '8 990',
+    mnd: '1 350',
     fast: true,
     enhet: 'kr',
     periode: 'fast pris, én gang',
@@ -87,19 +95,25 @@ export const prismodeller = [
       'Du vil bli ferdig og videre',
     ],
     inkludert: [
-      'Én håndbygd landingsside med godt design',
-      'Tilpasset mobil, med kontaktskjema',
-      'SEO-grunnoppsett fra dag én',
-      'Hosting og sikker forbindelse inkludert, ingen månedspris',
+      // Kortet: seks punkter (26.11.2026, var ni). Kart, SEO-grunnoppsett
+      // og mobilsjekk er tatt ut; tabellen på /priser viser resten.
+      'Én håndbygd landingsside med kontaktskjema',
+      'Google-omtalene dine lagt inn på siden',
+      'Hosting og sikker forbindelse, ingen hostingavgift',
       'Eget redigeringspanel: endre tekst og bilder selv',
       'Du eier siden, og domenet står i ditt navn',
+      // Sto først og med «innen 48 timer» til 1.12.2026. Det er fortsatt
+      // sant, men det er ikke det kundene velger på.
+      'Du ser et utkast før du betaler noe',
     ],
     fremhevet: false,
   },
   {
     id: 'medium',
-    navn: 'Medium',
-    fra: '12 900',
+    navn: 'Synlig',
+    merkelapp: 'Bli funnet på Google',
+    fra: '15 900',
+    mnd: '1 940',
     fast: true,
     enhet: 'kr',
     periode: 'fast pris, én gang',
@@ -113,26 +127,30 @@ export const prismodeller = [
       'Alt i Enkel, pluss:',
       'Alle undersidene du har i dag',
       'Tekstene skrevet om for Google og AI-søk',
-      'Kan også leies til eie: 0 kr i dag, 1 590 kr/mnd',
+      'Gamle adresser sendes videre, så plasseringen i Google ikke går tapt',
     ],
     fremhevet: true,
   },
   {
     id: 'komplett',
     navn: 'Oppskaler',
-    fra: '19 900',
+    merkelapp: 'Få flere henvendelser',
+    fra: '24 900',
+    mnd: '2 690',
     enhet: 'kr',
     periode: 'engangspris, fast før jeg begynner',
-    tagline: 'Alt i Medium, pluss et verktøy for henvendelser og tre måneder SEO.',
+    tagline: 'Alt i Synlig, pluss et verktøy for henvendelser og tre måneder SEO.',
     verdi: 'Besøkende blir til henvendelser, og hver måned ser du hva som virker.',
     passerDeg: [
       'Du vil ha flere henvendelser fra siden',
       'Du vil se hva siden gir deg',
     ],
     inkludert: [
-      'Alt i Medium, pluss:',
-      'Interaktive moduler etter behov, som priskalkulator eller booking',
-      'Tre måneder SEO: månedlig rapport med vanlige ord, AI-sjekk og én ny side eller artikkel i måneden',
+      'Alt i Synlig, pluss:',
+      'Priskalkulator, booking eller et annet verktøy for henvendelser',
+      'Rapport hver måned med vanlige ord, i tre måneder',
+      'Sjekk av om ChatGPT og Google AI nevner deg',
+      'Én ny side eller artikkel i måneden',
       'Retting av det rapporten finner',
     ],
     fremhevet: false,
@@ -146,9 +164,9 @@ export const prismodeller = [
    periode er slutt. Drift og leie til eie skal aldri bære samme navn. */
 export const leieTilEie = {
   navn: 'Leie til eie',
-  fra: '1 590',
+  fra: '1 350',
   enhet: 'kr/mnd',
-  tekst: 'Vil du heller betale månedlig? Medium kan leies til eie: 0 kr i dag og 1 590 kr/mnd uten binding. Serviceavtalen er med det første året, og siden er din når tolv måneder er betalt.',
+  tekst: 'Vil du heller betale månedlig? Alle nivåene kan leies til eie: 0 kr i dag og fra 1 350 kr/mnd uten binding. Serviceavtalen er med det første året, og siden er din når tolv måneder er betalt.',
 };
 
 export const alltidMed = [
@@ -175,7 +193,28 @@ export const alltidMed = [
    tillegg: serviceavtale og SEO. Tallene står også i tilbud/MAL.md.
    Serviceavtalen gikk fra 450 til 550 kr/mnd 10. november 2026. Kunder
    med avtale eller tilbud fra før beholder 450. */
+/* Fra 24. november 2026 er det fire trinn, hvert «alt i forrige, pluss»
+   (tilbud/driftsstige-forslag.md og MAL.md). Første trinn koster 0: det
+   som følger med alle sider jeg bygger. Ingen priser er endret. AI-assistent
+   kommer som eget tillegg når prisen er satt. Les nivåene med id, ikke med
+   plass i lista: klynger.js gjorde det før. */
 export const driftNivaer = [
+  {
+    id: 'inkludert',
+    navn: 'Med i prisen',
+    fra: '0',
+    fast: true,
+    enhet: 'kr/mnd',
+    periode: 'på alle sider jeg bygger',
+    tagline: 'Du endrer selv i redigeringspanelet. Dette følger med siden.',
+    inkludert: [
+      'Hosting og sikker forbindelse (SSL)',
+      'Redigeringspanel: bytt tekst og bilder selv',
+      'Feil fra min side rettes gratis',
+    ],
+    cta: 'Få et gratis utkast',
+    fremhevet: false,
+  },
   {
     id: 'service',
     navn: 'Serviceavtale',
@@ -185,12 +224,13 @@ export const driftNivaer = [
     periode: 'ingen binding',
     tagline: 'Jeg gjør endringene og passer på siden. Du sender en e-post.',
     inkludert: [
+      'Alt som er med i prisen, pluss:',
       'Rimelige tekst- og bildeendringer, uten timeteller',
       'Backup og oppetidsovervåking',
       'Sikkerhets- og programvareoppdateringer',
       'Support direkte fra meg',
     ],
-    fremhevet: true,
+    fremhevet: false,
   },
   {
     id: 'seo',
@@ -204,13 +244,29 @@ export const driftNivaer = [
       'Månedlig rapport med vanlige ord: hvem som fant deg, og på hva',
       'AI-sjekk: om ChatGPT og Google AI nevner deg',
       'En ny side eller artikkel i måneden',
+      'Google Ads, med budsjettet i din egen konto',
       'Retting av det rapporten finner',
+    ],
+    fremhevet: true,
+  },
+  {
+    id: 'annonser',
+    navn: 'SEO og annonser',
+    fra: '4 490',
+    enhet: 'kr/mnd',
+    periode: 'etter omfang, ingen binding',
+    tagline: 'For deg som også vil ha henvendelser fra Facebook og Instagram.',
+    inkludert: [
+      'Alt i SEO, pluss:',
+      'Nye Facebook- og Instagram-annonser hver måned',
+      'Justering underveis og kort rapport om henvendelser',
+      'Oppstart 2 990 kr: annonsekonto i ditt navn og plan for annonsene',
     ],
     fremhevet: false,
   },
 ];
 
-export const driftNotat = 'Alle priser eks. mva. Ingen bindingstid, avslutt når du vil.';
+export const driftNotat = 'Alle priser eks. mva. Ingen bindingstid, avslutt når du vil. Større ombygginger og nye sider avtales separat. Annonsebudsjettet betaler du selv, til Google og Meta.';
 
 /* Priskalkulatoren er fjernet 30. september 2026. Den regnet pris av
    sidetall, fem tillegg og hastepåslag, og hver variabel måtte legge noe
@@ -318,7 +374,7 @@ export const stegene = [
 export const sporsmal = [
   {
     q: 'Hva koster en nettside for en liten bedrift?',
-    a: 'En enkel landingsside koster 6 990 kr eks. mva. Alle sidene du har i dag, med tekstene skrevet for Google og AI-søk, koster 12 900 kr. Oppskaler, med priskalkulator eller booking og tre måneder SEO, starter på 19 900 kr. Uansett nivå eier du alt fra dag én, du endrer tekst og bilder selv i et redigeringspanel, og hosting er med i prisen. Vil du heller betale 0 kr i dag, kan du leie Medium til eie: 1 590 kr i måneden uten binding, og siden er din når 12 måneder er betalt. Du får alltid en fast pris før jeg begynner, og et gratis utkast først, så du ser resultatet før du betaler noe.',
+    a: 'En enkel landingsside koster 8 990 kr eks. mva. Alle sidene du har i dag, med tekstene skrevet for Google og AI-søk, koster 15 900 kr. Oppskaler, med priskalkulator eller booking og tre måneder SEO, starter på 24 900 kr. Uansett nivå eier du alt fra dag én, du endrer tekst og bilder selv i et redigeringspanel, og hosting er med i prisen. Vil du heller betale 0 kr i dag, kan du leie siden til eie, fra 1 350 kr i måneden uten binding, og siden er din når 12 måneder er betalt. Du får alltid en fast pris før jeg begynner, og et gratis utkast først, så du ser resultatet før du betaler noe.',
   },
   {
     q: 'Hva er et gratis utkast, og hva forplikter det meg til?',
@@ -424,11 +480,11 @@ export const lagBrodsmuleSchema = (steg) => ({
 export const prisSporsmal = [
   {
     q: 'Hva koster en nettside i Norge i 2026?',
-    a: 'Hos meg er det tre nivåer. Enkel, 6 990 kr eks. mva, er én landingsside med godt design. Medium, 12 900 kr, er alle sidene du har i dag, med tekstene skrevet for Google og AI-søk. Oppskaler, fra 19 900 kr, har i tillegg interaktive moduler som priskalkulator eller booking, og tre måneder SEO med månedlig rapport. Redigeringspanelet, der du endrer tekst og bilder selv, og hosting er med i alle tre. Du får alltid en fast pris før jeg skriver en linje kode.',
+    a: 'Hos meg er det tre nivåer. Enkel, 8 990 kr eks. mva, er én landingsside med godt design. Synlig, 15 900 kr, er alle sidene du har i dag, med tekstene skrevet for Google og AI-søk. Oppskaler, fra 24 900 kr, har i tillegg interaktive moduler som priskalkulator eller booking, og tre måneder SEO med månedlig rapport. Redigeringspanelet, der du endrer tekst og bilder selv, og hosting er med i alle tre. Du får alltid en fast pris før jeg skriver en linje kode.',
   },
   {
     q: 'Hva er forskjellen på engangspris og driftsavtale?',
-    a: 'Det er tre ting, ikke to. Engangspris: du betaler 6 990 kr (Enkel), 12 900 kr (Medium) eller fra 19 900 kr (Oppskaler) én gang og eier siden med en gang. Leie til eie: jeg bygger Medium, du betaler 1 590 kr i måneden uten binding, og siden er din når 12 måneder er betalt. Serviceavtale: siden står allerede der, og jeg gjør endringene og passer på den for 550 kr i måneden, uten binding. Hosting er med i prisen på siden uansett.',
+    a: 'Det er tre ting, ikke to. Engangspris: du betaler 8 990 kr (Enkel), 15 900 kr (Synlig) eller fra 24 900 kr (Oppskaler) én gang og eier siden med en gang. Leie til eie: jeg bygger siden, du betaler fra 1 350 kr i måneden uten binding, og siden er din når 12 måneder er betalt. Serviceavtale: siden står allerede der, og jeg gjør endringene og passer på den for 550 kr i måneden, uten binding. Hosting er med i prisen på siden uansett.',
   },
   {
     q: 'Kommer det noe på toppen av prisen?',
@@ -615,11 +671,44 @@ export const toganger = (src) => `${src} 1x, ${src.replace('.webp', '@2x.webp')}
    Aleksander fra en prøve med fire varianter. Nytt prosjekt: regn ut på
    samme måte, eller sett fargen for hånd. */
 export const prosjekter = [
+  /* Cécile Moroni. Lagt inn 1. desember 2026 etter ønske fra Aleksander,
+     øverst på /arbeid og først i forsidegalleriet, lanseringsdagen.
+     Domenet er ikke flyttet ennå: cecilemoroni.com viser fortsatt den gamle
+     WordPress-siden, så kortet lenker til cecilemoronidemo.oppskalert.no,
+     samme grep som GTI under. Bytt url og domene til cecilemoroni.com og
+     skyt bildene på nytt når domenet peker hit. (cecilemoroni.netlify.app
+     er det gamle utkastet fra mars, ikke bruk det.) Skjermbildene er tatt
+     1.12 med oppsettet i scripts/skjermbilder.mjs, med heroens video
+     frosset på første bilde. Fargen er kundens --c-aksent, satt for hånd.
+     Siden er 7688 px høy, så fangsten er vanlig 5000 px og --til er -81%.
+     Case-siden kom 1.12.2026 (/arbeid/cecile-moroni). Det gamle
+     cecil-moroni.webp er ikke i bruk. */
+  { img: '/websider/cecile-moroni.webp', slug: 'cecile-moroni', farge: '#2e2370', full: '/websider/full/cecile-moroni.webp', til: '-81%', navn: 'Cécile Moroni', bransje: 'Konferansier · stand-up', url: 'https://cecilemoronidemo.oppskalert.no/', domene: 'cecilemoronidemo.oppskalert.no' },
+  /* Terapihjelp. Lagt inn 1. desember 2026 etter ønske fra Aleksander
+     («gjerne langt oppe»), rett bak Cécile Moroni, så den er med blant de
+     fire kortene på forsiden. Live på terapihjelp.no (Vercel) fra lanseringen,
+     og Erik sa ja til at siden brukes som referanse i samtalen 23.11.
+     Gestaltterapeuter faller inn under alternativloven, så case-teksten
+     sier «tilbud», aldri «behandling». Skjermbildene er tatt fra
+     terapihjelp.no 1.12 med oppsettet i scripts/skjermbilder.mjs. Fangsten
+     er vanlig 5000 px, så --til er -81%. Fargen er tekstaksenten #2F6A73
+     fra kundens egen design system-blokk. */
+  { img: '/websider/terapihjelp.webp', slug: 'terapihjelp', farge: '#2f6a73', full: '/websider/full/terapihjelp.webp', til: '-81%', navn: 'Terapihjelp', bransje: 'Terapi · Tønsberg', url: 'https://www.terapihjelp.no/', domene: 'terapihjelp.no' },
   /* Appstart. Lagt inn 29. september 2026. Aleksanders eget selskap
-     sammen med Magnus, ikke et kundeoppdrag, derfor ingen case-side:
-     kortet lenker rett ut til appstart.no. Fangsten er vanlig 5000 px
+     sammen med Magnus, ikke et kundeoppdrag. Case-siden kom samme dag,
+     se caser i demo-innhold.js. Fangsten er vanlig 5000 px
      (forsiden er 6370 px høy), så --til er -81% som Woxen Hage. */
   { img: '/websider/appstart.webp', slug: 'appstart', farge: '#114b35', full: '/websider/full/appstart.webp', til: '-81%', navn: 'Appstart', bransje: 'Apputvikling', url: 'https://appstart.no/', domene: 'appstart.no' },
+  /* GTI Karmøy AS. Lagt inn 24. november 2026 etter ønske fra Aleksander:
+     40 av 53 som klikket på /arbeid fra purringen i november var
+     håndverkere, og ingen av kortene var en håndverker. Kunden er solgt og
+     har sagt ja til å bli vist, men siden er ikke lansert ennå, så kortet
+     lenker til demoadressen. Bytt url og domene til gtikarmoy.no og skyt
+     bildene på nytt når domenet er flyttet. Skjermbildene er tatt fra
+     gti-demo.vercel.app med Design Lab-panelet (#lab) skjult. Fargen er
+     kundens --c-aksent, satt for hånd. Sidehøyden er over 5000 px, så
+     fangsten er vanlig 5000 px og --til er -81%. */
+  { img: '/websider/gti.webp', slug: 'gti', farge: '#ff8200', full: '/websider/full/gti.webp', til: '-81%', navn: 'GTI Karmøy', bransje: 'Grunnarbeid · Karmøy', url: 'https://gti-demo.vercel.app/', domene: 'gti-demo.vercel.app' },
   /* Jakobsen Takst & Bygg. Lagt inn 9. oktober 2026. Skjermbildene er
      tatt på nytt 15. oktober 2026 fra jtob.no etter at siden gikk live,
      med heroen som viser Harstad sett fra Immelen. */
@@ -645,14 +734,22 @@ export const prosjekter = [
      egen styles.css, satt for hånd. Står rett bak Prana etter ønske fra Aleksander
      (23.11.2026), så den er femte kort og ikke med på /priser og /om. */
   { img: '/websider/terapihusene.webp', slug: 'terapihusene', farge: '#8e5e52', full: '/websider/full/terapihusene.webp', til: '-81%', navn: 'Terapihusene', bransje: 'Terapi · tre byer', url: 'https://terapihusene.no/', domene: 'terapihusene.no' },
-  /* Terapihjelp. Lagt inn 24. november 2026 etter ønske fra Aleksander, rett
-     bak Terapihusene. Skjermbildene er tatt fra terapihjelpdemo.oppskalert.no
-     samme dag, med filmen i toppen stoppet på første bilde (midt i en
-     overtoning ble ansiktene doble). Siden er den samme som skal på
-     terapihjelp.no, så denne oppføringen publiseres først når domenet er
-     flyttet. Fangsten er vanlig 5000 px, så --til er -81%. Fargen er
-     tekstaksenten #2F6A73 fra kundens egen design system-blokk. */
-  { img: '/websider/terapihjelp.webp', slug: 'terapihjelp', farge: '#2f6a73', full: '/websider/full/terapihjelp.webp', til: '-81%', navn: 'Terapihjelp', bransje: 'Terapi · Tønsberg', url: 'https://www.terapihjelp.no/', domene: 'terapihjelp.no' },
+  /* Lillebekk Osteopati. Lagt inn 27. november 2026 etter ønske fra
+     Aleksander, live på lillebekkosteopati.no fra 24. november. Står rett
+     bak Terapihusene, sammen med de andre helsesidene. Skjermbildene er
+     tatt 27.11 med samme oppsett som scripts/skjermbilder.mjs, før-bildet
+     er fra frysingen 20.11 (~/.claude/assets/for-etter/lillebekkosteopati.no).
+     Fargen er kundens --c-dyp (marine), satt for hånd. Siden er 7075 px
+     høy, så fangsten er vanlig 5000 px og --til er -81%. */
+  { img: '/websider/lillebekk.webp', slug: 'lillebekk', farge: '#1b2738', full: '/websider/full/lillebekk.webp', til: '-81%', navn: 'Lillebekk Osteopati', bransje: 'Osteopat · Lysaker', url: 'https://lillebekkosteopati.no/', domene: 'lillebekkosteopati.no' },
+  /* Homeopati for deg (Kate Iren Feby) og Gunn K. Finnby. Lagt inn
+     27. november 2026 etter ønske fra Aleksander, begge levert og live.
+     Står bak Lillebekk, sammen med de andre helsesidene. Skjermbildene er
+     tatt 27.11 med oppsettet i scripts/skjermbilder.mjs. Fargene er
+     kundenes egne (--c-hav og --c-oliven), satt for hånd. hfordeg.no er
+     4781 px høy, så --til er -80%; gunnfinnby.com fyller 5000 px, -81%. */
+  { img: '/websider/hfordeg.webp', slug: 'hfordeg', farge: '#0d3540', full: '/websider/full/hfordeg.webp', til: '-80%', navn: 'Homeopati for deg', bransje: 'Homeopat · Lillestrøm', url: 'https://hfordeg.no/', domene: 'hfordeg.no' },
+  { img: '/websider/gunn-finnby.webp', slug: 'gunn-finnby', farge: '#6a6756', full: '/websider/full/gunn-finnby.webp', til: '-81%', navn: 'Gunn K. Finnby', bransje: 'Familieterapi og homeopati · Lier', url: 'https://www.gunnfinnby.com/', domene: 'gunnfinnby.com' },
   /* Melanie Dahl. Lagt inn 21. august 2026, hentet fra arbeid en annen
      sesjon hadde liggende ukommittert i hovedtreet.
 

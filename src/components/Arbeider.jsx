@@ -21,9 +21,14 @@ import { PilHoyre, PilOpp } from './Ikon';
    nøkkel kan lista sorteres om uten at noe glipper, og et prosjekt uten
    tekst her faller pent ut i stedet for å arve naboens. */
 const ARBEIDER_TEKST = {
+  'cecile-moroni': { bransje: 'Konferansier', tittel: 'Konferansier, stand-up og foredrag, på norsk og engelsk' },
   'terapihusene': { bransje: 'Terapi', tittel: 'Tre terapihus på én side, med timebestilling hos hver terapeut' },
   'terapihjelp': { bransje: 'Terapi', tittel: 'Parterapi i Tønsberg, med pris og terapeut før du tar kontakt' },
+  'lillebekk': { bransje: 'Osteopat', tittel: 'Osteopat på Lysaker, med en egen side for hver plage' },
+  'hfordeg': { bransje: 'Homeopat', tittel: 'Klassisk homeopati i Lillestrøm, med timer på klinikken og på Zoom' },
+  'gunn-finnby': { bransje: 'Familieterapeut', tittel: 'Familieterapi og homeopati i Lier, med telefonen øverst' },
   'appstart': { bransje: 'Apputvikling', tittel: 'Apper til fast pris, med prisen på forsiden' },
+  'gti': { bransje: 'Maskinentreprenør', tittel: 'Grunnarbeid på Karmøy, med prosjektbilder og telefonen øverst' },
   'jakobsen-takst': { bransje: 'Takstmann', tittel: 'Takst i Harstad, med prisestimat før du ringer' },
   'woxen-hage': { bransje: 'Hagestell', tittel: 'Hagehjelp i Oslo, bestilt på under ett minutt' },
   'prana-yoga': { bransje: 'Yoga', tittel: 'Yoga i Kristiansand, med dagens timer på forsiden' },

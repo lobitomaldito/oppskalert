@@ -155,7 +155,13 @@ async function snapshotRoute(browser, baseUrl, route) {
       .catch(() => {
         console.warn(`prerender: ${route} — reveal items may still be hidden in the snapshot`);
       });
-    return await page.evaluate(() => document.documentElement.outerHTML);
+    // outerHTML har ikke med doctype. Uten den vises hver forhåndsrendret
+    // side i nettleserens gamle visningsmodus (document.compatMode
+    // «BackCompat»), der blant annet height: 100 % regnes mot vinduet. Det
+    // sto slik til 1.12.2026 og ble oppdaget da bunnteksten på forsiden
+    // havnet rett etter heroen. Utviklingsserveren har alltid hatt doctype,
+    // så det var bare den ferdigbygde siden som avvek.
+    return `<!doctype html>\n${await page.evaluate(() => document.documentElement.outerHTML)}`;
   } finally {
     await page.close();
   }

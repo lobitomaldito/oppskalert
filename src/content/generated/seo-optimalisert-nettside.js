@@ -4,6 +4,7 @@ export default {
   title: "SEO-optimalisert nettside: dette må bygges inn fra start",
   description: "Hva gjør en nettside SEO-optimalisert? Dette må være bygget inn før lansering, og disse spørsmålene bør du stille leverandøren før du skriver under.",
   publishDate: "2026-11-12",
+  updatedDate: "2026-11-26",
   keywords: ["seo-optimalisert nettside", "nettside optimalisert for google", "seo-vennlig nettside"],
   hero: "/blogg/seo-optimalisert-nettside.webp",
   svar: "En SEO-optimalisert nettside har én side per tjeneste med egen tittel og beskrivelse, tekst som står på mobilversjonen, god fart målt med Core Web Vitals, en sitemap og permanente videresendinger fra gamle adresser. Alt dette er billigst å bygge inn før lansering. Spør leverandøren konkret om hvert punkt før du skriver under.",
@@ -20,7 +21,7 @@ Google sier det samme i sin egen veiledning om å leie inn SEO-hjelp: et godt ti
 
 ## Én side per tjeneste, med adresser som sier noe
 
-Strukturen er det første som må på plass. Hver tjeneste du vil bli funnet på, trenger en egen side med en egen adresse, for eksempel /baderom-drammen i stedet for /side?id=14. Google skriver at deler av adressen kan vises i søkeresultatet, og at folk bruker den til å vurdere om treffet er nyttig.
+Strukturen er det første som må på plass. Hver tjeneste du vil bli funnet på, trenger en egen side med en egen adresse, for eksempel /baderom-drammen i stedet for /side?id=14. Google skriver at deler av adressen kan vises i søkeresultatet, og at folk bruker den til å vurdere om treffet er nyttig. Det er derfor en [nettside for håndverkere](/nettside-for-handverker) bør ha én side for bad, én for tak og én for hver annen jobb du vil ha mer av.
 
 Hver side trenger også sin egen tittel og beskrivelse. Tittelen er den klikkbare overskriften i søkeresultatet, og Google anbefaler at den er unik for siden og beskriver innholdet presist. Det finnes ingen fast lengdegrense, men lange titler kuttes for å passe skjermen. Beskrivelsen, også kalt [metabeskrivelse](/ordliste/metabeskrivelse), brukes av og til som teksten under lenken, så den bør skrives for hver side.
 
@@ -65,5 +66,5 @@ Et ja uten forklaring er lite verdt. Be om å få se det på en side de har leve
 
 Jeg håndkoder sidene i stedet for å bruke WordPress, fontene er selvhostet, og sidene laster raskt. Struktur, metadata og fart ligger i bunnen fra start, og jeg setter opp Search Console og Analytics så du ser hva som skjer. Du endrer tekst og bilder selv i et redigeringspanel.
 
-Medium koster 12 900 kr eks. mva og gir deg alle sidene du har i dag, med tekstene skrevet for Google og AI-søk. Du får et gratis utkast før du bestemmer deg, som regel klart på 48 timer. Alle nivåene står på [prissiden](/priser). Uansett hvem du velger: ta med spørsmålslista over til neste møte med en leverandør, også om det er meg.`,
+Synlig koster 15 900 kr eks. mva og gir deg alle sidene du har i dag, med tekstene skrevet for Google og AI-søk. Du får et gratis utkast før du bestemmer deg, som regel klart på 48 timer. Alle nivåene står på [prissiden](/priser). Uansett hvem du velger: ta med spørsmålslista over til neste møte med en leverandør, også om det er meg.`,
 };
