@@ -97,12 +97,14 @@ export const prismodeller = [
     inkludert: [
       // Kortet: seks punkter (26.11.2026, var ni). Kart, SEO-grunnoppsett
       // og mobilsjekk er tatt ut; tabellen på /priser viser resten.
-      'Utkast innen 48 timer, før du betaler noe',
       'Én håndbygd landingsside med kontaktskjema',
       'Google-omtalene dine lagt inn på siden',
       'Hosting og sikker forbindelse, ingen hostingavgift',
       'Eget redigeringspanel: endre tekst og bilder selv',
       'Du eier siden, og domenet står i ditt navn',
+      // Sto først og med «innen 48 timer» til 1.12.2026. Det er fortsatt
+      // sant, men det er ikke det kundene velger på.
+      'Du ser et utkast før du betaler noe',
     ],
     fremhevet: false,
   },
