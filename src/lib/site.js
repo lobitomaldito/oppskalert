@@ -684,6 +684,16 @@ export const prosjekter = [
      Case-siden kom 1.12.2026 (/arbeid/cecile-moroni). Det gamle
      cecil-moroni.webp er ikke i bruk. */
   { img: '/websider/cecile-moroni.webp', slug: 'cecile-moroni', farge: '#2e2370', full: '/websider/full/cecile-moroni.webp', til: '-81%', navn: 'Cécile Moroni', bransje: 'Konferansier · stand-up', url: 'https://cecilemoronidemo.oppskalert.no/', domene: 'cecilemoronidemo.oppskalert.no' },
+  /* Terapihjelp. Lagt inn 1. desember 2026 etter ønske fra Aleksander
+     («gjerne langt oppe»), rett bak Cécile Moroni, så den er med blant de
+     fire kortene på forsiden. Live på terapihjelp.no (Vercel) fra lanseringen,
+     og Erik sa ja til at siden brukes som referanse i samtalen 23.11.
+     Gestaltterapeuter faller inn under alternativloven, så case-teksten
+     sier «tilbud», aldri «behandling». Skjermbildene er tatt fra
+     terapihjelp.no 1.12 med oppsettet i scripts/skjermbilder.mjs. Fangsten
+     er vanlig 5000 px, så --til er -81%. Fargen er tekstaksenten #2F6A73
+     fra kundens egen design system-blokk. */
+  { img: '/websider/terapihjelp.webp', slug: 'terapihjelp', farge: '#2f6a73', full: '/websider/full/terapihjelp.webp', til: '-81%', navn: 'Terapihjelp', bransje: 'Terapi · Tønsberg', url: 'https://www.terapihjelp.no/', domene: 'terapihjelp.no' },
   /* Appstart. Lagt inn 29. september 2026. Aleksanders eget selskap
      sammen med Magnus, ikke et kundeoppdrag. Case-siden kom samme dag,
      se caser i demo-innhold.js. Fangsten er vanlig 5000 px

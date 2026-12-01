@@ -16,8 +16,10 @@ import GlareHover from './reactbits/GlareHover';
    vokser til full størrelse, samme bevegelse som svermen i heroen. På
    mobil er det én rad som brukeren selv drar i, så ingenting ruller av
    seg selv og ingen pauseknapp trengs. */
-/* Cécile Moroni først fra 1.12.2026 (Aleksander), Prana gikk ut for å holde seks kort. */
-const UTVALG = ['cecile-moroni', 'alpha-negotiations', 'terapihusene', 'jakobsen-takst', 'lillebekk', 'woxen-hage'];
+/* Cécile Moroni først fra 1.12.2026 (Aleksander), Prana gikk ut for å holde seks kort.
+   Terapihjelp nummer to samme dag («gjerne langt oppe», Aleksander), Woxen Hage
+   gikk ut for å holde seks kort. */
+const UTVALG = ['cecile-moroni', 'terapihjelp', 'alpha-negotiations', 'terapihusene', 'jakobsen-takst', 'lillebekk'];
 const kort = UTVALG.map((slug) => caser.find((c) => c.slug === slug)).filter(Boolean);
 
 const Eksempler = () => {

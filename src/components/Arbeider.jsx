@@ -23,6 +23,7 @@ import { PilHoyre, PilOpp } from './Ikon';
 const ARBEIDER_TEKST = {
   'cecile-moroni': { bransje: 'Konferansier', tittel: 'Konferansier, stand-up og foredrag, på norsk og engelsk' },
   'terapihusene': { bransje: 'Terapi', tittel: 'Tre terapihus på én side, med timebestilling hos hver terapeut' },
+  'terapihjelp': { bransje: 'Terapi', tittel: 'Parterapi i Tønsberg, med pris og terapeut før du tar kontakt' },
   'lillebekk': { bransje: 'Osteopat', tittel: 'Osteopat på Lysaker, med en egen side for hver plage' },
   'hfordeg': { bransje: 'Homeopat', tittel: 'Klassisk homeopati i Lillestrøm, med timer på klinikken og på Zoom' },
   'gunn-finnby': { bransje: 'Familieterapeut', tittel: 'Familieterapi og homeopati i Lier, med telefonen øverst' },
