@@ -1337,7 +1337,7 @@
     transition: transform 5s cubic-bezier(.45, 0, .25, 1) .5s;
   }
 
-  /* «Bli funnet i Google»: et søkeresultat tegnet i HTML. Søket skrives
+  /* «Bli funnet på Google»: et søkeresultat tegnet i HTML. Søket skrives
      bokstav for bokstav, så kommer treffet øverst med tre grå linjer under
      som de andre treffene. Lenkefargen er Googles, så det leses som et
      søk med en gang. */

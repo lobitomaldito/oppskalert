@@ -227,7 +227,7 @@ const OmMegSeksjon = () => {
    26.11.2026: ikonruten er byttet mot et bilde av det kunden får, etter
    designjoy.co (referansen står i MANIFEST.md). Aleksander syntes kortene
    så generiske ut. Samme kveld ba han om bevegelse: «Ny nettside» bytter
-   mellom de nyeste sidene, «Bli funnet i Google» skriver ut søk og viser
+   mellom de nyeste sidene, «Bli funnet på Google» skriver ut søk og viser
    treffet. Begge ligger i components/TjenesteBilder.jsx.
 
    `kort` vises alltid, `mer` først fra 40rem (regel 2). Teksten står her
@@ -241,10 +241,10 @@ const TJENESTER_FORSIDE = [
     bilde: <SideVeksler />,
   },
   {
-    navn: 'Bli funnet i Google',
+    navn: 'Bli funnet på Google',
     til: ruter.seo,
     kort: 'Sidene skrives for det kundene dine søker etter.',
-    mer: 'Da dukker du opp i Google og i ChatGPT.',
+    mer: 'Da dukker du opp på Google og i ChatGPT.',
     bilde: <SokDemo />,
   },
 ];
@@ -301,7 +301,7 @@ const RedigeringSeksjon = () => {
       <div className="wrap redigering">
         <div data-reveal className="seksjonstopp inn">
           <p className="etikett">Redigering</p>
-          <h2>Du endrer siden <span className="ord-farge">selv</span></h2>
+          <h2>Du redigerer siden <span className="ord-farge">selv</span></h2>
           <p>Klikk på teksten du vil bytte, skriv det nye og trykk Publiser. Rundt ett minutt senere ser alle den nye versjonen.</p>
           <p>Du logger inn med en PIN-kode og redigerer rett på siden, slik kundene ser den. Priser, åpningstider, bilder og nye kundeomtaler bytter du uten å ringe meg.</p>
           <p>Redigeringspanelet følger med i alle pakkene. Vil du heller at jeg gjør endringene, dekker serviceavtalen det for 550 kr i måneden.</p>
