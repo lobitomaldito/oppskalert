@@ -525,28 +525,49 @@
     display: inline-block; transform-origin: 50% 78%;
     animation: merke-opp 1.2s cubic-bezier(.2, 1.14, .3, 1) .1s both;
   }
-  .tittel-merke i { font-style: normal; color: var(--gul); }
   @keyframes merke-opp { from { transform: scale(.2); } }
   @media (prefers-reduced-motion: no-preference) {
     .tittel-merke { animation: merke-farger 18s linear 3s infinite; }
-    .tittel-merke i { animation: merke-prikk 18s steps(1, end) 3s infinite; }
+  }
+  /* Bokstavene i Merkeord.jsx. Hver bokstav er sin egen boks som kan
+     vokse fra grunnlinja. Punktumet er en gul firkant på grunnlinja, i
+     samme størrelse som punktumet i fonten, og alltid gult: det er det
+     Flom vokser ut av. */
+  .merkeord-bokstaver { position: relative; display: inline-block; white-space: nowrap; }
+  .bokstav, .merke-prikk {
+    display: inline-block; transform-origin: 50% 84%;
+    transition: transform .22s cubic-bezier(.2, .8, .3, 1);
+  }
+  .bokstav::before { content: attr(data-b); }
+  .merke-prikk {
+    width: .19em; height: .19em; margin-left: .045em; border-radius: .03em;
+    background: var(--gul); transform-origin: 50% 100%;
+  }
+  /* Én bølge gjennom ordet etter at det er skalert opp, så effekten
+     synes også uten mus. */
+  @media (prefers-reduced-motion: no-preference) {
+    .bokstav, .merke-prikk { animation: bokstav-bolge .7s cubic-bezier(.2, 1.2, .35, 1) calc(1.5s + var(--i, 0) * 55ms) 1; }
+  }
+  @keyframes bokstav-bolge { 40% { transform: scale(1.16); } }
+
+  /* Flom.jsx: sirkelen bak punktumet som fyller heroen når siden rulles.
+     --p går fra 0 til 1, og fargen går fra den klare gule til den bleke,
+     som er bakgrunnen til seksjonen under. */
+  .flom {
+    position: absolute; z-index: 0; border-radius: 50%; opacity: 0; pointer-events: none;
+    background: color-mix(in srgb, var(--gul), var(--gul-dis) calc(var(--p, 0) * 100%));
+  }
+  /* Seksjonen under heroen står på den samme bleke gule, og runder av
+     nederst, så flommen ender i en form og ikke i et bånd. */
+  .eksempler-seksjon {
+    background: var(--gul-dis);
+    border-radius: 0 0 var(--rund-panel) var(--rund-panel);
   }
   @keyframes merke-farger {
     0%, 27%  { color: var(--bla-ord); }
     33%, 60% { color: var(--lilla-ord); }
     66%, 94% { color: var(--gronn-ord); }
     100%     { color: var(--bla-ord); }
-  }
-  /* Bare de sterke fargene: rosa og lilla blir borte mot hvitt. Rekka er
-     lagt så punktumet aldri har samme farge som ordet. */
-  @keyframes merke-prikk {
-    0%   { color: var(--gul); }
-    17%  { color: var(--oransje); }
-    33%  { color: var(--gronn); }
-    50%  { color: var(--gul); }
-    66%  { color: var(--bla); }
-    83%  { color: var(--oransje); }
-    100% { color: var(--gul); }
   }
   .hero-rad .hero-galleri { margin-top: 0; }
 
@@ -567,6 +588,27 @@
       calc(-50% + var(--py, 0) * var(--d, 1) * 14px);
     rotate: var(--r, 0deg);
     transition: translate .8s var(--e);
+  }
+  /* Dra og slipp, bare med mus. --dx og --dy settes av Sverm.jsx. */
+  @media (hover: hover) and (pointer: fine) {
+    .sverm-ting {
+      pointer-events: auto; cursor: grab; touch-action: none; user-select: none;
+      translate:
+        calc(-50% + var(--px, 0) * var(--d, 1) * 14px + var(--dx, 0) * 1px)
+        calc(-50% + var(--py, 0) * var(--d, 1) * 14px + var(--dy, 0) * 1px);
+    }
+    /* Tekstlaget ligger oppå svermen og dekker hele heroen. Det slipper
+       pekeren gjennom, så tingene bak kan gripes. Lenker og knapper tar
+       imot klikk som før. */
+    .hero-ny .hero-tekst { pointer-events: none; }
+    .hero-ny .hero-tekst :is(a, button) { pointer-events: auto; }
+    .sverm-ting.er-dratt { transition: none; z-index: 3; }
+    /* Det du holder i, ligger øverst, også over teksten, til det er
+       tilbake på plass. */
+    .sverm:has(.er-dratt) { z-index: 2; }
+    .sverm-ting.er-holdt { cursor: grabbing; }
+    .sverm-kropp { transition: scale .3s cubic-bezier(.2, 1.3, .35, 1); }
+    .sverm-ting.er-holdt .sverm-kropp { scale: 1.07; }
   }
   /* Innkjøringen: hver ting starter som en farget prikk midt i svermen,
      skyter ut til plassen sin og vokser til full størrelse. Sløret

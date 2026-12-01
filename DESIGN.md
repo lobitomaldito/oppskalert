@@ -155,6 +155,17 @@ resten av denne fila som beskriver oppskalert.no.
   spretter inn som bobler. Ingenting ruller av seg selv, så ingen
   pauseknapp trengs. Det som står på kortene skal være sant og kunne vises
   til.
+- **Tre ting i heroen kan tas på, og alle tre er navnet.** Bokstavene i
+  «oppskalert.» vokser der musepekeren er (`Merkeord.jsx`), naboene
+  flytter seg så ingen overlapper. Tingene i svermen kan dras og spretter
+  tilbake når de slippes. Punktumet er en gul firkant som vokser til den
+  fyller heroen når siden rulles (`Flom.jsx`), og ender i fargen til
+  seksjonen under, som derfor står på `--gul-dis`. Alt er styrt av
+  brukeren, ingenting går i løkke. Uten mus går det én bølge gjennom ordet
+  ved lasting. Med redusert bevegelse står heroen stille og hvit.
+- **Merkeordet står én gang i DOM-en.** Bokstavene som vises tegnes med
+  `attr()` og er skjult for skjermlesere, så H1 leses som «Få bedriften,
+  nettsiden og synligheten oppskalert.»
 - **Forsiden skal vise et etablert firma.** Den gir nesten ingen
   henvendelser, jobben dens er førsteinntrykket. Derfor står bevis først
   (21 bedrifter, 4,9 på Google), og gratis utkast, 48 timer og pris er

@@ -6,6 +6,8 @@ import { Stjerner } from './components/Sitatkort';
 import Priser from './components/Priser';
 import ByttOrd from './components/ByttOrd';
 import Sverm from './components/Sverm';
+import Merkeord from './components/Merkeord';
+import Flom from './components/Flom';
 import Eksempler from './components/Eksempler';
 import OmtaleVegg from './components/OmtaleVegg';
 import Bestilling from './components/Bestilling';
@@ -105,6 +107,7 @@ const Hero = () => {
   const [, { i, forrige }] = useOrdbytte(HERO_ORD.length, { vedLast: true, start: 2800, hvile: 1500 });
   return (
     <section ref={container} className="hero hero-ny farge-bla">
+      <Flom />
       <Sverm />
       <div className="wrap hero-tekst">
         <p data-reveal className="etikett hero-etikett inn" style={{ '--d': '60ms' }}>Webdesign for bedrifter</p>
@@ -119,7 +122,7 @@ const Hero = () => {
               />
             ))}
           </span>{' '}
-          <span className="tittel-merke"><span>oppskalert<i>.</i></span></span>
+          <span className="tittel-merke"><Merkeord /></span>
         </h1>
         <p data-reveal className="inn" style={{ '--d': '220ms' }}>
           Oppskalert er vekstpartner for norske bedrifter. Jeg står for

@@ -22,7 +22,7 @@ const kort = UTVALG.map((slug) => caser.find((c) => c.slug === slug)).filter(Boo
 const Eksempler = () => {
   const container = useReveal(80);
   return (
-    <section ref={container} className="seksjon farge-gronn">
+    <section ref={container} className="seksjon eksempler-seksjon farge-gronn">
       <div className="wrap">
         <div data-reveal className="seksjonstopp eksempler-topp inn">
           <h2>Kunder fra Kristiansand til <span className="ord-farge">Harstad</span></h2>

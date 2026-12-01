@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { gsap } from 'gsap';
 import { toganger } from '../lib/site';
 import { Penn, PilOpp, Sok, Telefon } from './Ikon';
 
@@ -10,7 +11,8 @@ import { Penn, PilOpp, Sok, Telefon } from './Ikon';
    bevegelse: noe lite som blir stort.
 
    Etter innkjøringen står tingene stille. De flytter seg bare når
-   brukeren gjør noe: litt mot musepekeren, og utover når siden rulles.
+   brukeren gjør noe: litt mot musepekeren, utover når siden rulles, og
+   de kan dras rundt og spretter tilbake når de slippes.
    Ingen evig sløyfe, så det trengs ingen pauseknapp (WCAG 2.2.2).
 
    Alt her er pynt og skjult for skjermlesere. Det som står på kortene er
@@ -38,7 +40,55 @@ const Sverm = () => {
       });
     };
     hero.addEventListener('pointermove', flytt, { passive: true });
-    return () => { hero.removeEventListener('pointermove', flytt); cancelAnimationFrame(ramme); };
+
+    // Tingene kan dras (1.12.2026). Slipper du, spretter de tilbake på
+    // plass. --dx og --dx er forskyvningen i piksler, og .er-dratt slår av
+    // den myke overgangen mens tingen følger hånda eller spretter.
+    const rydd = [...el.querySelectorAll('.sverm-ting')].map((t) => {
+      let start = null;
+      const ned = (e) => {
+        if (e.button !== 0) return;
+        t.setPointerCapture(e.pointerId);
+        gsap.killTweensOf(t);
+        const cs = getComputedStyle(t);
+        start = {
+          x: e.clientX - (parseFloat(cs.getPropertyValue('--dx')) || 0),
+          y: e.clientY - (parseFloat(cs.getPropertyValue('--dy')) || 0),
+        };
+        t.classList.add('er-dratt', 'er-holdt');
+      };
+      const dra = (e) => {
+        if (!start) return;
+        t.style.setProperty('--dx', (e.clientX - start.x).toFixed(1));
+        t.style.setProperty('--dy', (e.clientY - start.y).toFixed(1));
+      };
+      const slipp = () => {
+        if (!start) return;
+        start = null;
+        t.classList.remove('er-holdt');
+        gsap.to(t, {
+          '--dx': 0, '--dy': 0, duration: 1.3, ease: 'elastic.out(1, 0.38)',
+          onComplete: () => t.classList.remove('er-dratt'),
+        });
+      };
+      t.addEventListener('pointerdown', ned);
+      t.addEventListener('pointermove', dra);
+      t.addEventListener('pointerup', slipp);
+      t.addEventListener('pointercancel', slipp);
+      return () => {
+        gsap.killTweensOf(t);
+        t.removeEventListener('pointerdown', ned);
+        t.removeEventListener('pointermove', dra);
+        t.removeEventListener('pointerup', slipp);
+        t.removeEventListener('pointercancel', slipp);
+      };
+    });
+
+    return () => {
+      hero.removeEventListener('pointermove', flytt);
+      cancelAnimationFrame(ramme);
+      rydd.forEach((f) => f());
+    };
   }, []);
 
   // De flate skjermbildene, ikke mockupene: da er fargen kundens egen.
@@ -50,6 +100,7 @@ const Sverm = () => {
       width="900"
       height="563"
       decoding="async"
+      draggable="false"
     />
   );
 
