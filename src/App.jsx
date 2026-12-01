@@ -443,7 +443,10 @@ const Home = () => (
     {/* Hvert klikk på forsiden gir en liten sky av prikker i fargene
         (ClickSpark fra React Bits). Ren pynt, tegnet på et lerret som
         fjernes igjen, og dempet med redusert bevegelse. */}
-    <ClickSpark sparkColor={GNISTER} shape="dot" sparkCount={10} sparkRadius={38} sparkWidth={4} duration={650}>
+    {/* height: auto med vilje. Komponenten setter height: 100 %, og det
+        ble én skjermhøyde da siden manglet doctype, så bunnteksten havnet
+        rett etter heroen. Innholdet skal bestemme høyden uansett. */}
+    <ClickSpark sparkColor={GNISTER} shape="dot" sparkCount={10} sparkRadius={38} sparkWidth={4} duration={650} style={{ height: 'auto' }}>
     <Hero />
     {/* Rekkefølgen er lagt om 1.12.2026. Ni av ti besøkende kommer fra en
         kald mail og vil vite fire ting før de svarer: er han seriøs, hva
