@@ -122,45 +122,45 @@ components:
 
 # Design System: Oppskalert
 
-## 0. Fargefamilien (1. desember 2026, på gren, ikke live)
+## 0. Ny forside (1. desember 2026, på gren, ikke live)
 
 Grenen `claude/jolly-meitner-p5nyca` snur rasjonert-aksent-regelen i
 seksjon 2 med vilje. Aleksander vil ha hvitt, flere farger og et snillere,
-mer levende uttrykk, lånt fra de store teknologiselskapenes reklame. Til
-grenen er godkjent og merget, er det resten av denne fila som beskriver
-oppskalert.no.
+mer levende uttrykk, lånt fra de store teknologiselskapenes reklame, og
+alt på forsiden skal være nytt. Til grenen er godkjent og merget, er det
+resten av denne fila som beskriver oppskalert.no.
 
 - **Seks farger i tre styrker**, alle i `:root` i `src/index.css`: gul, blå,
   oransje, lilla, rosa og grønn. Flaten (`--bla`) er til prikker, ikoner og
   tekst på mørk bunn. `-ord` (`--bla-ord`) er til store ord på hvitt, over
-  3:1 og aldri til liten tekst. `-dis` (`--bla-dis`) er båndfargen.
+  3:1 og aldri til liten tekst. `-dis` (`--bla-dis`) er panelfargen.
 - **Gul og rosa har ingen `-ord`.** Mørk nok gul blir sennepsbrun, mørk nok
   rosa blir rød.
 - **Én farge per seksjon, ett farget ord per overskrift.** Seksjonen velger
-  farge med `.farge-<navn>`, båndet med `.band`, ordet med `.ord-farge`.
-  Uten klasse faller alt tilbake på oransje, som er hjemmefargen.
-- **Alle seks møtes i svermen og i punktumet i ordmerket** (`Layout.jsx`),
-  som går gjennom dem én gang ved første besøk.
-- **Ordbytte med farge** er `ByttOrd.jsx`: én runde, under fem sekunder,
-  står stille ved redusert bevegelse.
-- **Display står i 700.** Det snur regelen «Display står i 300, aldri i
-  700» i seksjon 3. Tallet er `--display-vekt`.
-- `--prikk` (clay) lever videre der hvit tekst står på oransje («Anbefalt»,
-  valgte svar i Utkastvelger), fordi `--oransje-ord` bare gir 3,35:1.
+  farge med `.farge-<navn>`, ordet med `.ord-farge`.
+- **Paneler, ikke bånd.** `.band` er en avrundet farget flate inni
+  kolonnen, på hvit side.
+- **Oransjen skal ikke dominere.** Den er igjen i punktumet i ordmerket,
+  «Anbefalt»-merket og som én av fargene punktumet i heroen går gjennom.
+  Etiketter uten seksjonsfarge har grå prikk, stjernene er gull.
+- **Overskriftene står i Plus Jakarta Sans 700**, samme font som ordmerket.
+  Det snur regelen «Display står i 300, aldri i 700» i seksjon 3.
 - **Heroen er merkenavnet brukt som ord:** «Bedriften din, oppskalert.»
   Første linje er liten og byttes én runde ved lasting (Bedriften,
   Nettsiden, Synligheten). «oppskalert.» er gigantisk, skaleres opp ved
   lasting og skifter sakte farge mellom blå, lilla og grønn. Tilbudet «før
   du betaler en krone» står i avsnittet under.
-- **Oransjen skal ikke dominere** (Aleksander 1.12.2026). Den er igjen i
-  punktumet i ordmerket, «Anbefalt»-merket og som én av fargene punktumet
-  i heroen går gjennom. Ingen bånd og ingen overskrift på forsiden er
-  oransje. Etiketter uten seksjonsfarge har grå prikk, stjernene er gull.
-- **Svermen** (`Sverm.jsx`) er tingene rundt overskriften: kundesider, et
-  søketreff, en henvendelse, søyler og ikoner. De skyter ut fra midten
-  som fargede prikker og vokser til full størrelse, følger musepekeren
-  litt og vokser utover når siden rulles. Ingen evig sløyfe. Det som står
-  på kortene skal være sant og kunne vises til.
+- **Én bevegelse går igjen: noe lite som blir stort.** Svermen i heroen
+  (`Sverm.jsx`) skyter ut fra midten som fargede prikker. Eksemplene
+  (`Eksempler.jsx`) deles ut fra en bunke. Omtalene (`OmtaleVegg.jsx`)
+  spretter inn som bobler. Ingenting ruller av seg selv, så ingen
+  pauseknapp trengs. Det som står på kortene skal være sant og kunne vises
+  til.
+- **Ordbytte med farge** er `ByttOrd.jsx` og `useOrdbytte`: én runde, under
+  fem sekunder, står stille ved redusert bevegelse.
+- **Rekkefølgen:** hero, eksempler, fakta, tjenester, omtaler, om meg,
+  priser, redigering, spørsmål, pakkevelger. Trygghetsbåndet, laptopen med
+  Prana-siden og det store sitatet er tatt ut av forsiden.
 - Bare forsiden er bygget om. Undersidene har fortsatt sand og fersken.
 
 ## 1. Overview

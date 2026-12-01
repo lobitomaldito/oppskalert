@@ -18,10 +18,18 @@
   font-style: normal;
   font-display: swap;
 }
+/* Overskriftene står i Plus Jakarta Sans fra 1.12.2026 (Aleksander: bruk
+   fonten i headeren, mer som ChatGPT). Det er samme font som ordmerket,
+   her som variabel fil med alle vekter, mens «Merke» over fortsatt er
+   den låste 800-fila til logoen. SIL Open Font License, se
+   public/fonts/OFL-plus-jakarta-sans.txt, hentet fra pakken
+   @fontsource-variable/plus-jakarta-sans og selvhostet. Cabinet Grotesk
+   ligger igjen i public/fonts/ fordi annonsemalene under annonser/
+   bruker den. */
 @font-face {
-  font-family: 'Cabinet Grotesk';
-  src: url('/fonts/cabinet-grotesk-normal.woff2') format('woff2');
-  font-weight: 100 900;
+  font-family: 'Jakarta';
+  src: url('/fonts/plus-jakarta-sans-latin-wght-normal.woff2') format('woff2');
+  font-weight: 200 800;
   font-style: normal;
   font-display: swap;
 }
@@ -152,6 +160,8 @@
     --rund-liten: 8px;
     --rund:   14px;
     --rund-stor: 18px;
+    /* De store fargede panelene og kortene på forsiden (1.12.2026). */
+    --rund-panel: clamp(1.5rem, 3vw, 2.5rem);
 
     /* Display-typografi. Vekten sto hardkodet som 700 i åtte regler, og 700
        er det maler bruker: alle fire målte referansene i referansebiblioteket
@@ -166,11 +176,13 @@
        fet grotesk med ett farget ord, og det fargede ordet trenger vekten
        for å bære fargen. Dette snur valget over med vilje. Vil du tilbake,
        er det dette ene tallet. */
+    /* Plus Jakarta Sans er bredere og rundere enn Cabinet og tåler mindre
+       sperring. */
     --display-vekt: 700;
-    --display-sperre: -.025em;
-    --display-sperre-stor: -.035em;
+    --display-sperre: -.02em;
+    --display-sperre-stor: -.03em;
     --tekstfont: 'Switzer', system-ui, sans-serif;
-    --displayfont: 'Cabinet Grotesk', 'Switzer', system-ui, sans-serif;
+    --displayfont: 'Jakarta', 'Switzer', system-ui, sans-serif;
     --e: cubic-bezier(.22, 1, .36, 1);
 
     /* Beholdt under de gamle navnene, brukt av eksisterende sider */
@@ -444,7 +456,7 @@
   .tittel-ny.bytt-start .bytt-ord.er-inne { animation: ord-opp .85s var(--e) 80ms both; }
   .tittel-merke {
     display: block; margin-top: .04em;
-    font-size: clamp(3.75rem, 16.5vw, 13.5rem); line-height: .9; letter-spacing: -.055em;
+    font-size: clamp(3.25rem, 14.6vw, 12rem); line-height: .92; letter-spacing: -.04em; font-weight: 800;
     color: var(--bla-ord);
   }
   .tittel-merke > span {
@@ -533,7 +545,7 @@
   .sverm-bilde, .sverm-kort {
     box-shadow: 0 0 0 1px rgba(17, 17, 19, .06), 0 1.25rem 2.5rem -1.25rem rgba(17, 17, 19, .3);
   }
-  .sverm-bilde img { width: 100%; height: auto; }
+  .sverm-bilde img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
   .sverm-kort {
     background: var(--hvit); color: var(--blekk); text-align: left;
     font-size: .8125em; line-height: 1.25;
@@ -583,12 +595,12 @@
   /* Mobil: seks ting i båndet over teksten. Resten vises først når det
      er sider å stå på. */
   .sverm-treff, .sverm-pil, .sverm-ny, .sverm-penn, .sverm-side-c { display: none; }
-  .sverm-side-a { --x: 14; --y: 54; --b: 4.75em; --r: -7deg; --n: 0; --farge: var(--bla); }
-  .sverm-soyler { --x: 35; --y: 28; --b: 3.6em; --r: -5deg; --n: 1; --farge: var(--gul); }
-  .sverm-sok    { --x: 55; --y: 76; --b: 2.75em; --r: 8deg; --n: 2; --farge: var(--bla); }
-  .sverm-ring   { --x: 36; --y: 82; --b: 2.4em; --r: -8deg; --n: 3; --farge: var(--gronn); }
+  .sverm-side-a { --x: 17; --y: 52; --b: 7em; --r: -7deg; --n: 0; --farge: var(--rosa); }
+  .sverm-soyler { --x: 42; --y: 26; --b: 3.4em; --r: -5deg; --n: 1; --farge: var(--gul); }
+  .sverm-sok    { --x: 56; --y: 78; --b: 2.6em; --r: 8deg; --n: 2; --farge: var(--bla); }
+  .sverm-ring   { --x: 41; --y: 84; --b: 2.3em; --r: -8deg; --n: 3; --farge: var(--gronn); }
   .sverm-prikk  { --x: 57; --y: 22; --b: 1.1em; --n: 4; --farge: var(--rosa); }
-  .sverm-side-b { --x: 80; --y: 48; --b: 7.25em; --r: 6deg; --n: 5; --farge: var(--lilla); }
+  .sverm-side-b { --x: 80; --y: 46; --b: 8em; --r: 6deg; --n: 5; --farge: var(--bla); }
 
   @media (min-width: 64rem) {
     .hero-ny {
@@ -601,17 +613,17 @@
       font-size: clamp(.8125rem, 1.1vw, 1.0625rem);
     }
     .sverm-treff, .sverm-pil, .sverm-ny, .sverm-penn, .sverm-side-c { display: block; }
-    .sverm-side-a { --x: 8;    --y: 17; --b: 8em;   --r: -7deg; --n: 0; --d: 1.2; }
-    .sverm-sok    { --x: 20;   --y: 9;  --b: 3.4em; --r: 8deg;  --n: 1; --d: .6; }
+    .sverm-side-a { --x: 10;   --y: 15; --b: 13em;  --r: -7deg; --n: 0; --d: 1.2; }
+    .sverm-sok    { --x: 23.5; --y: 8;  --b: 3.4em; --r: 8deg;  --n: 1; --d: .6; }
     .sverm-treff  { --x: 12;   --y: 77; --b: 15em;  --r: 3deg;  --n: 2; --d: .9; --farge: var(--bla); }
     .sverm-pil    { --x: 3.5;  --y: 58; --b: 3.2em; --r: -10deg; --n: 3; --d: 1.5; --farge: var(--gul); }
     .sverm-ring   { --x: 25.5; --y: 66; --b: 3em;   --r: 6deg;  --n: 4; --d: .5; }
     .sverm-prikk  { --x: 70.5; --y: 70; --b: 1.5em; --n: 5; --d: .5; }
-    .sverm-side-b { --x: 90.5; --y: 17; --b: 12em;  --r: 6deg;  --n: 6; --d: 1.2; }
-    .sverm-soyler { --x: 77.5; --y: 9;  --b: 5.2em; --r: -5deg; --n: 7; --d: .7; }
+    .sverm-side-b { --x: 90;   --y: 16; --b: 13.5em; --r: 6deg; --n: 6; --d: 1.2; }
+    .sverm-soyler { --x: 75.5; --y: 8;  --b: 5em;   --r: -5deg; --n: 7; --d: .7; }
     .sverm-ny     { --x: 86;   --y: 64; --b: max-content; --r: -4deg; --n: 8; --d: 1; --farge: var(--gronn); }
     .sverm-penn   { --x: 95.5; --y: 79; --b: 3em;   --r: 9deg;  --n: 9; --d: 1.4; --farge: var(--lilla); }
-    .sverm-side-c { --x: 78.5; --y: 86; --b: 7em;   --r: 5deg;  --n: 10; --d: .8; --farge: var(--gul); }
+    .sverm-side-c { --x: 80;   --y: 86; --b: 10.5em; --r: 5deg; --n: 10; --d: .8; --farge: var(--gronn); }
   }
   .hero h1 + p {
     margin-top: 1.5rem; margin-inline: auto; max-width: 44ch;
@@ -1655,7 +1667,17 @@
   /* 1.12.2026: forsiden bruker .band sammen med .farge-<navn>, så hvert
      bånd får sin egen farge. Sand og fersken står igjen for de andre
      sidene til de er bygget om. */
-  section.band, .band > section { background: var(--sf-dis, var(--oransje-dis)); }
+  /* Fra samme dag er .band et panel og ikke et bånd: en avrundet flate
+     inni kolonnen, på hvit side. Hele bredden i farge ble tungt når hver
+     seksjon hadde sin egen farge. Panelet er like bredt som teksten i
+     seksjonene rundt, og innholdet er rykket inn. */
+  section.band, .band > section { background: none; padding-block: calc(var(--luft) / 2); }
+  section.band > .wrap, .band > section > .wrap {
+    width: calc(100% - 2 * var(--kant)); max-width: calc(var(--maks) - 2 * var(--kant));
+    padding: clamp(1.5rem, 4.5vw, 4rem);
+    border-radius: var(--rund-panel);
+    background: var(--sf-dis, var(--kort));
+  }
   .band-sand .tjenester-forside .tjeneste,
   .band-fersken .omtale,
   .band-sand .velger,
@@ -1663,6 +1685,113 @@
   .band .omtale,
   .band .velger { background: var(--hvit); }
   .band-sand .tjeneste-bilde, .band .tjeneste-bilde { background: var(--felt-dyp); }
+  /* ----------------------------------------------------------------
+     Eksempler (Eksempler.jsx). Seks kundesider som kort. På mobil én
+     rad brukeren drar i, fra 48rem et rutenett på tre. Når rutenettet
+     rulles inn, deles kortene ut fra midten: --fx og --fy er veien fra
+     kortets plass til midten av rutenettet, i andeler av bredden.
+     ---------------------------------------------------------------- */
+  .eksempler-topp {
+    max-width: none; display: flex; flex-wrap: wrap; align-items: end;
+    justify-content: space-between; gap: 1.25rem 2rem;
+  }
+  .eksempler {
+    list-style: none; padding: 0 var(--kant) .5rem; margin: 0 calc(-1 * var(--kant));
+    display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory;
+    scrollbar-width: none; container-type: inline-size;
+  }
+  .eksempler::-webkit-scrollbar { display: none; }
+  .eksempel { flex: 0 0 min(80%, 22rem); scroll-snap-align: center; }
+  .eksempel a { display: grid; gap: .9rem; }
+  .eksempel img {
+    width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top;
+    border-radius: clamp(1rem, 2vw, 1.5rem); background: var(--kort);
+    box-shadow: 0 0 0 1px rgba(17, 17, 19, .07);
+    transition: transform .5s var(--e), box-shadow .5s var(--e);
+  }
+  .eksempel-tekst {
+    display: flex; gap: .6rem; align-items: baseline;
+    font-family: var(--displayfont); font-weight: 600; font-size: 1.0625rem;
+    line-height: 1.3; letter-spacing: var(--display-sperre); text-wrap: balance;
+  }
+  .eksempel-tekst::before {
+    content: ""; width: .5rem; height: .5rem; border-radius: 50%; flex: none;
+    background: var(--bla); translate: 0 -.1em;
+  }
+  .eksempel:nth-child(6n+2) .eksempel-tekst::before { background: var(--gronn); }
+  .eksempel:nth-child(6n+3) .eksempel-tekst::before { background: var(--gul); }
+  .eksempel:nth-child(6n+4) .eksempel-tekst::before { background: var(--lilla); }
+  .eksempel:nth-child(6n+5) .eksempel-tekst::before { background: var(--oransje); }
+  .eksempel:nth-child(6n+6) .eksempel-tekst::before { background: var(--rosa); }
+  @media (hover: hover) and (pointer: fine) {
+    .eksempel a:hover img { transform: translateY(-6px) scale(1.015); box-shadow: 0 0 0 1px rgba(17, 17, 19, .07), 0 1.75rem 3rem -1.5rem rgba(17, 17, 19, .35); }
+  }
+  @media (min-width: 48rem) {
+    .eksempler {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1.25rem, 2.5vw, 2rem);
+      overflow: visible; padding: 0; margin: 0;
+    }
+    .eksempel:nth-child(3n+1) { --fx: 34cqw; }
+    .eksempel:nth-child(3n+2) { --fx: 0cqw; }
+    .eksempel:nth-child(3n+3) { --fx: -34cqw; }
+    .eksempel:nth-child(-n+3) { --fy: 14cqw; }
+    .eksempel:nth-child(n+4)  { --fy: -14cqw; }
+    @media (prefers-reduced-motion: no-preference) {
+      .eksempler.is-visible .eksempel {
+        animation: eksempel-ut 1s cubic-bezier(.2, 1.12, .35, 1) both;
+        animation-delay: calc(.1s + var(--n, 0) * 80ms);
+      }
+    }
+  }
+  @keyframes eksempel-ut {
+    from { opacity: 0; transform: translate(var(--fx, 0), var(--fy, 0)) scale(.3) rotate(-8deg); }
+    30%  { opacity: 1; }
+  }
+
+  /* ----------------------------------------------------------------
+     Omtaleveggen (OmtaleVegg.jsx). Fargede bobler i tre spalter. Det
+     flate hjørnet nederst til venstre er snakkeboblen. Hver boble
+     spretter inn fra det hjørnet når veggen rulles inn.
+     ---------------------------------------------------------------- */
+  .omtalevegg-topp {
+    display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between;
+    gap: 1.25rem 2rem; margin-bottom: clamp(2rem, 4vw, 3rem);
+  }
+  .omtalevegg-score { display: flex; align-items: center; gap: 1rem; margin-top: .75rem; font-weight: var(--display-vekt); }
+  .omtalevegg-tall { font-size: clamp(3.5rem, 8vw, 6rem); line-height: .9; letter-spacing: var(--display-sperre-stor); font-weight: 800; }
+  .omtalevegg-score > span:last-child { display: grid; gap: .35rem; }
+  .omtalevegg-score .stjerner svg { width: 1.375rem; height: 1.375rem; }
+  .omtalevegg-kilde { font-family: var(--tekstfont); font-weight: 400; font-size: .9375rem; letter-spacing: 0; color: var(--blekk-mykt); }
+  /* Mobil: én rad brukeren drar i, ellers ble seks bobler to skjermhøyder.
+     Fra 40rem er det spalter. */
+  .omtalevegg {
+    list-style: none; padding: 0 var(--kant) .5rem; margin: 0 calc(-1 * var(--kant));
+    display: flex; align-items: flex-start; gap: 1rem; overflow-x: auto;
+    scroll-snap-type: x mandatory; scrollbar-width: none;
+  }
+  .omtalevegg::-webkit-scrollbar { display: none; }
+  .boble { flex: 0 0 min(84%, 24rem); scroll-snap-align: center; }
+  @media (min-width: 40rem) {
+    .omtalevegg { display: block; columns: 2; column-gap: clamp(1rem, 2vw, 1.5rem); overflow: visible; padding: 0; margin: 0; }
+    .boble { margin-bottom: clamp(1rem, 2vw, 1.5rem); }
+  }
+  @media (min-width: 64rem) { .omtalevegg { columns: 3; } }
+  .boble {
+    break-inside: avoid;
+    display: grid; gap: 1.5rem; padding: clamp(1.5rem, 2.5vw, 2rem);
+    border-radius: 1.75rem 1.75rem 1.75rem .5rem;
+    background: var(--sf-dis); transform-origin: 0 100%;
+  }
+  .boble blockquote { margin: 0; font-size: clamp(1rem, 1.2vw, 1.125rem); line-height: 1.5; text-wrap: pretty; }
+  .boble .sitat-kilde .initial { background: var(--sf); color: var(--blekk); }
+  @media (prefers-reduced-motion: no-preference) {
+    .omtalevegg.is-visible .boble {
+      animation: boble-inn .7s cubic-bezier(.2, 1.3, .35, 1) both;
+      animation-delay: calc(.05s + var(--n, 0) * 110ms);
+    }
+  }
+  @keyframes boble-inn { from { opacity: 0; transform: scale(.55) rotate(-4deg); } 40% { opacity: 1; } }
+
   /* Kortet var blekk-svart. Det er sidens største flate etter bunnteksten,
      og som eneste mørke blokk midt i en lys side dro den blikket til seg
      hardere enn innholdet fortjener. Nå er det et hvitt kort på feltet, som

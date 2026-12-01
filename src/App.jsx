@@ -1,24 +1,20 @@
 import { useEffect, useRef } from 'react';
-import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import SEO from './components/SEO';
 import { Shell } from './components/Layout';
-import Sitatkort, { Stjerner } from './components/Sitatkort';
+import { Stjerner } from './components/Sitatkort';
 import Priser from './components/Priser';
-import BredtSitat from './components/BredtSitat';
 import ByttOrd from './components/ByttOrd';
 import Sverm from './components/Sverm';
-import PultMockup from './components/PultMockup';
+import Eksempler from './components/Eksempler';
+import OmtaleVegg from './components/OmtaleVegg';
 import Utkastvelger from './components/Utkastvelger';
 import { faqSchema, kontakt, ruter, vurdering } from './lib/site';
 import { sporsmal } from './lib/demo-innhold';
 import { useReveal } from './lib/useReveal';
 import { useOrdbytte } from './lib/useOrdbytte';
-import Film from './components/Film';
 import { SideVeksler, SokDemo } from './components/TjenesteBilder';
-import {
-  Hengelas, LinkedIn, Pause, PilHoyre, PilOpp, Spill,
-} from './components/Ikon';
+import { LinkedIn, PilHoyre, PilOpp } from './components/Ikon';
 import { track } from './lib/analytics';
 
 /* Studio-mal-forsiden, portert ord for ord fra demoen (mal3.src.html,
@@ -76,74 +72,6 @@ const Vurdering = () => {
         </a>
       </span>
     </p>
-  );
-};
-
-/* Kundesidene i én rad under heroen, slik solidmedia.no viser
-   kundecasene sine rett under folden. Bildene er de ferdige flisene i
-   public/websider/vegg (laget av scripts/vegg-mockups.py), med det ekte
-   skjermbildet av kundens side på skjermen.
-
-   Raden ruller sakte mot venstre (ønsket av Aleksander 26.10.2026). Sporet
-   har bildene to ganger og flyttes halve bredden sin, så sløyfen er sømløs
-   uten JavaScript. JavaScript styrer bare pauseknappen: WCAG 2.2.2 krever
-   at bevegelse som varer over fem sekunder kan stoppes. Dekor for skjermlesere:
-   knappen «Se hva jeg har laget» rett over går til /arbeid, der de samme
-   prosjektene står med navn og lenke.
-
-   Prana Yoga Studio fikk første plass 9.11.2026, og Katrin Brubakk ble
-   flyttet bakerst, begge etter ønske fra Aleksander.
-
-   Seksjonen «Sider som er i drift nå» sto rett under til 26.10.2026.
-   Aleksander tok den ut: raden viser allerede eksemplene. */
-/* Tredje felt er en film som spilles i flisen i stedet for stillbildet.
-   Prana-filmen (23.11.2026) er et opptak av pranayogakristiansand.no på
-   390 px, lagt perspektivriktig inn i telefonskjermen i samme mockup.
-   Jakobsen-flisen er opptaket av jtob.no rett, og stillbildet er første
-   bilde i filmen, så plakaten og filmen er like. */
-const GALLERI = [
-  ['prana-yoga-mobil', 2 / 3, '/websider/film/prana-yoga-vegg.mp4'],
-  ['woxen-hage-pc', 1],
-  ['melanie-dahl-mobil', 2 / 3],
-  ['alpha-negotiations-pc', 4 / 5],
-  ['jakobsen-takst-mobil', 2 / 3, '/websider/film/jakobsen-takst-vegg.mp4'],
-  ['appstart-pc', 1],
-  ['katrin-brubakk-mobil', 2 / 3],
-];
-
-const HeroGalleri = () => {
-  const [pause, setPause] = useState(false);
-  return (
-    <div className={pause ? 'hero-galleri er-pauset' : 'hero-galleri'}>
-      <div className="galleri-spor" aria-hidden="true">
-        {[...GALLERI, ...GALLERI].map(([fil, forhold, film], i) => (
-          film ? (
-            <Film
-              key={i}
-              spill={!pause}
-              src={film}
-              poster={`/websider/vegg/${fil}.webp`}
-              width="480"
-              height={Math.round(480 / forhold)}
-              style={{ aspectRatio: forhold }}
-            />
-          ) : (
-            <img
-              key={i}
-              src={`/websider/vegg/${fil}.webp`}
-              alt=""
-              width="480"
-              height={Math.round(480 / forhold)}
-              style={{ aspectRatio: forhold }}
-              decoding="async"
-            />
-          )
-        ))}
-      </div>
-      <button type="button" className="galleri-pause" aria-pressed={pause} onClick={() => setPause((p) => !p)}>
-        {pause ? <><Spill /> Spill av</> : <><Pause /> Pause</>}
-      </button>
-    </div>
   );
 };
 
@@ -241,7 +169,7 @@ const FaktaStripe = () => (
 const OmMegSeksjon = () => {
   const container = useReveal(100);
   return (
-    <section ref={container} className="seksjon farge-gronn">
+    <section ref={container} className="seksjon farge-rosa">
       <div className="wrap ommeg">
         <figure data-reveal className="ommeg-bilde inn">
           <img src="/founders/aleksander.webp" alt={`${kontakt.navn}, som driver Oppskalert`} width="1792" height="2400" loading="lazy" />
@@ -273,17 +201,6 @@ const OmMegSeksjon = () => {
 /* «Kom i gang»-blokken som sto her (Arbeid / Pris / Prosess / Neste) er
    fjernet 17. oktober 2026. Den gjentok toppmenyen og skjøv de første
    kundesidene 1,6 skjermhøyder ned på mobil. */
-
-const SitatSeksjon = () => {
-  const container = useReveal(100);
-  return (
-    /* Eget grått bånd med hvite kort, så omtalene leses som en egen del
-       av siden (ønsket av Aleksander 26.10.2026). */
-    <section ref={container} className="sitatblokk band farge-rosa">
-      <div className="wrap"><Sitatkort /></div>
-    </section>
-  );
-};
 
 /* To tjenester i grå kort. Chatbot og drift står som egne priskort rett
    under. Nettbutikk ble tatt ut av forsiden 26.10.2026 etter ønske fra
@@ -339,94 +256,6 @@ const TjenesteSeksjon = () => {
             </li>
           ))}
         </ul>
-      </div>
-    </section>
-  );
-};
-
-/* Trygghet (11.11.2026, ny form 26.11.2026). Mørkt bånd etter
-   mercury.com: fire løfter som en liste der ett står åpent om gangen, og
-   et bilde til høyre som bytter med det åpne punktet. Lista er
-   <details name>, så den virker uten JavaScript, og bildet byttes med
-   :has() i CSS. Mobil får bare lista (regel 2).
-
-   «Hva skjer hvis du blir borte?» står bevisst ikke her, bare i FAQ-en
-   (Aleksander 11.11.2026): lista skal ikke minne folk på en tanke de ikke
-   har tenkt. Av samme grunn nevner teksten ikke at Oppskalert er én
-   person.
-
-   Vilkårene er fra ~/.claude/assets/tilbud/MAL.md: domenet står i kundens
-   navn, siden får kunden når de vil flytte, leie til eie blir kundens
-   etter 12 måneder, ingen binding. Endres vilkårene der, må lista endres
-   her. Ordet SSL står ikke (Aleksander 11.11.2026): hengelåsen er det
-   folk har sett. */
-const TRYGGHET = [
-  {
-    tittel: 'Domenet står i ditt navn',
-    tekst: 'Vil du flytte, får du hele siden med deg. Leier du til eie, er den din når 12 måneder er betalt.',
-    bilde: (
-      <div className="bevis-kort">
-        <p className="bevis-stor">dittfirma.no</p>
-        <dl>
-          <div><dt>Eier</dt><dd>Ditt Firma AS</dd></div>
-          <div><dt>Siden</dt><dd>Din, også om du flytter</dd></div>
-        </dl>
-      </div>
-    ),
-  },
-  {
-    tittel: 'Hengelåsen er på fra dag én',
-    tekst: 'Ingen besøkende får advarsel om usikker side. Sikker forbindelse og hosting er med i prisen.',
-    bilde: (
-      <div className="bevis-kort">
-        <p className="bevis-adresse"><Hengelas /> dittfirma.no</p>
-        <p className="bevis-linje"><Hengelas /> Tilkoblingen er sikker</p>
-      </div>
-    ),
-  },
-  {
-    tittel: 'Ingen WordPress å oppdatere',
-    tekst: 'Siden er bygget uten WordPress og programtillegg, så det finnes færre veier inn for den som vil bryte seg inn.',
-    bilde: (
-      <div className="bevis-kort">
-        <p className="bevis-tall">0</p>
-        <p className="bevis-linje">programtillegg som må oppdateres</p>
-      </div>
-    ),
-  },
-  {
-    tittel: 'Ingen bindingstid',
-    tekst: 'Ingen av pakkene har bindingstid. Serviceavtalen sier du opp når du vil.',
-    bilde: (
-      <div className="bevis-kort">
-        <dl>
-          <div><dt>Bindingstid</dt><dd>Ingen</dd></div>
-          <div><dt>Serviceavtale</dt><dd>Sies opp når du vil</dd></div>
-        </dl>
-      </div>
-    ),
-  },
-];
-
-const TrygghetSeksjon = () => {
-  const container = useReveal(80);
-  return (
-    <section ref={container} className="seksjon trygghet-band paa-blekk farge-gronn">
-      <div className="wrap trygghet">
-        <div data-reveal className="inn trygghet-venstre">
-          <div className="seksjonstopp"><h2><span className="ord-farge">Du eier siden.</span><br /> Du kan gå når du vil.</h2></div>
-          <div className="trygghet-liste">
-            {TRYGGHET.map((t, i) => (
-              <details key={t.tittel} name="trygghet" open={i === 0}>
-                <summary>{t.tittel}</summary>
-                <p>{t.tekst}</p>
-              </details>
-            ))}
-          </div>
-        </div>
-        <div data-reveal className="inn trygghet-bevis" aria-hidden="true" style={{ '--d': '80ms' }}>
-          {TRYGGHET.map((t) => <div key={t.tittel} className="bevis">{t.bilde}</div>)}
-        </div>
       </div>
     </section>
   );
@@ -493,7 +322,7 @@ const RedigeringSeksjon = () => {
 const FaqSeksjon = () => {
   const container = useReveal(80);
   return (
-    <section ref={container} className="hvit farge-lilla">
+    <section ref={container} className="hvit farge-gul">
       <div className="wrap seksjon">
         <div className="faq-rad">
           <div data-reveal className="inn">
@@ -593,22 +422,17 @@ const Home = () => (
       jsonLd={homeJsonLd}
     />
     <Hero />
-    {/* Kunderaden sto inni heroen til 1.12.2026. Nå er den sin egen blokk
-        rett under, så heroen bare er teksten og svermen. */}
-    <div className="hero-rad"><HeroGalleri /></div>
+    {/* Rekkefølgen er lagt om 1.12.2026 (Aleksander: alt skal være nytt,
+        og siden tok for mye høyde). Ut: trygghetsbåndet («Du eier siden»),
+        som FAQ-en allerede svarer på, laptopen med Prana-siden og det
+        store sitatet. Redigeringen er flyttet ned under prisene. */}
+    <Eksempler />
     <FaktaStripe />
-    {/* Om meg flyttet ned etter omtalene 12.11.2026 (Aleksander): ansiktet
-        står allerede i heroen, og «én person» leses som en fordel først
-        etter at leseren har sett tjenestene, tryggheten og omtalene. */}
     <TjenesteSeksjon />
-    <TrygghetSeksjon />
-    <PultMockup />
-    <SitatSeksjon />
+    <OmtaleVegg />
     <OmMegSeksjon />
-    <RedigeringSeksjon />
     <Priser visAlltidMed={false} />
-    {/* Båndene rundt to delte komponenter, så fargen bare gjelder forsiden. */}
-    <div className="band farge-gul"><BredtSitat /></div>
+    <RedigeringSeksjon />
     <FaqSeksjon />
     <div className="band farge-gronn"><Utkastvelger /></div>
   </Shell>
