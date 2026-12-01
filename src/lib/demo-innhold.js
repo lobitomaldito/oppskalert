@@ -17,6 +17,38 @@
    Feltet i peker pa indeksen i prosjekter i site.js, som eier bildene. */
 export const caser = [
   {
+    "slug": "cecile-moroni",
+    "tittel": "Konferansier, stand-up og foredrag, på norsk og engelsk",
+    "ingress": "Cécile Moroni er fransk komiker i Norge. Hun leder konferanser, står på scenen med stand-up og holder foredrag om kulturforskjeller, på norsk og engelsk. Den som booker en konferansier, leter etter noe annet enn den som vil se et show.",
+    "gjort": [
+      "Ny nettside fra bunnen, 22 sider på norsk og engelsk",
+      "Egen side for konferansier, stand-up, foredrag og boka",
+      "Alle 57 kundeomtaler samlet, og en side for TV, radio og presse",
+      "Kontrollpanel for show, omtaler og logoer",
+      "Søkeoppsett, domeneflytting, hosting og drift"
+    ],
+    "tek": [
+      "Håndkodet front-end med redigering rett på siden",
+      "Instagram hentes inn hver natt, uten skript fra Meta",
+      "Besøkstelling uten informasjonskapsler"
+    ],
+    "utfordring": {
+      "t": "Tre jobber og to språk",
+      "a": [
+        "En arrangør som skal booke konferansier, vil se hvem Cécile har ledet arrangementer for. Den som vil på stand-up, vil vite når neste show er. Den som booker et foredrag, vil vite hva det handler om.",
+        "Hun opptrer på norsk og engelsk og har rundt 600 show bak seg. Omtalene og logoene fra kundene sto samlet på én referanseside."
+      ]
+    },
+    "losning": {
+      "t": "Scenen først, så en dør per oppdrag",
+      "a": [
+        "Forsiden åpner med en film fra scenen og de tre neste showene i en boks over filmen. Rett under velger du konferansier, stand-up, foredrag eller boka, og hver av dem har <b>sin egen side</b> med bilder, omtaler og bookingskjema.",
+        "Kundelogoene ruller i en stripe, og omtalene står på forsiden i stedet for på en egen side. Hele siden finnes på engelsk, med et flagg øverst til høyre.",
+        "Cécile oppdaterer siden selv. Nye show legges inn i kontrollpanelet og forsvinner når datoen har passert. Omtaler som kommer inn via skjemaet, vises først når hun publiserer dem. Bookingforespørsler går rett til hennes egen e-post."
+      ]
+    }
+  },
+  {
     "slug": "terapihusene",
     "i": 6,
     "tittel": "Tre terapihus og nitten terapeuter på én side",

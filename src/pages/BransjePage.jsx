@@ -123,15 +123,11 @@ const Sjekkliste = ({ b }) => {
   );
 };
 
-const Lenke = ({ til, ...rest }) => (til.startsWith('http')
-  ? <a href={til} target="_blank" rel="noopener" {...rest} />
-  : <Link to={til} {...rest} />);
-
 const Eksempler = ({ b }) => {
   const container = useReveal(60);
   const liste = b.caser
     .map((slug) => ({ c: caser.find((x) => x.slug === slug), p: prosjekter.find((x) => x.slug === slug) }))
-    .filter((x) => x.c || x.p?.url);
+    .filter((x) => x.c);
   if (liste.length === 0 && !b.eksempel) return null;
   return (
     <section ref={container} className="seksjon hvit">
@@ -143,9 +139,8 @@ const Eksempler = ({ b }) => {
         {liste.length > 0 && (
           <ul className="bransje-caser">
             {liste.map(({ c, p }) => (
-              <li key={p?.slug ?? c.slug} data-reveal>
-                {/* Uten case-side (Cécile Moroni, 1.12.2026) går kortet rett til siden. */}
-                <Lenke til={c ? `${ruter.arbeid}/${c.slug}` : p.url} className="bransje-case">
+              <li key={c.slug} data-reveal>
+                <Link to={`${ruter.arbeid}/${c.slug}`} className="bransje-case">
                   {p?.img && (
                     <span className="ramme">
                       <img src={p.img} alt={`Forsiden til ${p.navn}`} loading="lazy" width="960" height="720" />
@@ -153,9 +148,9 @@ const Eksempler = ({ b }) => {
                   )}
                   {p && <span className="bransje-case-navn">{p.navn} · {p.bransje}</span>}
                   <span className="bransje-case-tittel">
-                    {c?.tittel ?? p.tittel ?? p.navn} <ArrowRight className="ikon pil" aria-hidden="true" />
+                    {c.tittel} <ArrowRight className="ikon pil" aria-hidden="true" />
                   </span>
-                </Lenke>
+                </Link>
               </li>
             ))}
           </ul>

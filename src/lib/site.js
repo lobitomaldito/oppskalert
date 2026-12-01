@@ -681,9 +681,9 @@ export const prosjekter = [
      1.12 med oppsettet i scripts/skjermbilder.mjs, med heroens video
      frosset på første bilde. Fargen er kundens --c-aksent, satt for hånd.
      Siden er 7688 px høy, så fangsten er vanlig 5000 px og --til er -81%.
-     Ingen case-side ennå, så kortet går ut til siden. Det gamle
+     Case-siden kom 1.12.2026 (/arbeid/cecile-moroni). Det gamle
      cecil-moroni.webp er ikke i bruk. */
-  { img: '/websider/cecile-moroni.webp', slug: 'cecile-moroni', farge: '#2e2370', full: '/websider/full/cecile-moroni.webp', til: '-81%', navn: 'Cécile Moroni', bransje: 'Konferansier · stand-up', tittel: 'Konferansier, stand-up og foredrag, på norsk og engelsk', url: 'https://cecilemoronidemo.oppskalert.no/', domene: 'cecilemoronidemo.oppskalert.no' },
+  { img: '/websider/cecile-moroni.webp', slug: 'cecile-moroni', farge: '#2e2370', full: '/websider/full/cecile-moroni.webp', til: '-81%', navn: 'Cécile Moroni', bransje: 'Konferansier · stand-up', url: 'https://cecilemoronidemo.oppskalert.no/', domene: 'cecilemoronidemo.oppskalert.no' },
   /* Appstart. Lagt inn 29. september 2026. Aleksanders eget selskap
      sammen med Magnus, ikke et kundeoppdrag. Case-siden kom samme dag,
      se caser i demo-innhold.js. Fangsten er vanlig 5000 px
