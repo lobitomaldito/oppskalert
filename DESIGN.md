@@ -148,9 +148,9 @@ oppskalert.no.
   700» i seksjon 3. Tallet er `--display-vekt`.
 - `--prikk` (clay) lever videre der hvit tekst står på oransje («Anbefalt»,
   valgte svar i Utkastvelger), fordi `--oransje-ord` bare gir 3,35:1.
-- **Heroen er merkenavnet brukt som ord:** «Nettsiden din, oppskalert.»
-  Første linje byttes én runde ved lasting (Nettsiden, Synligheten,
-  Bedriften), og fargen på «oppskalert.» følger ordet. Tilbudet «før du
+- **Heroen er merkenavnet brukt som ord:** «Bedriften din, oppskalert.»
+  Første linje byttes én runde ved lasting (Bedriften, Nettsiden,
+  Synligheten), og fargen på «oppskalert.» følger ordet. Tilbudet «før du
   betaler en krone» står i avsnittet under.
 - **Svermen** (`Sverm.jsx`) er tingene rundt overskriften: kundesider, et
   søketreff, en henvendelse, søyler og ikoner. De skyter ut fra midten

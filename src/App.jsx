@@ -148,9 +148,13 @@ const HeroGalleri = () => {
 };
 
 /* Heroen (1.12.2026, Aleksander: noe helt nytt, mer om å oppskalere).
-   Overskriften er merkenavnet brukt som det ordet det er: «Nettsiden din,
+   Overskriften er merkenavnet brukt som det ordet det er: «Bedriften din,
    oppskalert.» Første linje byttes én runde når siden lastes, og fargen på
    «oppskalert.» følger ordet. Rundt teksten står Sverm.
+
+   «Bedriften» står først og sist fordi målet er løpende avtaler (SEO og
+   synlighet), ikke bare én nettside. Etiketten over og avsnittet under
+   sier hva det faktisk er, ellers kunne overskriften vært hvem som helst.
 
    Tilbudet som sto i H1 før («før du betaler en krone») står nå i
    avsnittet under, sammen med søkeordene «webdesign» og «hjemmeside», se
@@ -158,7 +162,7 @@ const HeroGalleri = () => {
    og ordene som vises er pynt tegnet med attr(), som i ByttOrd.
 
    Modulkonstant, ellers starter klokka på nytt ved hver render. */
-const HERO_ORD = [['Nettsiden', 'oransje'], ['Synligheten', 'bla'], ['Bedriften', 'gronn']];
+const HERO_ORD = [['Bedriften', 'oransje'], ['Nettsiden', 'gronn'], ['Synligheten', 'bla']];
 
 const Hero = () => {
   const container = useReveal(100);
@@ -169,7 +173,7 @@ const Hero = () => {
       <div className="wrap hero-tekst">
         <p data-reveal className="etikett hero-etikett inn" style={{ '--d': '60ms' }}>Webdesign for bedrifter</p>
         <h1 className={forrige === null ? 'tittel-ny bytt-start' : 'tittel-ny'}>
-          <span className="skjult">Nettsiden, synligheten og bedriften din,</span>
+          <span className="skjult">Bedriften, nettsiden og synligheten din,</span>
           <span className="bytt-vindu tittel-bytt" aria-hidden="true">
             {HERO_ORD.map(([tekst], k) => (
               <span
@@ -187,7 +191,8 @@ const Hero = () => {
         </h1>
         <p data-reveal className="inn" style={{ '--d': '220ms' }}>
           Webdesign og ny hjemmeside for bedrifter i hele Norge, fra 8 990 kr.
-          Du ser utkastet før du betaler en krone, og det er klart på 48 timer.
+          Vil du vokse videre, får jeg deg funnet i Google og ChatGPT, måned
+          for måned. Du ser utkastet før du betaler en krone.
         </p>
         <div data-reveal className="hero-handling inn" style={{ '--d': '320ms' }}>
           <Link className="knapp" to={ruter.kontakt}>
