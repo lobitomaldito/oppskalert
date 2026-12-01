@@ -6,13 +6,14 @@ import { Shell } from './components/Layout';
 import Sitatkort, { Stjerner } from './components/Sitatkort';
 import Priser from './components/Priser';
 import BredtSitat from './components/BredtSitat';
-import StigendeOrd from './components/StigendeOrd';
 import ByttOrd from './components/ByttOrd';
+import Sverm from './components/Sverm';
 import PultMockup from './components/PultMockup';
 import Utkastvelger from './components/Utkastvelger';
 import { faqSchema, kontakt, ruter, vurdering } from './lib/site';
 import { sporsmal } from './lib/demo-innhold';
 import { useReveal } from './lib/useReveal';
+import { useOrdbytte } from './lib/useOrdbytte';
 import Film from './components/Film';
 import { SideVeksler, SokDemo } from './components/TjenesteBilder';
 import {
@@ -146,23 +147,47 @@ const HeroGalleri = () => {
   );
 };
 
+/* Heroen (1.12.2026, Aleksander: noe helt nytt, mer om å oppskalere).
+   Overskriften er merkenavnet brukt som det ordet det er: «Nettsiden din,
+   oppskalert.» Første linje byttes én runde når siden lastes, og fargen på
+   «oppskalert.» følger ordet. Rundt teksten står Sverm.
+
+   Tilbudet som sto i H1 før («før du betaler en krone») står nå i
+   avsnittet under, sammen med søkeordene «webdesign» og «hjemmeside», se
+   SEO.md punkt 12. Teksten i DOM-en er én setning med alle tre ordene,
+   og ordene som vises er pynt tegnet med attr(), som i ByttOrd.
+
+   Modulkonstant, ellers starter klokka på nytt ved hver render. */
+const HERO_ORD = [['Nettsiden', 'oransje'], ['Synligheten', 'bla'], ['Bedriften', 'gronn']];
+
 const Hero = () => {
   const container = useReveal(100);
+  const [, { i, forrige }] = useOrdbytte(HERO_ORD.length, { vedLast: true, start: 2800, hvile: 1500 });
   return (
-    <section ref={container} className="hero">
-      <div className="wrap">
-        {/* Overskriften selger det kunden får, søkeordene står i etiketten
-            og i title-taggen. Se SEO.md, punkt 12. Aksentfargen ligger på
-            løftet, ikke på «nettsiden». */}
+    <section ref={container} className="hero hero-ny">
+      <Sverm />
+      <div className="wrap hero-tekst">
         <p data-reveal className="etikett hero-etikett inn" style={{ '--d': '60ms' }}>Webdesign for bedrifter</p>
-        <h1>
-          <StigendeOrd tekst="Se den nye nettsiden din" />{' '}
-          <em className="aksent"><StigendeOrd tekst="før du betaler en krone." start={5} prikk /></em>
+        <h1 className={forrige === null ? 'tittel-ny bytt-start' : 'tittel-ny'}>
+          <span className="skjult">Nettsiden, synligheten og bedriften din,</span>
+          <span className="bytt-vindu tittel-bytt" aria-hidden="true">
+            {HERO_ORD.map(([tekst], k) => (
+              <span
+                key={tekst}
+                data-ord={`${tekst} din,`}
+                className={`bytt-ord${k === i ? ' er-inne' : k === forrige ? ' er-ute' : ''}`}
+              />
+            ))}
+          </span>{' '}
+          <span className="tittel-merke" style={{ color: `var(--${HERO_ORD[i][1]}-ord)` }}>
+            <span className="ord-maske">
+              <span style={{ '--i': 3 }}>oppskalert<i className="prikk-farge">.</i></span>
+            </span>
+          </span>
         </h1>
         <p data-reveal className="inn" style={{ '--d': '220ms' }}>
           Webdesign og ny hjemmeside for bedrifter i hele Norge, fra 8 990 kr.
-          Design, tekst, koding og lansering, gjort av én person du kan ringe.
-          Utkastet er klart på 48 timer.
+          Du ser utkastet før du betaler en krone, og det er klart på 48 timer.
         </p>
         <div data-reveal className="hero-handling inn" style={{ '--d': '320ms' }}>
           <Link className="knapp" to={ruter.kontakt}>
@@ -178,7 +203,6 @@ const Hero = () => {
         </p>
         <Vurdering />
       </div>
-      <HeroGalleri />
     </section>
   );
 };
@@ -566,6 +590,9 @@ const Home = () => (
       jsonLd={homeJsonLd}
     />
     <Hero />
+    {/* Kunderaden sto inni heroen til 1.12.2026. Nå er den sin egen blokk
+        rett under, så heroen bare er teksten og svermen. */}
+    <div className="hero-rad"><HeroGalleri /></div>
     <FaktaStripe />
     {/* Om meg flyttet ned etter omtalene 12.11.2026 (Aleksander): ansiktet
         står allerede i heroen, og «én person» leses som en fordel først
