@@ -8,6 +8,11 @@ import ByttOrd from './components/ByttOrd';
 import Sverm from './components/Sverm';
 import Eksempler from './components/Eksempler';
 import OmtaleVegg from './components/OmtaleVegg';
+import Bestilling from './components/Bestilling';
+import Chat from './components/Chat';
+import TellOpp from './components/TellOpp';
+import ClickSpark from './components/reactbits/ClickSpark';
+import Magnet from './components/reactbits/Magnet';
 import Utkastvelger from './components/Utkastvelger';
 import { faqSchema, kontakt, ruter, vurdering } from './lib/site';
 import { sporsmal } from './lib/demo-innhold';
@@ -121,9 +126,13 @@ const Hero = () => {
           for måned. Du ser utkastet før du betaler en krone.
         </p>
         <div data-reveal className="hero-handling inn" style={{ '--d': '320ms' }}>
-          <Link className="knapp" to={ruter.kontakt}>
-            Få et gratis utkast <PilOpp className="pil" />
-          </Link>
+          {/* Knappen trekkes litt mot musepekeren (Magnet fra React Bits).
+              Virker ikke på berøring og står stille med redusert bevegelse. */}
+          <Magnet padding={50} magnetStrength={3}>
+            <Link className="knapp" to={ruter.kontakt}>
+              Få et gratis utkast <PilOpp className="pil" />
+            </Link>
+          </Magnet>
           <Link className="knapp knapp-tom" to={ruter.arbeid}>Se hva jeg har laget</Link>
         </div>
         {/* Ansiktet bak siden, rett under knappene. Hele salgsargumentet er
@@ -156,7 +165,7 @@ const FaktaStripe = () => (
   <div className="wrap">
     <ul className="faktastripe">
       {FAKTA.map(([tall, tekst]) => (
-        <li key={tall}><b>{tall}</b> {tekst}</li>
+        <li key={tall}><b><TellOpp tekst={tall} /></b> {tekst}</li>
       ))}
     </ul>
   </div>
@@ -380,6 +389,10 @@ const homeSchema = {
   sameAs: ['https://oppskalert.no'],
 };
 
+/* Fargene til ClickSpark. Lerretet trenger ekte fargekoder, ikke
+   CSS-variabler, så verdiene fra :root står her en gang til. */
+const GNISTER = ['#4aa8f9', '#4bce82', '#ffdf7c', '#ff9e5f', '#9b6aef'];
+
 /* Modulkonstant, ikke et array-literal i JSX. Ellers ser SEO-effekten
    en ny referanse ved hver render og kjører om igjen hver gang. */
 const homeJsonLd = [homeSchema, faqSchema];
@@ -421,6 +434,10 @@ const Home = () => (
       canonical="https://oppskalert.no/"
       jsonLd={homeJsonLd}
     />
+    {/* Hvert klikk på forsiden gir en liten sky av prikker i fargene
+        (ClickSpark fra React Bits). Ren pynt, tegnet på et lerret som
+        fjernes igjen, og dempet med redusert bevegelse. */}
+    <ClickSpark sparkColor={GNISTER} shape="dot" sparkCount={10} sparkRadius={38} sparkWidth={4} duration={650}>
     <Hero />
     {/* Rekkefølgen er lagt om 1.12.2026 (Aleksander: alt skal være nytt,
         og siden tok for mye høyde). Ut: trygghetsbåndet («Du eier siden»),
@@ -428,6 +445,7 @@ const Home = () => (
         store sitatet. Redigeringen er flyttet ned under prisene. */}
     <Eksempler />
     <FaktaStripe />
+    <Bestilling />
     <TjenesteSeksjon />
     <OmtaleVegg />
     <OmMegSeksjon />
@@ -435,6 +453,9 @@ const Home = () => (
     <RedigeringSeksjon />
     <FaqSeksjon />
     <div className="band farge-gronn"><Utkastvelger /></div>
+    </ClickSpark>
+    {/* Utenfor ClickSpark, så et klikk i chatten ikke gir prikker. */}
+    <Chat />
   </Shell>
 );
 

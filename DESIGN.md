@@ -156,9 +156,20 @@ resten av denne fila som beskriver oppskalert.no.
   spretter inn som bobler. Ingenting ruller av seg selv, så ingen
   pauseknapp trengs. Det som står på kortene skal være sant og kunne vises
   til.
+- **Bestilling** (`Bestilling.jsx`) viser tilbudet som en scene: en melding
+  skrives, en prikk jobber, et utkast bygges. Meldingen er et eksempel og
+  utkastet en skisse av fargede blokker, aldri en ekte kundeside under et
+  oppdiktet firma.
+- **Spørsmålsboksen** (`Chat.jsx`) nede til høyre har ikke noe API. Svarene
+  er `sporsmal` fra FAQ-en, og finnes det ikke svar, sier den det og viser
+  telefonnummeret. Den later aldri som om en robot har tenkt.
+- **Hentet utenfra:** `src/components/reactbits/` har fire komponenter fra
+  React Bits (shadcn-registeret): TextType, SpotlightCard, ClickSpark og
+  Magnet. Ingen av dem trenger nye pakker. Komponenter som krever `motion`
+  er valgt bort, fordi siden selger fart.
 - **Ordbytte med farge** er `ByttOrd.jsx` og `useOrdbytte`: én runde, under
   fem sekunder, står stille ved redusert bevegelse.
-- **Rekkefølgen:** hero, eksempler, fakta, tjenester, omtaler, om meg,
+- **Rekkefølgen:** hero, eksempler, fakta, bestilling, tjenester, omtaler, om meg,
   priser, redigering, spørsmål, pakkevelger. Trygghetsbåndet, laptopen med
   Prana-siden og det store sitatet er tatt ut av forsiden.
 - Bare forsiden er bygget om. Undersidene har fortsatt sand og fersken.
