@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { caser } from '../lib/demo-innhold';
-import { ruter, toganger } from '../lib/site';
+import { prosjekter, ruter, toganger } from '../lib/site';
 import { useReveal } from '../lib/useReveal';
 import { PilHoyre, PilOpp } from './Ikon';
 import GlareHover from './reactbits/GlareHover';
@@ -16,8 +16,21 @@ import GlareHover from './reactbits/GlareHover';
    vokser til full størrelse, samme bevegelse som svermen i heroen. På
    mobil er det én rad som brukeren selv drar i, så ingenting ruller av
    seg selv og ingen pauseknapp trengs. */
-const UTVALG = ['alpha-negotiations', 'terapihusene', 'jakobsen-takst', 'lillebekk', 'woxen-hage', 'prana-yoga'];
-const kort = UTVALG.map((slug) => caser.find((c) => c.slug === slug)).filter(Boolean);
+/* Cécile Moroni først fra 1.12.2026 (Aleksander), Prana gikk ut for å holde
+   seks kort. Hun har ingen case-side ennå, så kortet hennes lenker rett til
+   siden, med setningen fra prosjekter i site.js. Får hun en case, tas den
+   av seg selv. */
+const UTVALG = ['cecile-moroni', 'alpha-negotiations', 'terapihusene', 'jakobsen-takst', 'lillebekk', 'woxen-hage'];
+const kort = UTVALG.map((slug) => {
+  const c = caser.find((x) => x.slug === slug);
+  if (c) return { slug, tittel: c.tittel };
+  const p = prosjekter.find((x) => x.slug === slug);
+  return p?.url && { slug, tittel: p.tittel ?? p.navn, url: p.url };
+}).filter(Boolean);
+
+const Lenke = ({ c, children }) => (c.url
+  ? <a href={c.url} target="_blank" rel="noopener">{children}</a>
+  : <Link to={`/arbeid/${c.slug}`}>{children}</Link>);
 
 const Eksempler = () => {
   const container = useReveal(80);
@@ -31,7 +44,7 @@ const Eksempler = () => {
         <ul data-reveal className="eksempler inn">
           {kort.map((c, n) => (
             <li key={c.slug} className="eksempel" style={{ '--n': n }}>
-              <Link to={`/arbeid/${c.slug}`}>
+              <Lenke c={c}>
                 {/* Glansen som sveiper over bildet når musa går over, er
                     GlareHover fra React Bits. Merket «Se casen» kommer opp
                     samtidig. Begge er pynt: lenketeksten står under. */}
@@ -45,10 +58,10 @@ const Eksempler = () => {
                     loading="lazy"
                     decoding="async"
                   />
-                  <span className="eksempel-merke" aria-hidden="true">Se casen <PilOpp /></span>
+                  <span className="eksempel-merke" aria-hidden="true">{c.url ? 'Se siden' : 'Se casen'} <PilOpp /></span>
                 </GlareHover>
                 <span className="eksempel-tekst">{c.tittel}</span>
-              </Link>
+              </Lenke>
             </li>
           ))}
         </ul>

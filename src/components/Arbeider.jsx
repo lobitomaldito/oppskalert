@@ -21,6 +21,7 @@ import { PilHoyre, PilOpp } from './Ikon';
    nøkkel kan lista sorteres om uten at noe glipper, og et prosjekt uten
    tekst her faller pent ut i stedet for å arve naboens. */
 const ARBEIDER_TEKST = {
+  'cecile-moroni': { bransje: 'Konferansier', tittel: 'Konferansier, stand-up og foredrag, på norsk og engelsk' },
   'terapihusene': { bransje: 'Terapi', tittel: 'Tre terapihus på én side, med timebestilling hos hver terapeut' },
   'lillebekk': { bransje: 'Osteopat', tittel: 'Osteopat på Lysaker, med en egen side for hver plage' },
   'hfordeg': { bransje: 'Homeopat', tittel: 'Klassisk homeopati i Lillestrøm, med timer på klinikken og på Zoom' },

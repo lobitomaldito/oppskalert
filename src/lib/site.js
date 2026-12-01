@@ -671,6 +671,19 @@ export const toganger = (src) => `${src} 1x, ${src.replace('.webp', '@2x.webp')}
    Aleksander fra en prøve med fire varianter. Nytt prosjekt: regn ut på
    samme måte, eller sett fargen for hånd. */
 export const prosjekter = [
+  /* Cécile Moroni. Lagt inn 1. desember 2026 etter ønske fra Aleksander,
+     øverst på /arbeid og først i forsidegalleriet, lanseringsdagen.
+     Domenet er ikke flyttet ennå: cecilemoroni.com viser fortsatt den gamle
+     WordPress-siden, så kortet lenker til cecilemoronidemo.oppskalert.no,
+     samme grep som GTI under. Bytt url og domene til cecilemoroni.com og
+     skyt bildene på nytt når domenet peker hit. (cecilemoroni.netlify.app
+     er det gamle utkastet fra mars, ikke bruk det.) Skjermbildene er tatt
+     1.12 med oppsettet i scripts/skjermbilder.mjs, med heroens video
+     frosset på første bilde. Fargen er kundens --c-aksent, satt for hånd.
+     Siden er 7688 px høy, så fangsten er vanlig 5000 px og --til er -81%.
+     Ingen case-side ennå, så kortet går ut til siden. Det gamle
+     cecil-moroni.webp er ikke i bruk. */
+  { img: '/websider/cecile-moroni.webp', slug: 'cecile-moroni', farge: '#2e2370', full: '/websider/full/cecile-moroni.webp', til: '-81%', navn: 'Cécile Moroni', bransje: 'Konferansier · stand-up', tittel: 'Konferansier, stand-up og foredrag, på norsk og engelsk', url: 'https://cecilemoronidemo.oppskalert.no/', domene: 'cecilemoronidemo.oppskalert.no' },
   /* Appstart. Lagt inn 29. september 2026. Aleksanders eget selskap
      sammen med Magnus, ikke et kundeoppdrag. Case-siden kom samme dag,
      se caser i demo-innhold.js. Fangsten er vanlig 5000 px
