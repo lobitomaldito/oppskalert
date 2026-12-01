@@ -99,7 +99,15 @@ const Vurdering = () => {
    390 px, lagt perspektivriktig inn i telefonskjermen i samme mockup.
    Jakobsen-flisen er opptaket av jtob.no rett, og stillbildet er første
    bilde i filmen, så plakaten og filmen er like. */
+/* Cécile Moroni fikk første plass 1.12.2026, lanseringsdagen, etter ønske
+   fra Aleksander. Flisen er laget uten Gemini: scenen er den ubrukte
+   tore-sunde-rasmussen-mobil (telefonen står rett forfra), og skjermen er
+   byttet ut med et mobilbilde av cecilemoronidemo.oppskalert.no, lagt inn
+   på målt skjermflate (x 149,5 til 330,5, y 164 til 556 i flisen) med
+   avrundede hjørner. Lag den på nytt med vegg-mockups.py når domenet er
+   flyttet, så hun får en egen scene. */
 const GALLERI = [
+  ['cecile-moroni-mobil', 2 / 3],
   ['prana-yoga-mobil', 2 / 3, '/websider/film/prana-yoga-vegg.mp4'],
   ['woxen-hage-pc', 1],
   ['melanie-dahl-mobil', 2 / 3],
