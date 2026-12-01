@@ -438,6 +438,11 @@
   @media (min-width: 56rem) { .topp-nav { display: flex } }
   .topp .knapp { margin-left: auto; }
   @media (min-width: 56rem) { .topp .knapp { margin-left: 1.5rem } }
+  /* Mobil: uten pilsirkel, så knappen ikke presser ordmerket. Høyden står på 44 px. */
+  @media (max-width: 39.99rem) {
+    .topp .knapp { padding: .75rem 1.125rem; gap: 0; }
+    .topp .knapp > .pil, .topp .knapp::before { display: none; }
+  }
   @media (max-width: 55.99rem) {
     .topp .knapp { padding: .6rem 1rem; font-size: .8125rem }
     .topp .merke { font-size: 1.25rem }
@@ -1283,7 +1288,12 @@
   @media (min-width: 40rem) { .tjenester-forside { grid-template-columns: 1fr 1fr; } }
   .tjenester-forside .tjeneste {
     padding: 0; gap: 0; overflow: hidden; border-radius: var(--rund-stor);
-    grid-template-rows: auto; grid-template-columns: 9.5rem minmax(0, 1fr);
+    grid-template-rows: auto; grid-template-columns: 7.5rem minmax(0, 1fr);
+  }
+  /* Smal kolonne på mobil: mindre overskrift, så «Ny nettside» står på én linje. */
+  @media (max-width: 39.99rem) {
+    .tjenester-forside .tjeneste h3 { font-size: 1.1875rem; }
+    .tjeneste-tekst { padding: .875rem 1rem; }
   }
   @media (min-width: 40rem) {
     .tjenester-forside .tjeneste { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }

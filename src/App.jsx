@@ -125,9 +125,9 @@ const Hero = () => {
           <span className="tittel-merke"><Merkeord /></span>
         </h1>
         <p data-reveal className="inn" style={{ '--d': '220ms' }}>
-          Oppskalert er vekstpartner for norske bedrifter. Jeg står for
-          webdesign og hjemmeside, og sørger for at kundene finner deg i
-          Google og AI-søk.
+          Oppskalert hjelper norske bedrifter å få flere kunder. Jeg står
+          for webdesign og hjemmeside, og sørger for at kundene finner deg
+          på Google og i AI-søk.
         </p>
         <div data-reveal className="hero-handling inn" style={{ '--d': '320ms' }}>
           {/* Knappen trekkes litt mot musepekeren (Magnet fra React Bits).

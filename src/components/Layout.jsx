@@ -245,7 +245,7 @@ export const Footer = ({ utenCta = false }) => (
       </p>
 
       <p className="bunn-tagline">
-        Vekstpartner for norske bedrifter. Nettside, synlighet i Google og AI-søk, og oppfølging måned for måned.
+        Hjelper norske bedrifter å få flere kunder: nettside, synlighet på Google og i AI-søk, og oppfølging måned for måned.
       </p>
 
       <div className="signatur">
