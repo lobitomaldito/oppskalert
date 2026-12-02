@@ -1,6 +1,28 @@
+import { useEffect, useRef } from 'react';
 import { Check, X } from 'lucide-react';
+import { exploded } from '@lucasmarkes/hairline';
 import SEO from '../components/SEO';
-import { Foto, Shell } from '../components/Layout';
+import { Shell } from '../components/Layout';
+
+/* Test 02.12.2026 (grein test/hairline): Hairline-figuren står der notatbok-bildet
+   sto. Uten mus (telefon) går figuren runden selv. Med prefers-reduced-motion
+   står den i hvilestilling (pakkens egen regel). */
+const utenMus = typeof window !== 'undefined' && window.matchMedia('(hover: none)').matches;
+
+/* Den rene JS-varianten, ikke React-komponenten: @lucasmarkes/hairline/react
+   importerer alle 33 figurene og ga +52 kB gzip på denne ruta. */
+const MetodeFigur = () => {
+  const el = useRef(null);
+  useEffect(() => {
+    const f = exploded(el.current, {
+      theme: 'light',
+      play: utenMus,
+      label: 'Et app-vindu tegnet i fire lag. Musepekeren åpner lagene og velger ett av dem.',
+    });
+    return () => f.destroy();
+  }, []);
+  return <div ref={el} className="metode-figur" />;
+};
 import DemoSkjema from '../components/DemoSkjema';
 import Metode from '../components/Metode';
 import SitatKarusell from '../components/SitatKarusell';
@@ -84,7 +106,7 @@ const MetodePage = () => (
         </p>
       </div>
       <figure className="sidetopp-bilde farget-ramme inn" style={{ '--d': '200ms' }}>
-        <Foto navn="metode" alt="En notatbok med skisser av nettsider ved siden av en mobil og to penner." />
+        <MetodeFigur />
       </figure>
     </section>
 

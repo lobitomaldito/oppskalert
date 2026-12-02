@@ -1696,11 +1696,23 @@
     aspect-ratio: 4 / 3; min-height: 0; background: transparent; border-radius: var(--rund);
   }
   .farget-ramme .nettleser { left: 6%; right: 6%; top: 8%; }
+  /* Hairline-figuren på /metode (test 02.12.2026). Platene fylles med
+     rammefargen, ellers står de som hvite flak på ferskenbunnen. */
+  .metode-figur {
+    --hairline-plate: var(--fersken);
+    --hairline-hi: var(--blekk);
+    --hairline-edge: var(--blekk);
+    --hairline-mid: var(--blekk-mykt);
+    --hairline-lo: color-mix(in oklab, var(--blekk-mykt) 35%, var(--fersken));
+    --hairline-stroke: 1;
+  }
   /* Mobil (under 64rem, der bildet står under teksten): lavere bilde og
      tynnere ramme, så toppen ikke dytter innholdet en skjermhøyde ned. */
   @media (max-width: 63.99rem) {
     .sidetopp-bilde.farget-ramme { padding: .5rem; }
     .sidetopp-bilde.farget-ramme img, .farget-ramme .tjeneste-bilde { aspect-ratio: 16 / 9; }
+    /* Figuren er 5:4. Smalere enn rammen, så den blir like lav som et 16:9-bilde. */
+    .metode-figur { max-width: 15.5rem; margin-inline: auto; }
     .sidetopp-med-bilde { gap: 1.5rem; }
     .punkt-kort { gap: .5rem; }
     .punkt-kort li { padding: .75rem .9rem; font-size: .9rem; line-height: 1.5; }
