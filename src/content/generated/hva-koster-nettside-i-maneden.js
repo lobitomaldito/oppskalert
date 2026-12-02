@@ -52,7 +52,7 @@ Hos meg kan Synlig leies til eie: 0 kr i dag og 1 940 kr i måneden uten binding
 
 ## Hva er billigst over tid?
 
-Hos meg koster Synlig kjøpt for 15 900 kr med serviceavtale 35 700 kr over tre år, og leie til eie 36 480 kr. Uten serviceavtale koster Synlig 15 900 kr, uansett hvor lenge den står. En enkel side på 8 990 kr uten serviceavtale koster 8 990 kr pluss domenet, uansett hvor lenge den står. Hele regnestykket står i [hva koster en nettside](/blogg/hva-koster-nettside).
+Hos meg koster Synlig kjøpt for 15 900 kr med serviceavtale 35 700 kr over tre år, og leie til eie 36 480 kr. Uten serviceavtale koster Synlig 15 900 kr, uansett hvor lenge den står. Enkel til 8 990 kr uten serviceavtale koster 8 990 kr pluss domenet, uansett hvor lenge den står. Hele regnestykket står i [hva koster en nettside](/blogg/hva-koster-nettside).
 
 Spør alltid leverandøren hva du betaler i måneden, hva som er med, og hva som skjer med siden og domenet den dagen du slutter å betale.`,
 };

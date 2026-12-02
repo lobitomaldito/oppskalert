@@ -2,12 +2,12 @@ export default {
   slug: "hva-koster-nettside",
   klynge: "pris",
   title: "Hva koster en nettside i 2027? Prisene mine",
-  description: "Hva koster en nettside i 2027? Her er de ekte prisene mine per nivå, fra enkel landingsside til stor struktur, uten et vagt «fra»-tall.",
+  description: "Hva koster en nettside i 2027? Her er de ekte prisene mine per nivå, fra ny side med tekstene du har til stor struktur, uten et vagt «fra»-tall.",
   publishDate: "2026-08-20",
   keywords: ["hva koster en nettside", "pris på nettside", "nettside til bedrift pris"],
   hero: "/blogg/hva-koster-nettside.webp",
   updatedDate: "2026-11-26",
-  svar: "En nettside hos meg koster 8 990 kr for én landingsside, 15 900 kr for alle sidene du har i dag med tekster skrevet for Google, og fra 24 900 kr med booking eller priskalkulator og tre måneder oppfølging av søkene. Alle tall er eks. mva, og du får fast pris skriftlig før jeg begynner.",
+  svar: "En nettside hos meg koster 8 990 kr for alle sidene du har i dag i nytt design, 15 900 kr med tekstene skrevet om for Google, og fra 24 900 kr med booking eller priskalkulator og tre måneder oppfølging av søkene. Alle tall er eks. mva, og du får fast pris skriftlig før jeg begynner.",
   faq: [
     { q: "Er prisene med eller uten mva?", a: "Alle prisene er eks. mva. Du får en fast pris skriftlig før jeg begynner, og den endrer seg ikke underveis." },
     { q: "Kan jeg betale nettsiden månedlig?", a: "Ja. Synlig kan leies til eie for 1 940 kr i måneden uten binding, med hosting, sikkerhet og vedlikehold inkludert. Siden er din når 12 måneder er betalt." },
@@ -19,11 +19,11 @@ Søker du på dette spørsmålet, møter du svar fra 3 000 til 300 000 kroner, o
 
 ## Prisene mine, uten omveier
 
-Jeg har tre nivåer. Enkel koster 8 990 kroner: én landingsside med godt design. Synlig koster 15 900 kroner: alle sidene du har i dag, med [tekstene skrevet om for Google og AI-søk](/sokemotoroptimalisering). Oppskaler starter på 24 900 kroner: alt i Synlig, pluss interaktive moduler som priskalkulator eller booking, og tre måneder der jeg følger med på søkene og rapporterer hver måned. Admin-panelet, der du endrer tekst og bilder selv, er med i alle tre. Chatbot, nettbutikk eller annen egen funksjonalitet prises etter omfang. Alle tallene er eks. mva, og du får en fast pris skriftlig før jeg begynner, ikke et anslag som endrer seg underveis. Full oversikt finner du på [prissiden min](/priser).
+Jeg har tre nivåer. Enkel koster 8 990 kroner: alle sidene du har i dag, i nytt design og satt opp så Google kan lese dem. Synlig koster 15 900 kroner: alt i Enkel, med [tekstene skrevet om for Google og AI-søk](/sokemotoroptimalisering). Oppskaler starter på 24 900 kroner: alt i Synlig, pluss interaktive moduler som priskalkulator eller booking, og tre måneder der jeg følger med på søkene og rapporterer hver måned. Admin-panelet, der du endrer tekst og bilder selv, er med i alle tre. Chatbot, nettbutikk eller annen egen funksjonalitet prises etter omfang. Alle tallene er eks. mva, og du får en fast pris skriftlig før jeg begynner, ikke et anslag som endrer seg underveis. Full oversikt finner du på [prissiden min](/priser).
 
 ## Hva som avgjør hvilket nivå du havner på
 
-Det som avgjør nivået, er tre ting: om én side holder, om du vil bli funnet når noen søker på det du gjør, og om siden skal skaffe deg henvendelser du kan måle. Trenger du bare et sted å vise hva du gjør, holder Enkel. Har du flere tjenester og vil bli funnet på dem, er det Synlig. Vil du ha et verktøy som gjør besøk til henvendelser, og se hver måned hva siden gir deg, er det Oppskaler. Egne integrasjoner og andre tillegg avtales med fast pris før jeg begynner.
+Det som avgjør nivået, er tre ting: om tekstene du har i dag holder, om du vil bli funnet når noen søker på det du gjør, og om siden skal skaffe deg henvendelser du kan måle. Vil du ha en ny side med tekstene du har, holder Enkel. Vil du bli funnet på tjenestene dine, er det Synlig. Vil du ha et verktøy som gjør besøk til henvendelser, og se hver måned hva siden gir deg, er det Oppskaler. Egne integrasjoner og andre tillegg avtales med fast pris før jeg begynner.
 
 ## Engangspris eller leie til eie
 
@@ -43,5 +43,5 @@ Skal du ha et tall for akkurat din bedrift, [send meg en linje](/kontakt) om hva
 
 ## Hva du bør gjøre nå
 
-Still deg to spørsmål: holder det med én side, og skal siden skaffe deg kunder fra søk? Er svaret ja på det første og nei på det andre, holder Enkel til 8 990. Skal den bli funnet, budsjetter med Synlig til 15 900, og med Oppskaler fra 24 900 hvis du vil ha et verktøy som tar imot henvendelser, og at jeg følger med på søkene hver måned.`,
+Still deg to spørsmål: holder tekstene du har i dag, og skal siden skaffe deg kunder fra søk? Er svaret ja på det første og nei på det andre, holder Enkel til 8 990. Skal den bli funnet, budsjetter med Synlig til 15 900, og med Oppskaler fra 24 900 hvis du vil ha et verktøy som tar imot henvendelser, og at jeg følger med på søkene hver måned.`,
 };

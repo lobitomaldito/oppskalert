@@ -42,9 +42,10 @@ const priserSchema = {
    alene: hva er egentlig forskjellen, rad for rad. */
 const rader = [
   ['Gratis utkast før du bestemmer deg', true, true, true],
-  ['Sider', 'Én landingsside', 'Alle du har i dag', 'Alle du har i dag'],
+  ['Sider', 'Alle du har i dag', 'Alle du har i dag', 'Alle du har i dag'],
   ['Håndbygd nettside, uten tunge plugins', true, true, true],
-  ['Søkemotor-grunnoppsett', true, true, true],
+  ['Søkemotor-grunnoppsett, gamle adresser sendes videre', true, true, true],
+  ['Søkeordsjekk for bransjen din', false, true, true],
   ['Tekstene skrevet om for Google og AI-søk', false, true, true],
   ['Interaktive moduler: priskalkulator, booking', false, false, true],
   ['SEO med månedlig rapport', false, false, 'Tre måneder'],
@@ -105,7 +106,7 @@ const PriserPage = () => (
   <Shell>
     <SEO
       title="Pris på nettside, fast og uten overraskelser"
-      description="Pris på hjemmeside og nettside: landingsside 8 990 kr, alle sidene dine med tekster for Google 15 900 kr, Oppskaler fra 24 900 kr. Hosting inkludert, fast pris og gratis utkast før du bestemmer deg."
+      description="Pris på hjemmeside og nettside: alle sidene dine i nytt design 8 990 kr, med tekster skrevet for Google 15 900 kr, Oppskaler fra 24 900 kr. Hosting inkludert, fast pris og gratis utkast før du bestemmer deg."
       keywords={['nettside pris', 'pris på hjemmeside', 'hjemmesider pris', 'priser for hjemmeside']}
       canonical="https://oppskalert.no/priser"
       jsonLd={[prisFaqSchema, priserSchema]}
