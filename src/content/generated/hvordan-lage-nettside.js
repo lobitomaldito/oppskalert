@@ -69,8 +69,8 @@ Når du leier inn noen til å bygge siden, betaler du ikke bare for koden. Du be
 
 Da setter du bort steg 3 og 4, og gjør steg 1 og 2 sammen med den som bygger. Hos meg er prisen fast og avtalt før jeg begynner, eks. mva.:
 
-- **8 990 kr** for én landingsside med alt på ett sted.
-- **15 900 kr** for alle sidene du har i dag, med tekster skrevet for Google.
+- **8 990 kr** for alle sidene du har i dag, i nytt design.
+- **15 900 kr** for det samme, med tekstene skrevet om for Google.
 - **Fra 24 900 kr** når du trenger booking, en priskalkulator eller et annet verktøy.
 
 Du får et ferdig utkast på 48 timer før du bestemmer deg, og siden er oppe 1 til 2 uker etter at du sier ja. Alt som inngår står på [prissiden](/priser).

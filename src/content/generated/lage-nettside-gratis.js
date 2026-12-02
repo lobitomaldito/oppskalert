@@ -53,7 +53,7 @@ Den holder dårligere når siden skal skaffe kunder. Da skal den bli funnet i Go
 
 ## Hva er alternativet til å gjøre det selv?
 
-Alternativet er å la noen andre bygge siden, mot en fast pris. Hos meg koster en enkel nettside på én side 8 990 kr eks. mva, én gang. Hosting og sikker forbindelse er med, så det kommer ingen månedspris, og domenet står i ditt navn.
+Alternativet er å la noen andre bygge siden, mot en fast pris. Hos meg koster en nettside med forside og undersider 8 990 kr eks. mva, én gang. Hosting og sikker forbindelse er med, så det kommer ingen månedspris, og domenet står i ditt navn.
 
 Du trenger heller ikke bestemme deg før du har sett noe. Jeg bygger et ferdig utkast med ditt innhold først, og liker du det ikke, koster det ingenting. Hvordan det foregår, står på siden om [ny nettside](/ny-nettside).`,
 };

@@ -50,8 +50,11 @@ export const navLenker = [
    --------------------------------------------------------------- */
 export const prisNotat = 'Alle priser er eks. mva. Du får alltid fast pris før jeg skriver en linje kode.';
 
-/* Tre nivåer fra 4. november 2026 (var to fra 17. oktober). Enkel er nå én
-   landingsside. Synlig (het Medium 4.–26. november og Komplett 17. oktober
+/* Tre nivåer fra 4. november 2026 (var to fra 17. oktober). Enkel var én
+   landingsside til 2. desember 2026. Fra da er Enkel forsiden og alle
+   undersidene kunden har i dag, med søkemotor-grunnoppsett og videresending
+   av gamle adresser (Aleksander: «det er liksom ingen som bare trenger
+   forsiden»). Synlig er Enkel pluss søkeordsjekk og omskrevne tekster. Synlig (het Medium 4.–26. november og Komplett 17. oktober
    til 3. november) er alle sidene kunden har i dag, med tekstene skrevet
    om for Google og AI-søk. Oppskaler er Synlig
    pluss en lead-modul og tre måneder SEO, summert fra tilbud/MAL.md:
@@ -87,21 +90,22 @@ export const prismodeller = [
     fast: true,
     enhet: 'kr',
     periode: 'fast pris, én gang',
-    tagline: 'For deg som ønsker en enkel landingsside med godt design.',
-    verdi: 'Kundene ser hva du tilbyr og tar kontakt, alt fra én side.',
+    tagline: 'Alle sidene du har i dag, i nytt design og satt opp så Google kan lese dem.',
+    verdi: 'Kundene ser hva du tilbyr og tar kontakt, på mobil og PC.',
     passerDeg: [
-      'Du trenger én side som viser hva du gjør',
-      'Du har tekst og bilder klare',
+      'Du vil ha en ny og ryddig side',
+      'Du er fornøyd med tekstene du har',
       'Du vil bli ferdig og videre',
     ],
     inkludert: [
-      // Kortet: seks punkter (26.11.2026, var ni). Kart, SEO-grunnoppsett
-      // og mobilsjekk er tatt ut; tabellen på /priser viser resten.
-      'Én håndbygd landingsside med kontaktskjema',
+      // Kortet: seks punkter (26.11.2026, var ni). Kart og mobilsjekk er
+      // tatt ut; tabellen på /priser viser resten. Var «Én håndbygd
+      // landingsside med kontaktskjema» til 2.12.2026.
+      'Forsiden og alle undersidene du har i dag',
+      'Satt opp så Google kan lese siden, og gamle adresser sendes videre',
       'Google-omtalene dine lagt inn på siden',
-      'Hosting og sikker forbindelse, ingen hostingavgift',
       'Eget redigeringspanel: endre tekst og bilder selv',
-      'Du eier siden, og domenet står i ditt navn',
+      'Hosting er med, du eier siden og domenet står i ditt navn',
       // Sto først og med «innen 48 timer» til 1.12.2026. Det er fortsatt
       // sant, men det er ikke det kundene velger på.
       'Du ser et utkast før du betaler noe',
@@ -117,17 +121,16 @@ export const prismodeller = [
     fast: true,
     enhet: 'kr',
     periode: 'fast pris, én gang',
-    tagline: 'Alle sidene du har i dag, med tekster skrevet for Google og AI-søk.',
+    tagline: 'Alt i Enkel, med tekstene skrevet om for det kundene dine søker på.',
     verdi: 'Flere finner deg når de søker på det du gjør, uten at du betaler for annonser.',
     passerDeg: [
-      'Du har flere tjenester eller undersider',
       'Du vil bli funnet når noen søker på det du gjør',
+      'Du vil slippe å skrive tekstene selv',
     ],
     inkludert: [
       'Alt i Enkel, pluss:',
-      'Alle undersidene du har i dag',
+      'Søkeordsjekk: hva kundene dine faktisk skriver i Google',
       'Tekstene skrevet om for Google og AI-søk',
-      'Gamle adresser sendes videre, så plasseringen i Google ikke går tapt',
     ],
     fremhevet: true,
   },
@@ -374,7 +377,7 @@ export const stegene = [
 export const sporsmal = [
   {
     q: 'Hva koster en nettside for en liten bedrift?',
-    a: 'En enkel landingsside koster 8 990 kr eks. mva. Alle sidene du har i dag, med tekstene skrevet for Google og AI-søk, koster 15 900 kr. Oppskaler, med priskalkulator eller booking og tre måneder SEO, starter på 24 900 kr. Uansett nivå eier du alt fra dag én, du endrer tekst og bilder selv i et redigeringspanel, og hosting er med i prisen. Vil du heller betale 0 kr i dag, kan du leie siden til eie, fra 1 350 kr i måneden uten binding, og siden er din når 12 måneder er betalt. Du får alltid en fast pris før jeg begynner, og et gratis utkast først, så du ser resultatet før du betaler noe.',
+    a: 'Alle sidene du har i dag, i nytt design, koster 8 990 kr eks. mva. Med tekstene skrevet om for Google og AI-søk koster det 15 900 kr. Oppskaler, med priskalkulator eller booking og tre måneder SEO, starter på 24 900 kr. Uansett nivå eier du alt fra dag én, du endrer tekst og bilder selv i et redigeringspanel, og hosting er med i prisen. Vil du heller betale 0 kr i dag, kan du leie siden til eie, fra 1 350 kr i måneden uten binding, og siden er din når 12 måneder er betalt. Du får alltid en fast pris før jeg begynner, og et gratis utkast først, så du ser resultatet før du betaler noe.',
   },
   {
     q: 'Hva er et gratis utkast, og hva forplikter det meg til?',
@@ -480,7 +483,7 @@ export const lagBrodsmuleSchema = (steg) => ({
 export const prisSporsmal = [
   {
     q: 'Hva koster en nettside i Norge i 2026?',
-    a: 'Hos meg er det tre nivåer. Enkel, 8 990 kr eks. mva, er én landingsside med godt design. Synlig, 15 900 kr, er alle sidene du har i dag, med tekstene skrevet for Google og AI-søk. Oppskaler, fra 24 900 kr, har i tillegg interaktive moduler som priskalkulator eller booking, og tre måneder SEO med månedlig rapport. Redigeringspanelet, der du endrer tekst og bilder selv, og hosting er med i alle tre. Du får alltid en fast pris før jeg skriver en linje kode.',
+    a: 'Hos meg er det tre nivåer. Enkel, 8 990 kr eks. mva, er alle sidene du har i dag, i nytt design og satt opp så Google kan lese dem. Synlig, 15 900 kr, er det samme med tekstene skrevet om for Google og AI-søk. Oppskaler, fra 24 900 kr, har i tillegg interaktive moduler som priskalkulator eller booking, og tre måneder SEO med månedlig rapport. Redigeringspanelet, der du endrer tekst og bilder selv, og hosting er med i alle tre. Du får alltid en fast pris før jeg skriver en linje kode.',
   },
   {
     q: 'Hva er forskjellen på engangspris og driftsavtale?',
