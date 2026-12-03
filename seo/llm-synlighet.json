@@ -491,6 +491,33 @@
           "no.wix.com": 2
         },
         "notat": "Maaling 25. nov kl. 19 (scheduled). oppskalert.no 0 av 15. raskweb.no nevnt i 1 (var 2). Nye domener paa topp: innovena.no, no.wix.com, nbweb.no, webhuset.no."
+      },
+      {
+        "runId": "cd7c71f8-50ef-4f6e-9a42-663fc2e8d4f9",
+        "completedAt": "2026-12-02T19:05:10.485Z",
+        "completed": 15,
+        "noAnswer": 0,
+        "failed": 0,
+        "nevnt": {
+          "oppskalert.no": 0,
+          "ndw.no": 0,
+          "raskweb.no": 1,
+          "webaas.no": 1
+        },
+        "sitert": {
+          "oppskalert.no": 0,
+          "ndw.no": 0,
+          "raskweb.no": 1,
+          "webaas.no": 0
+        },
+        "kilderTopp": {
+          "nettify.no": 4,
+          "nettsmed.no": 4,
+          "smartbyra.no": 3,
+          "mustvedt.net": 2,
+          "no.linkedin.com": 2
+        },
+        "notat": "Maaling 2. des kl. 19 (scheduled). oppskalert.no 0 av 15. raskweb.no nevnt i 1 (var 1), webaas.no nevnt i 1 (var 0, ChatGPT, rimelige nettsider). Nye domener paa topp: smartbyra.no, mustvedt.net, no.linkedin.com."
       }
     ]
   }
