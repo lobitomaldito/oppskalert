@@ -8,7 +8,7 @@ import { ArbeidSeksjon } from '../components/Arbeider';
 import { Modell, PrisKort, PrisRad } from '../components/Priser';
 import Sitatkort from '../components/Sitatkort';
 import { track } from '../lib/analytics';
-import { lagFaqSchema, prisNotat, prismodeller, leieTilEie, driftNivaer, driftNotat, ruter } from '../lib/site';
+import { lagFaqSchema, prisNotat, prismodeller, leieTilEie, driftNivaer, driftNotat, ruter, vekstProdukter, vekstSammen, vekstNotat } from '../lib/site';
 import { sporsmal } from '../lib/demo-innhold';
 
 /* Skjemaet bygges av nøyaktig de spørsmålene som vises lenger nede på
@@ -28,7 +28,7 @@ const priserSchema = {
   '@context': 'https://schema.org',
   '@type': 'OfferCatalog',
   name: 'Oppskalert prismodeller',
-  itemListElement: [...prismodeller, leieTilEie].map((p) => ({
+  itemListElement: [...prismodeller, leieTilEie, ...vekstProdukter].map((p) => ({
     '@type': 'Offer',
     name: p.navn,
     description: p.tagline || p.tekst,
@@ -169,23 +169,63 @@ const PriserPage = () => (
       </div>
     </section>
 
-    {/* Serviceavtale og SEO sto under sammenligningen, langt nede på siden.
-        Fra 12.11.2026 står de rett etter nettsideprisene (Aleksander: «seo og
-        pris bare på priser undersiden langt nede»). */}
-    <section id="seo-og-service" className="seksjon">
+    {/* SEO og annonser som egne avtaler, rett under nettsidepakkene
+        (6.12.2026). Kortene er de samme Modell-kortene, og under dem står
+        hva hver måned faktisk inneholder, steg for steg. Data i
+        vekstProdukter i site.js. */}
+    <section id="seo-og-annonser" className="seksjon">
       <div className="wrap">
         <div className="seksjonstopp inn">
           <p className="etikett">Etter lansering</p>
-          <h2>Drift, SEO og annonser</h2>
-          <p>Hosting og redigeringspanel er med i prisen på siden. Vil du at jeg gjør
-          endringene, jobber med søk eller tar annonsene, er dette trinnene. Ingen
+          <h2>SEO og annonser</h2>
+          <p>Når siden er ute, kan jeg sørge for at flere finner den. To avtaler du
+          kan ta hver for seg eller sammen, uten binding.</p>
+        </div>
+        <PrisRad className="lg:grid-cols-2 lg:max-w-[52rem]">
+          {vekstProdukter.map((p) => (
+            <Modell key={p.id} m={p} cta={p.cta} />
+          ))}
+        </PrisRad>
+        <p className="inn mt-6 font-body text-[0.95rem] text-room-ink max-w-[52rem]">
+          <b className="font-sans">{vekstSammen.tekst}: {vekstSammen.pris} kr/mnd</b>, {vekstSammen.spart} kr mindre
+          enn hver for seg. Oppstarten på annonsene kommer i tillegg.
+        </p>
+
+        <div className="vekst-steg">
+          {vekstProdukter.map((p) => (
+            <div key={p.id} className="inn">
+              <h3>Slik går {p.navn === 'Annonser' ? 'annonsene' : 'SEO-oppfølgingen'} for seg</h3>
+              <ol>
+                {p.steg.map(([tittel, tekst]) => (
+                  <li key={tittel}><b>{tittel}</b><span>{tekst}</span></li>
+                ))}
+              </ol>
+            </div>
+          ))}
+        </div>
+        <p className="font-body text-sm text-room-ink/70 mt-8 max-w-[52rem]">{vekstNotat}</p>
+      </div>
+    </section>
+
+    {/* Serviceavtale og SEO sto under sammenligningen, langt nede på siden.
+        Fra 12.11.2026 står de rett etter nettsideprisene (Aleksander: «seo og
+        pris bare på priser undersiden langt nede»). */}
+    <section id="seo-og-service" className="seksjon hvit">
+      <div className="wrap">
+        <div className="seksjonstopp inn">
+          <p className="etikett">Etter lansering</p>
+          <h2>Drift</h2>
+          <p>Hosting og redigeringspanel er med i prisen på siden. Vil du heller at
+          jeg gjør endringene og passer på siden, er det serviceavtalen. Ingen
           oppsigelsestid.</p>
         </div>
         {/* Samme kort som over, bare med driftsnivåenes egen knappetekst:
             «Få et gratis utkast» ville lovet et utkast av en driftsavtale. */}
         {/* Fire trinn fra 24.11.2026: to og to fra md, fire i linje fra xl. */}
-        <PrisRad className="lg:grid-cols-2 xl:grid-cols-4 lg:max-w-none">
-          {driftNivaer.map((n) => (
+        {/* SEO og annonser står i egen seksjon over fra 6.12.2026, så her
+            er bare de to første trinnene. /drift viser fortsatt alle fire. */}
+        <PrisRad className="lg:grid-cols-2 lg:max-w-[52rem]">
+          {driftNivaer.filter((n) => n.id === 'inkludert' || n.id === 'service').map((n) => (
             <Modell key={n.id} m={n} cta={n.cta ?? `Velg ${n.navn}`} />
           ))}
         </PrisRad>
