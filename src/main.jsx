@@ -41,6 +41,7 @@ const lazySide = (last) =>
 const ArbeidPage = lazySide(() => import('./pages/ArbeidPage.jsx'))
 const CasePage = lazySide(() => import('./pages/CasePage.jsx'))
 const PriserPage = lazySide(() => import('./pages/PriserPage.jsx'))
+const PakkePage = lazySide(() => import('./pages/PakkePage.jsx'))
 const MetodePage = lazySide(() => import('./pages/MetodePage.jsx'))
 const OmPage = lazySide(() => import('./pages/OmPage.jsx'))
 const KontaktPage = lazySide(() => import('./pages/KontaktPage.jsx'))
@@ -83,6 +84,7 @@ createRoot(document.getElementById('root')).render(
           <Route path="/arbeid/:slug" element={<CasePage />} />
           {/* /vårt-arbeid redirecter nå på Vercel-nivå (vercel.json), ekte 308 */}
           <Route path="/priser" element={<PriserPage />} />
+          <Route path="/priser/hvilken-pakke" element={<PakkePage />} />
           <Route path="/drift" element={<DriftPage />} />
           <Route path="/sammenlign" element={<SammenlignPage />} />
         <Route path="/vanlige-sporsmal" element={<PopulaereSokPage />} />

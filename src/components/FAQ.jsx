@@ -1,5 +1,6 @@
 import { useId, useState } from 'react';
 import { Plus } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { useReveal } from '../lib/useReveal';
 import { SeksjonTopp } from './Layout';
 import { cn } from '../lib/utils';
@@ -65,6 +66,14 @@ const FAQ = ({
                     <p className="font-body text-[0.95rem] md:text-base leading-[1.75] text-room-ink/70 pb-6 pr-4 md:pr-12 max-w-[62ch]">
                       {item.a}
                     </p>
+                    {/* Valgfri lenke videre, til siden som eier temaet. */}
+                    {item.lenke && (
+                      <p className="pb-6 -mt-3">
+                        <Link to={item.lenke.rute} className="inline-flex min-h-11 items-center font-sans font-medium text-[0.95rem] text-room-ink underline underline-offset-4 decoration-room-ink/40 hover:decoration-room-ink transition-colors">
+                          {item.lenke.tekst}
+                        </Link>
+                      </p>
+                    )}
                   </div>
                 </div>
               </div>

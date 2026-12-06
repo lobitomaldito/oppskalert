@@ -282,7 +282,12 @@ const Priser = ({ visPasserDeg = false, visAlltidMed = true, midtstilt = false }
                 </div>
               </div>
             )}
-            <p data-reveal className="font-body text-sm text-room-ink/70 mt-10 max-w-[52rem]">{prisNotat}</p>
+            <p data-reveal className="font-body text-sm text-room-ink/70 mt-10 max-w-[52rem]">
+              {prisNotat} Lurer du på hva som skiller nivåene?{' '}
+              <Link to={`${ruter.priser}/hvilken-pakke`} className="text-room-ink hover:opacity-70 transition-opacity underline underline-offset-2">
+                Svar om SEO, Google-profil og leie til eie
+              </Link>
+            </p>
           </>
         )}
 
