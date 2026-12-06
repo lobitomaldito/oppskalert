@@ -1,0 +1,45 @@
+/* Popupen «Ja takk til demo» (JaTakkPopup.jsx). Kommer inn nedenfra og tones
+   inn, 260 ms. @starting-style gir inngangen uten JS; nettlesere uten støtte
+   viser den bare uten bevegelse. */
+.ja-takk {
+  width: min(28rem, calc(100vw - 2rem));
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 1.25rem;
+  background: var(--hvit);
+  color: var(--blekk);
+  box-shadow: 0 1.5rem 3rem -1rem rgba(17, 17, 19, .35);
+}
+.ja-takk::backdrop { background: rgba(17, 17, 19, .45); }
+.ja-takk__innhold { display: grid; gap: 1rem; padding: 2rem 1.75rem 1.75rem; }
+.ja-takk__tittel { font-family: var(--displayfont); font-weight: 700; font-size: 1.5rem; line-height: 1.15; }
+.ja-takk__tekst { font-size: 1rem; line-height: 1.5; opacity: .8; }
+.ja-takk__felt {
+  width: 100%; min-height: 2.75rem; padding: .75rem 1rem;
+  border: 1px solid rgba(17, 17, 19, .25); border-radius: .75rem;
+  font-size: 1rem; background: var(--hvit); color: var(--blekk);
+}
+.ja-takk__felt:focus { outline: none; border-color: var(--blekk); }
+.ja-takk__feil { font-size: .875rem; color: #b42318; }
+.ja-takk__knapper { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.25rem; }
+.ja-takk__nei { min-height: 2.75rem; font-size: .875rem; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; background: none; border: 0; color: inherit; }
+.ja-takk__nei:hover { opacity: .7; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .ja-takk, .ja-takk::backdrop {
+    transition: opacity 260ms var(--e), transform 260ms var(--e), overlay 260ms allow-discrete, display 260ms allow-discrete;
+  }
+  .ja-takk { transform: translateY(0); }
+  @starting-style {
+    .ja-takk[open] { opacity: 0; transform: translateY(1rem); }
+    .ja-takk[open]::backdrop { opacity: 0; }
+  }
+}
+/* Redusert bevegelse: bare tonen, ingen forflytning. */
+@media (prefers-reduced-motion: reduce) {
+  .ja-takk, .ja-takk::backdrop { transition: opacity 200ms var(--e), overlay 200ms allow-discrete, display 200ms allow-discrete; }
+  @starting-style {
+    .ja-takk[open], .ja-takk[open]::backdrop { opacity: 0; }
+  }
+}

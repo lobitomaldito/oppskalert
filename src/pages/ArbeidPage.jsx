@@ -1,9 +1,11 @@
+import { useRef } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import SEO from '../components/SEO';
 import { Shell } from '../components/Layout';
 import Arbeider from '../components/Arbeider';
 import BransjeEksempler from '../components/BransjeEksempler';
 import DemoSkjema from '../components/DemoSkjema';
+import JaTakkPopup from '../components/JaTakkPopup';
 import SitatKarusell from '../components/SitatKarusell';
 import { useReveal } from '../lib/useReveal';
 import { kontakt, prosjekter } from '../lib/site';
@@ -38,9 +40,16 @@ const BRANSJE_FORST = {
   coach: ['melanie-dahl', 'katrin-brubakk', 'steinar-husby', 'cecile-moroni', 'tore-sunde-rasmussen', 'alpha-negotiations'],
 };
 
-const SvarPaMailen = ({ className = '' }) => (
+const SvarPaMailen = ({ className = '', apne }) => (
   <div className={`flex flex-wrap items-center gap-x-6 gap-y-3 ${className}`}>
-    <p className="font-sans font-bold text-lg w-full sm:w-auto">Vil du se utkastet? Svar ja på mailen, så sender jeg deg lenken.</p>
+    {apne ? (
+      <>
+        <p className="font-sans font-bold text-lg w-full sm:w-auto">Vil du se utkastet til den nye siden din?</p>
+        <button type="button" className="knapp" onClick={apne}>Ja takk <PilHoyre className="pil" /></button>
+      </>
+    ) : (
+      <p className="font-sans font-bold text-lg w-full sm:w-auto">Vil du se utkastet? Svar ja på mailen, så sender jeg deg lenken.</p>
+    )}
     <a
       href={`tel:${kontakt.tel}`}
       onClick={() => track('arbeid_cta_klikket', { knapp: 'ring', fra: 'utkast' })}
@@ -56,6 +65,10 @@ const ArbeidPage = () => {
   const [sok] = useSearchParams();
   const fraUtkast = sok.get('fra') === 'utkast';
   const forst = BRANSJE_FORST[sok.get('bransje')] ?? [];
+  // k kommer bare med fra=utkast, se JaTakkPopup.jsx.
+  const k = fraUtkast ? sok.get('k') : null;
+  const popup = useRef(null);
+  const apne = k ? () => popup.current?.apne() : undefined;
 
   return (
     <Shell>
@@ -78,13 +91,13 @@ const ArbeidPage = () => {
           <div className="wrap seksjon">
             {/* Alle prosjekter med en fangst, ikke bare de seks med case-side.
                 h2 fordi seksjonen ikke har noen egen H2 over rutenettet. */}
-            {fraUtkast && <SvarPaMailen className="mb-10" />}
+            {fraUtkast && <SvarPaMailen className="mb-10" apne={apne} />}
             <Arbeider antall={prosjekter.length} nivaa={2} reveal forst={forst} />
             {/* Handling rett under rutenettet (25.11.2026). De fleste kommer hit
                 fra lenken i purringen, og skjemaet nederst ligger bak sitatet og
                 bransjeeksemplene. Knappen hopper ned til skjemaet, telefonen er
                 for håndverkerne, som er de fleste som klikker. */}
-            {fraUtkast ? <SvarPaMailen className="mt-12" /> : (
+            {fraUtkast ? <SvarPaMailen className="mt-12" apne={apne} /> : (
             <div className="mt-12 flex flex-wrap items-center gap-x-6 gap-y-3">
               <p className="font-sans font-bold text-lg w-full sm:w-auto">Vil du ha et gratis utkast av din side?</p>
               <a href="#bestill-demo" className="knapp" onClick={() => track('arbeid_cta_klikket', { knapp: 'utkast' })}>
@@ -110,6 +123,8 @@ const ArbeidPage = () => {
       </div>
 
       {/* Begge ber om et nytt utkast. Den som kommer fra mailen har allerede ett. */}
+      {k && <JaTakkPopup ref={popup} k={k} />}
+
       {!fraUtkast && <BransjeEksempler />}
 
       {!fraUtkast && (
