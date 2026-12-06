@@ -8,7 +8,7 @@ import { ArbeidSeksjon } from '../components/Arbeider';
 import { Modell, PrisKort, PrisRad } from '../components/Priser';
 import Sitatkort from '../components/Sitatkort';
 import { track } from '../lib/analytics';
-import { lagFaqSchema, prisNotat, prismodeller, leieTilEie, driftNivaer, driftNotat, ruter, vekstProdukter, vekstSammen, vekstNotat } from '../lib/site';
+import { lagFaqSchema, prisNotat, prismodeller, leieTilEie, driftNivaer, driftNotat, ruter, vekstProdukter, vekstSammen, vekstNotat, vekstMaal } from '../lib/site';
 import { sporsmal } from '../lib/demo-innhold';
 
 /* Skjemaet bygges av nøyaktig de spørsmålene som vises lenger nede på
@@ -178,8 +178,8 @@ const PriserPage = () => (
         <div className="seksjonstopp inn">
           <p className="etikett">Etter lansering</p>
           <h2>SEO og annonser</h2>
-          <p>Når siden er ute, kan jeg sørge for at flere finner den. To avtaler du
-          kan ta hver for seg eller sammen, uten binding.</p>
+          <p>{vekstMaal} To avtaler du kan ta hver for seg eller sammen, uten
+          binding.</p>
         </div>
         <PrisRad className="lg:grid-cols-2 lg:max-w-[52rem]">
           {vekstProdukter.map((p) => (
