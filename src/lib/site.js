@@ -244,7 +244,7 @@ export const driftNivaer = [
     tagline: 'For deg som vil bli funnet på flere søk, måned for måned.',
     inkludert: [
       'Alt i serviceavtalen, pluss:',
-      'Månedlig rapport med vanlige ord: hvem som fant deg, og på hva',
+      'Månedlig rapport med vanlige ord: hvem som fant deg, og hvor mange som tok kontakt eller bestilte',
       'AI-sjekk: om ChatGPT og Google AI nevner deg',
       'En ny side eller artikkel i måneden',
       'Google Ads, med budsjettet i din egen konto',
@@ -270,6 +270,84 @@ export const driftNivaer = [
 ];
 
 export const driftNotat = 'Alle priser eks. mva. Ingen bindingstid, avslutt når du vil. Større ombygginger og nye sider avtales separat. Annonsebudsjettet betaler du selv, til Google og Meta.';
+
+/* ---------------------------------------------------------------
+   SEO OG ANNONSER på /priser (fra 6.12.2026, Aleksander: «ny priseksjon
+   og 2 produkter som tilbyr ads og SEO oppfølging»). To avtaler hver for
+   seg, med teksten om hva hver måned inneholder. Prisene er MAL.md sine:
+   SEO fra 2 990 (Google Ads med når siden er vår), Facebook og Instagram
+   2 990 i oppstart og 1 990 kr/mnd, begge 4 490. SEO-prisen og
+   sammenprisen leses fra driftNivaer, så /drift og /priser ikke kan
+   spriker. ID-ene er egne, fordi Modell bruker id i aria-controls.
+   --------------------------------------------------------------- */
+const driftPris = (id) => driftNivaer.find((n) => n.id === id).fra;
+
+export const vekstProdukter = [
+  {
+    id: 'seo-oppfolging',
+    navn: 'SEO-oppfølging',
+    merkelapp: 'Bli funnet på Google og i AI-søk',
+    fra: driftPris('seo'),
+    enhet: 'kr/mnd',
+    periode: 'omfang etter hva du vil bli funnet på, ingen binding',
+    tagline: 'Jeg jobber med søk på siden din hver måned og viser deg hva det har gitt.',
+    verdi: 'Flere finner deg når de søker etter det du gjør, der du holder til. Google-annonsene styrer jeg også, så du har én å spørre.',
+    inkludert: [
+      'Månedlig rapport med vanlige ord: hvor mange som fant deg, og hvor mange som tok kontakt eller bestilte',
+      'AI-sjekk: fem spørsmål kundene dine stiller, sendt til ChatGPT og Google AI. Ble du nevnt, og hvem ble nevnt i stedet?',
+      'En ny side eller artikkel i måneden, skrevet for det folk faktisk søker på',
+      'Retting av det rapporten finner',
+      'Google Ads satt opp og fulgt, med budsjettet i din egen konto',
+      'Serviceavtalen er med: endringer, backup og support',
+    ],
+    steg: [
+      ['Første måned', 'Jeg finner søkene som gir kunder i din bransje og ditt område, og sjekker hva Google og AI-søk ser på siden din i dag. Det er startpunktet hver rapport måles mot.'],
+      ['Hver måned', 'En ny side eller artikkel, retting av det som holder siden nede, og justering av Google-annonsene etter hva som gir henvendelser.'],
+      ['Rapporten', 'Hvor mange som fant deg, på hvilke søk, og hvor mange av dem som tok kontakt, booket eller bestilte. Og om ChatGPT og Google AI nevner deg. Skrevet så du kan lese den på to minutter.'],
+    ],
+    cta: 'Spør om SEO-oppfølging',
+    fremhevet: true,
+  },
+  {
+    id: 'annonser-meta',
+    navn: 'Annonser',
+    merkelapp: 'Henvendelser fra Facebook og Instagram',
+    fra: '1 990',
+    fast: true,
+    enhet: 'kr/mnd',
+    periode: 'oppstart 2 990 kr, ingen binding',
+    tagline: 'Jeg lager, kjører og justerer annonsene. Du svarer på henvendelsene.',
+    verdi: 'Folk i området ditt ser tilbudet ditt fra første uke, mens søkene bygger seg opp.',
+    inkludert: [
+      'Oppstart: annonsekonto i ditt navn, plan for hvilke tjenester og steder vi annonserer for, og de første annonsene',
+      'Nye annonser hver måned, så de samme folkene ikke ser den samme annonsen igjen og igjen',
+      'Det som ikke gir henvendelser, slås av underveis',
+      'Kort rapport hver måned: hva annonsene kostet, og hvor mange som tok kontakt, booket eller bestilte',
+      'Fast pris, aldri prosent av annonsebudsjettet',
+    ],
+    steg: [
+      ['Oppstart', 'Jeg lager annonsekontoen i ditt navn, bestemmer sammen med deg hvilke tjenester og steder vi annonserer for, og lager de første annonsene. Kontoen er din, også om du slutter.'],
+      ['Hver måned', 'Nye annonser, og pengene flyttes til det som gir henvendelser. Hvor mye du bruker på annonsene, bestemmer du selv.'],
+      ['Rapporten', 'Hva annonsene kostet, hvor mange som tok kontakt, booket eller bestilte, hva hver henvendelse kostet, og hva jeg endrer neste måned.'],
+    ],
+    cta: 'Spør om annonser',
+    fremhevet: false,
+  },
+];
+
+/* Målet med de løpende avtalene, i én setning (Aleksander 6.12.2026:
+   «videre vekst må fortelle resultater, hva målet er, økt trafikk og
+   flere bookinger eller bestillinger»). Brukt i vekstpanelet på forsiden
+   og i SEO og annonser på /priser. Ingen tall her før de er målt. */
+export const vekstMaal = 'Målet er flere besøk fra Google og flere bookinger og bestillinger. Hver måned ser du tallene: hvor mange som fant deg, og hvor mange som tok kontakt, booket eller bestilte.';
+
+export const vekstSammen = {
+  pris: driftPris('annonser'),
+  tekst: 'Begge sammen',
+  spart: '490',
+};
+
+export const vekstNotat = 'Alle priser eks. mva. Ingen bindingstid, avslutt når du vil. Annonsebudsjettet betaler du selv, direkte til Google og Meta med ditt eget kort, så du ser hver krone i din egen konto. På sider for helse og terapi bruker jeg ikke Metas sporingskode: der måler jeg klikk på bestillingsknappen i stedet.';
 
 /* Priskalkulatoren er fjernet 30. september 2026. Den regnet pris av
    sidetall, fem tillegg og hastepåslag, og hver variabel måtte legge noe

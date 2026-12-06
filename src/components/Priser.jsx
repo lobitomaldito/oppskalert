@@ -4,7 +4,7 @@ import { ArrowRight, Check, ChevronDown } from 'lucide-react';
 import { useReveal } from '../lib/useReveal';
 import { SeksjonTopp } from './Layout';
 import { cn } from '../lib/utils';
-import { alltidMed, driftNivaer, prisNotat, prismodeller, ruter } from '../lib/site';
+import { alltidMed, driftNivaer, prisNotat, prismodeller, ruter, vekstMaal } from '../lib/site';
 
 const seo = driftNivaer.find((n) => n.id === 'seo');
 import { track } from '../lib/analytics';
@@ -261,8 +261,10 @@ const Priser = ({ visPasserDeg = false, visAlltidMed = true, midtstilt = false }
               <div data-reveal className="vekstpanel farge-bla">
                 <div>
                   <p className="etikett">Løpende avtale</p>
-                  <h3>Videre vekst, måned for måned</h3>
-                  <p>{seo.tagline}</p>
+                  <h3>Videre vekst: flere besøk, flere bestillinger</h3>
+                  {/* Målet og resultatene, ikke bare hva som gjøres
+                      (6.12.2026). Teksten står i vekstMaal i site.js. */}
+                  <p>{vekstMaal}</p>
                 </div>
                 <ul>
                   {seo.inkludert.slice(1).map((f) => (
