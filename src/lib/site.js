@@ -646,9 +646,8 @@ export const landingsSporsmal = {
       a: 'Søkeordsjekken er det første jeg gjør. Jeg finner hva kundene dine skriver i Google når de leter etter det du tilbyr, med søkevolum for bransjen og stedet ditt, og ser hvilke sider som ligger øverst på de søkene i dag. Så skriver jeg tekstene på siden om etter det: hver side får ett søk den skal svare på, med egen tittel, beskrivelse og overskrifter, og svaret står først, slik Google og AI-søk henter det ut. Du leser og godkjenner tekstene før siden går ut. Søkeordsjekken og tekstene gjøres én gang, mens siden bygges.',
     },
     {
-      /* TODO(Aleksander): hva Google-profilen innebærer i hvert nivå er ikke
-         avgjort. Teksten under er ordlyden fra følgemailen til leaden
-         6.12.2026. Bekreft eller rett før PR-en markeres klar. */
+      /* Bekreftet av Aleksander 6.12.2026: krav på profilen og retting av
+         adressen i alle nivåer, løpende arbeid med profilen i Oppskaler. */
       q: 'Er optimalisering av Google-bedriftsprofilen med?',
       a: 'Uansett nivå hjelper jeg deg å gjøre krav på profilen og rette adressen og opplysningene der. Løpende arbeid med profilen er med i Oppskaler. Google-omtalene dine legges inn på nettsiden i alle tre nivåene.',
       lenke: { tekst: 'Hva Google-bedriftsprofilen er, og hvordan den settes opp', rute: '/vanlige-sporsmal/google-bedriftsprofil' },
