@@ -4,6 +4,10 @@ export default {
   title: "Teknisk SEO: sjekkliste med forklaring for bedriftseiere",
   description: "Teknisk SEO forklart som en sjekkliste: indeksering, Core Web Vitals, mobil, HTTPS, videresendinger, sitemap, robots.txt og strukturerte data.",
   publishDate: "2026-11-12",
+  /* 07.12.2026: lenke til /blogg/seo-optimalisert-nettside. «seo nettside» 253
+     visninger, posisjon 20, 0 klikk (GSC 28 dager), og siden hadde ingen
+     interne lenker. */
+  updatedDate: "2026-12-07",
   keywords: ["teknisk seo", "teknisk seo sjekkliste"],
   hero: "/blogg/teknisk-seo.webp",
   svar: "Teknisk SEO er det som avgjør om Google kan finne, lese og lagre sidene dine, og hvor raskt de vises. De viktigste punktene er indeksering, fart målt med Core Web Vitals, mobilvisning, HTTPS, videresendinger, sitemap og robots.txt. Med Search Console og PageSpeed Insights, begge gratis fra Google, finner du de fleste feilene selv.",
@@ -16,7 +20,7 @@ export default {
 
 Teknisk SEO er alt som avgjør om Google kan finne, lese og lagre sidene dine, og hvor raskt de vises for den som søker. Tekstene bestemmer hva du blir funnet på. Det tekniske bestemmer om du kan bli funnet i det hele tatt. Lista under har de punktene jeg sjekker først på en nettside, med hva hvert av dem betyr for deg som eier bedriften.
 
-Det meste kan du sjekke selv med to gratis verktøy fra Google: Search Console og PageSpeed Insights. Det som krever endringer i koden, er en del av det jeg gjør under [søkemotoroptimalisering](/sokemotoroptimalisering).
+Det meste kan du sjekke selv med to gratis verktøy fra Google: Search Console og PageSpeed Insights. Det som krever endringer i koden, er en del av det jeg gjør under [søkemotoroptimalisering](/sokemotoroptimalisering). Skal du få laget ny side, bør du kreve [SEO på nettsiden fra start](/blogg/seo-optimalisert-nettside).
 
 ## Indeksering: er sidene med i Google?
 

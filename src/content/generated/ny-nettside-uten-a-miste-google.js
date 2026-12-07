@@ -4,6 +4,10 @@ export default {
   title: "Ny nettside uten å miste Google: slik flytter du riktig",
   description: "Slik beholder du plasseringene i Google når du får ny nettside: kartlegg gamle adresser, sett opp 301-videresendinger, test før lansering og følg opp etterpå.",
   publishDate: "2026-11-12",
+  /* 07.12.2026: lenke til /blogg/seo-optimalisert-nettside. «seo nettside» 253
+     visninger, posisjon 20, 0 klikk (GSC 28 dager), og siden hadde ingen
+     interne lenker. */
+  updatedDate: "2026-12-07",
   keywords: ["beholde seo ny nettside", "flytte nettside", "ny nettside google"],
   hero: "/blogg/ny-nettside-uten-a-miste-google.webp",
   svar: "Du beholder plasseringene i Google ved å gi hver gammel adresse en permanent videresending (301 eller 308) til siden som erstatter den, og la videresendingene stå i minst ett år. Før lansering fjerner du sperrer fra testmiljøet og sender inn et nytt nettstedskart. Etterpå følger du de samme sidene i Search Console i noen uker.",
@@ -40,7 +44,7 @@ En nettside kan se ferdig ut i nettleseren og likevel være stengt for Google. U
 
 Det er to ulike ting. Noindex ber Google holde siden utenfor søkeresultatene, mens robots.txt hindrer Google i å hente den. Google presiserer at noindex bare virker når siden ikke samtidig er blokkert i robots.txt, fordi Google må hente siden for å se regelen. Sjekk derfor begge på de sidene som skal være synlige.
 
-Sjekk også canonical-taggen, altså hvilken adresse hver side oppgir som sin foretrukne. Etter flyttingen skal den peke på den nye adressen. Prøv til slutt kontaktskjemaet og telefonlenken på den publiserte siden. Mer om det tekniske grunnlaget står i [innlegget om teknisk SEO](/blogg/teknisk-seo).
+Sjekk også canonical-taggen, altså hvilken adresse hver side oppgir som sin foretrukne. Etter flyttingen skal den peke på den nye adressen. Prøv til slutt kontaktskjemaet og telefonlenken på den publiserte siden. Mer om det tekniske grunnlaget står i [innlegget om teknisk SEO](/blogg/teknisk-seo), og kravene til selve byggingen står i [SEO på en ny nettside](/blogg/seo-optimalisert-nettside).
 
 ## Lanseringsdagen
 
