@@ -1,11 +1,10 @@
-import { useRef } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import SEO from '../components/SEO';
 import { Shell } from '../components/Layout';
 import Arbeider from '../components/Arbeider';
 import BransjeEksempler from '../components/BransjeEksempler';
 import DemoSkjema from '../components/DemoSkjema';
-import JaTakkPopup from '../components/JaTakkPopup';
+import { apneJaTakk } from '../components/JaTakkPopup';
 import SitatKarusell from '../components/SitatKarusell';
 import { useReveal } from '../lib/useReveal';
 import { kontakt, prosjekter } from '../lib/site';
@@ -65,10 +64,8 @@ const ArbeidPage = () => {
   const [sok] = useSearchParams();
   const fraUtkast = sok.get('fra') === 'utkast';
   const forst = BRANSJE_FORST[sok.get('bransje')] ?? [];
-  // k kommer bare med fra=utkast, se JaTakkPopup.jsx.
-  const k = fraUtkast ? sok.get('k') : null;
-  const popup = useRef(null);
-  const apne = k ? () => popup.current?.apne() : undefined;
+  // k kommer bare med fra=utkast. Popupen ligger i Shell, se JaTakkPopup.jsx.
+  const apne = fraUtkast && sok.get('k') ? apneJaTakk : undefined;
 
   return (
     <Shell>
@@ -123,7 +120,6 @@ const ArbeidPage = () => {
       </div>
 
       {/* Begge ber om et nytt utkast. Den som kommer fra mailen har allerede ett. */}
-      {k && <JaTakkPopup ref={popup} k={k} />}
 
       {!fraUtkast && <BransjeEksempler />}
 

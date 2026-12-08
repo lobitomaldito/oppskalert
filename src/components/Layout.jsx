@@ -9,6 +9,7 @@ import { LinkedIn, PilOpp } from './Ikon';
 import { track } from '../lib/analytics';
 import { bransjer, RUTE_BRANSJE } from '../lib/bransjer';
 import StigendeOrd from './StigendeOrd';
+import JaTakkPopup from './JaTakkPopup';
 
 /* Uten dette beholder React Router scrollposisjonen mellom ruter, så du
    lander midt på prissiden når du klikker deg dit fra bunnen av forsiden.
@@ -337,6 +338,7 @@ export const Shell = ({ children, utenBunnCta = false }) => (
     <Navbar />
     <main id="innhold" tabIndex={-1}>{children}</main>
     <Footer utenCta={utenBunnCta} />
+    <JaTakkPopup />
   </div>
 );
 
