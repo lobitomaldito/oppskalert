@@ -10,9 +10,28 @@ import './JaTakkPopup.css';
    skyrutinen bygger utkastet. Mottakeren trenger ikke gjøre noe mer.
    Native <dialog>: fokusfelle, Esc og bakgrunn følger med uten kode. */
 const API = 'https://oppskalert-ringeapp.vercel.app/api/arbeid-ja';
-const VENT_MS = 2500;
 
-const JaTakkPopup = forwardRef(({ k }, ref) => {
+/* Når popupen kommer (8.12.2026, før: etter 2,5 s). Tidligst etter MIN_MS, og da
+   bare når de har scrollet en skjermhøyde eller åpnet et eksempel, så de har sett
+   noen sider først. Etter MAKS_MS kommer den uansett. Tiden telles fra første
+   besøk i fanen, også på tvers av case-sidene, og popupen vises én gang per fane.
+   `k` og tidene ligger i sessionStorage, som tømmes når fanen lukkes. */
+const MIN_MS = 10_000;
+const MAKS_MS = 25_000;
+const K = 'ja_takk_k';
+const START = 'ja_takk_start';
+const VIST = 'ja_takk_vist';
+
+const lagret = (n) => { try { return sessionStorage.getItem(n); } catch { return null; } };
+const lagre = (n, v) => { try { sessionStorage.setItem(n, v); } catch { /* privat modus */ } };
+
+/* `k` fra adressen (/arbeid?fra=utkast&k=…) eller fra tidligere i fanen. */
+export const jaTakkK = (fraAdressen) => {
+  if (fraAdressen) lagre(K, fraAdressen);
+  return fraAdressen || lagret(K);
+};
+
+const JaTakkPopup = forwardRef(({ k, utforsket = false }, ref) => {
   const dialog = useRef(null);
   const [firma, setFirma] = useState('');
   const [status, setStatus] = useState('idle'); // idle | sender | ferdig | feil
@@ -22,14 +41,29 @@ const JaTakkPopup = forwardRef(({ k }, ref) => {
   };
   useImperativeHandle(ref, () => ({ apne }));
 
-  // Litt etter lasting, så de rekker å se at de er på riktig side først.
   useEffect(() => {
-    const t = setTimeout(() => {
-      apne();
-      track('arbeid_ja_vist');
-    }, VENT_MS);
-    return () => clearTimeout(t);
-  }, []);
+    if (lagret(VIST)) return undefined;
+    const start = Number(lagret(START)) || Date.now();
+    lagre(START, String(start));
+    let scrollet = utforsket;
+    let ferdig = false;
+    const sjekk = () => {
+      if (ferdig) return;
+      const tid = Date.now() - start;
+      if ((tid >= MIN_MS && scrollet) || tid >= MAKS_MS) {
+        ferdig = true;
+        lagre(VIST, '1');
+        apne();
+        track('arbeid_ja_vist', { sekunder: Math.round(tid / 1000), scrollet });
+      }
+    };
+    const onScroll = () => {
+      if (!scrollet && window.scrollY > window.innerHeight) { scrollet = true; sjekk(); }
+    };
+    const t = setInterval(sjekk, 1000);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => { clearInterval(t); window.removeEventListener('scroll', onScroll); };
+  }, [utforsket]);
 
   const send = async (e) => {
     e.preventDefault();
