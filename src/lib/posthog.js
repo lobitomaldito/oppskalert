@@ -15,9 +15,16 @@ const erPrerender = typeof window !== 'undefined' && window.__PRERENDER__ === tr
 let instans = null;
 let lofte = null;
 
+// Etter last, men senest 2 s etter at skriptet kjørte (8.12.2026). Å vente på
+// load alene startet PostHog etter 20 s på /arbeid på tregt mobilnett, fordi
+// load venter på alle bildene. De som sa ja i popupen innen det fikk verken
+// opptak eller hendelser.
 const nar = (fn) => {
-  if (document.readyState === 'complete') setTimeout(fn, 0);
-  else window.addEventListener('load', fn, { once: true });
+  let kjort = false;
+  const en = () => { if (!kjort) { kjort = true; fn(); } };
+  if (document.readyState === 'complete') { setTimeout(en, 0); return; }
+  window.addEventListener('load', en, { once: true });
+  setTimeout(en, 2000);
 };
 
 /** Gir PostHog-instansen når den er lastet, eller null når den ikke skal lastes. */
