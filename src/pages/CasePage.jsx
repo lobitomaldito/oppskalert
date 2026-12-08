@@ -6,7 +6,6 @@ import { caser, omtaleForCase } from '../lib/demo-innhold';
 import { prosjekter, toganger, lagBrodsmuleSchema } from '../lib/site';
 import { PilOpp } from '../components/Ikon';
 import Film from '../components/Film';
-import JaTakkPopup, { jaTakkK } from '../components/JaTakkPopup';
 
 /* Casesiden er ordrett fra studio-mal-demoen (mal3.src.html, byggCase-
    funksjonen rundt linje 1465), portet til React i stedet for innerHTML.
@@ -285,8 +284,6 @@ const CasePage = () => {
           </div>
         </section>
       </div>
-      {/* Kom de fra mailen via /arbeid, har de åpnet et eksempel: popupen kan komme her. */}
-      {jaTakkK(null) && <JaTakkPopup k={jaTakkK(null)} utforsket />}
     </Shell>
   );
 };
