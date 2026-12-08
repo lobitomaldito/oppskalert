@@ -15,12 +15,6 @@
 .ja-takk__innhold { display: grid; gap: 1rem; padding: 2rem 1.75rem 1.75rem; }
 .ja-takk__tittel { font-family: var(--displayfont); font-weight: 700; font-size: 1.5rem; line-height: 1.15; }
 .ja-takk__tekst { font-size: 1rem; line-height: 1.5; opacity: .8; }
-.ja-takk__felt {
-  width: 100%; min-height: 2.75rem; padding: .75rem 1rem;
-  border: 1px solid rgba(17, 17, 19, .25); border-radius: .75rem;
-  font-size: 1rem; background: var(--hvit); color: var(--blekk);
-}
-.ja-takk__felt:focus { outline: none; border-color: var(--blekk); }
 .ja-takk__feil { font-size: .875rem; color: #b42318; }
 .ja-takk__knapper { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.25rem; }
 .ja-takk__nei { min-height: 2.75rem; font-size: .875rem; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; background: none; border: 0; color: inherit; }

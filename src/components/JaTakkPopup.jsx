@@ -5,9 +5,10 @@ import './JaTakkPopup.css';
 
 /* «Ja takk til demo» for dem som klikket på /arbeid i kald mail (6.12.2026).
    Ringeappen legger `k` (mail-lenkens id) på adressen når klikket kom fra mailen
-   og mottakeren ikke er i salgspipen (api/track.ts der). Ett felt og én knapp:
-   firmanavnet går til ringeappen, som legger kortet i «Lage demo», og
-   skyrutinen bygger utkastet. Mottakeren trenger ikke gjøre noe mer.
+   og mottakeren ikke er i salgspipen (api/track.ts der). Én knapp: `k` sier
+   hvem det er, ringeappen legger kortet i «Lage demo», og skyrutinen bygger
+   utkastet. Mottakeren trenger ikke gjøre noe mer. Firmanavnfeltet ble fjernet
+   8.12.2026: det la til et steg uten å gi oss noe vi ikke visste.
    Native <dialog>: fokusfelle, Esc og bakgrunn følger med uten kode. */
 const API = 'https://oppskalert-ringeapp.vercel.app/api/arbeid-ja';
 /* 5 s fra 8.12.2026 (før 2,5 s). Popupen er det eneste som har gitt ja fra
@@ -19,7 +20,6 @@ const VIST = 'ja_takk_vist';
 
 const JaTakkPopup = forwardRef(({ k }, ref) => {
   const dialog = useRef(null);
-  const [firma, setFirma] = useState('');
   const [status, setStatus] = useState('idle'); // idle | sender | ferdig | feil
 
   const apne = () => {
@@ -40,13 +40,13 @@ const JaTakkPopup = forwardRef(({ k }, ref) => {
 
   const send = async (e) => {
     e.preventDefault();
-    if (status === 'sender' || firma.trim().length < 2) return;
+    if (status === 'sender') return;
     setStatus('sender');
     try {
       const r = await fetch(API, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ k, firma: firma.trim() }),
+        body: JSON.stringify({ k }),
       });
       if (!r.ok) throw new Error(String(r.status));
       track('arbeid_ja_sendt');
@@ -74,19 +74,7 @@ const JaTakkPopup = forwardRef(({ k }, ref) => {
       ) : (
         <form className="ja-takk__innhold" onSubmit={send}>
           <h2 id="ja-takk-tittel" className="ja-takk__tittel">Vil du se utkastet til den nye siden din?</h2>
-          <p className="ja-takk__tekst">Skriv firmanavnet, så sender jeg deg lenken på mail. Gratis og uforpliktende.</p>
-          <label className="skjult" htmlFor="ja-takk-firma">Firmanavn</label>
-          <input
-            id="ja-takk-firma"
-            className="ja-takk__felt"
-            placeholder="Firmanavn"
-            autoComplete="organization"
-            required
-            minLength={2}
-            maxLength={120}
-            value={firma}
-            onChange={(e) => setFirma(e.target.value)}
-          />
+          <p className="ja-takk__tekst">Trykk ja, så sender jeg deg lenken på mail. Gratis og uforpliktende.</p>
           {status === 'feil' && (
             <p className="ja-takk__feil" role="alert">Det gikk ikke å sende. Svar ja på mailen i stedet, så ordner jeg det.</p>
           )}
