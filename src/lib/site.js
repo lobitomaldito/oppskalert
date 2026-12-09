@@ -75,10 +75,12 @@ export const prisNotat = 'Alle priser er eks. mva. Du får alltid fast pris før
 
    Leie til eie er ikke et eget kort, men en betalingsmåte. Fra 26.11.2026
    har alle tre nivåene den (`mnd` på hvert kort, vist med bryteren
-   fast/månedlig): 1 350, 1 940 og fra 2 690 kr i 12 måneder, med
-   serviceavtalen inkludert. Regelen fra MAL.md: over tre år skal leie
-   koste 600 til 800 kr mer enn kjøp pluss serviceavtale (550 kr/mnd).
-   Enkel 610, Synlig 780, Oppskaler 780.
+   fast/månedlig): 990, 1 940 og fra 2 690 kr i 12 måneder. Synlig og
+   Oppskaler har serviceavtalen inkludert det første året. Regelen fra
+   MAL.md: over tre år skal leie koste 600 til 800 kr mer enn kjøp pluss
+   serviceavtale (550 kr/mnd). Synlig 780, Oppskaler 780.
+   Enkel er 990 uten serviceavtale fra 9.12.2026 (var 1 350 med):
+   hosting og redigeringspanel er med, serviceavtalen er et tillegg.
    Endres et tall her, endres MAL.md også. */
 export const prismodeller = [
   {
@@ -86,7 +88,7 @@ export const prismodeller = [
     navn: 'Enkel',
     merkelapp: 'Vis hva du gjør',
     fra: '8 990',
-    mnd: '1 350',
+    mnd: '990',
     fast: true,
     enhet: 'kr',
     periode: 'fast pris, én gang',
@@ -167,9 +169,9 @@ export const prismodeller = [
    periode er slutt. Drift og leie til eie skal aldri bære samme navn. */
 export const leieTilEie = {
   navn: 'Leie til eie',
-  fra: '1 350',
+  fra: '990',
   enhet: 'kr/mnd',
-  tekst: 'Vil du heller betale månedlig? Alle nivåene kan leies til eie: 0 kr i dag og fra 1 350 kr/mnd uten binding. Serviceavtalen er med det første året, og siden er din når tolv måneder er betalt.',
+  tekst: 'Vil du heller betale månedlig? Alle nivåene kan leies til eie: 0 kr i dag og fra 990 kr/mnd uten binding, og siden er din når tolv måneder er betalt. På Synlig og Oppskaler er serviceavtalen med det første året. På Enkel er hosting og redigeringspanel med, og serviceavtalen kan legges til for 550 kr/mnd.',
 };
 
 export const alltidMed = [
@@ -455,7 +457,7 @@ export const stegene = [
 export const sporsmal = [
   {
     q: 'Hva koster en nettside for en liten bedrift?',
-    a: 'Alle sidene du har i dag, i nytt design, koster 8 990 kr eks. mva. Med tekstene skrevet om for Google og AI-søk koster det 15 900 kr. Oppskaler, med priskalkulator eller booking og tre måneder SEO, starter på 24 900 kr. Uansett nivå eier du alt fra dag én, du endrer tekst og bilder selv i et redigeringspanel, og hosting er med i prisen. Vil du heller betale 0 kr i dag, kan du leie siden til eie, fra 1 350 kr i måneden uten binding, og siden er din når 12 måneder er betalt. Du får alltid en fast pris før jeg begynner, og et gratis utkast først, så du ser resultatet før du betaler noe.',
+    a: 'Alle sidene du har i dag, i nytt design, koster 8 990 kr eks. mva. Med tekstene skrevet om for Google og AI-søk koster det 15 900 kr. Oppskaler, med priskalkulator eller booking og tre måneder SEO, starter på 24 900 kr. Uansett nivå eier du alt fra dag én, du endrer tekst og bilder selv i et redigeringspanel, og hosting er med i prisen. Vil du heller betale 0 kr i dag, kan du leie siden til eie, fra 990 kr i måneden uten binding, og siden er din når 12 måneder er betalt. Du får alltid en fast pris før jeg begynner, og et gratis utkast først, så du ser resultatet før du betaler noe.',
   },
   {
     q: 'Hva er et gratis utkast, og hva forplikter det meg til?',
@@ -565,7 +567,7 @@ export const prisSporsmal = [
   },
   {
     q: 'Hva er forskjellen på engangspris og driftsavtale?',
-    a: 'Det er tre ting, ikke to. Engangspris: du betaler 8 990 kr (Enkel), 15 900 kr (Synlig) eller fra 24 900 kr (Oppskaler) én gang og eier siden med en gang. Leie til eie: jeg bygger siden, du betaler fra 1 350 kr i måneden uten binding, og siden er din når 12 måneder er betalt. Serviceavtale: siden står allerede der, og jeg gjør endringene og passer på den for 550 kr i måneden, uten binding. Hosting er med i prisen på siden uansett.',
+    a: 'Det er tre ting, ikke to. Engangspris: du betaler 8 990 kr (Enkel), 15 900 kr (Synlig) eller fra 24 900 kr (Oppskaler) én gang og eier siden med en gang. Leie til eie: jeg bygger siden, du betaler fra 990 kr i måneden uten binding, og siden er din når 12 måneder er betalt. Serviceavtale: siden står allerede der, og jeg gjør endringene og passer på den for 550 kr i måneden, uten binding. Hosting er med i prisen på siden uansett.',
   },
   {
     q: 'Kommer det noe på toppen av prisen?',

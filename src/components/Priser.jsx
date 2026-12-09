@@ -30,8 +30,8 @@ import { track } from '../lib/analytics';
    har den med. */
 /* Bryteren fast/månedlig (fra 26.11.2026, Aleksander 25.11.2026).
    Fast er standard, så prisene som står i HTML-en og søkeresultatene er
-   engangsprisene. Månedlig er leie til eie: 12 måneder med serviceavtalen
-   inkludert, så er siden kundens. Tallene står som `mnd` i prismodeller.
+   engangsprisene. Månedlig er leie til eie: 12 måneder, så er siden kundens.
+   Synlig og Oppskaler har serviceavtalen med, Enkel ikke (fra 9.12.2026). Tallene står som `mnd` i prismodeller.
    To vanlige knapper med aria-pressed: lettere å treffe på mobil enn en
    radiogruppe, og de virker med Tab og Enter. */
 export const Prisbryter = ({ modus, settModus }) => (

@@ -53,7 +53,7 @@ const rader = [
   ['Du eier siden', true, true, true],
   ['Hosting og sikker forbindelse', true, true, true],
   ['Serviceavtale: endringer, backup og support', '550 kr/mnd', '550 kr/mnd', 'Med i tre måneder, så 550 kr/mnd'],
-  ['Betaling', 'Én faktura, eller 1 350 kr/mnd i 12 mnd', 'Én faktura, eller 1 940 kr/mnd i 12 mnd', 'Én faktura, eller fra 2 690 kr/mnd i 12 mnd'],
+  ['Betaling', 'Én faktura, eller 990 kr/mnd i 12 mnd', 'Én faktura, eller 1 940 kr/mnd i 12 mnd', 'Én faktura, eller fra 2 690 kr/mnd i 12 mnd'],
 ];
 
 const Celle = ({ v }) => {
