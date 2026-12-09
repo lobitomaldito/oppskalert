@@ -893,7 +893,7 @@ export const googleOmtaler = [
 export const sporsmal = [
   [
     "Hva kommer dette til å koste meg?",
-    "Alle sidene du har i dag, i nytt design, koster 8 990 kroner eks. mva. Med tekstene skrevet om for Google og AI-søk koster det 15 900. Oppskaler, med priskalkulator eller booking og tre måneder SEO, begynner på 24 900. Uansett nivå eier du alt med en gang, du endrer tekst og bilder selv i et redigeringspanel, og hosting er med i prisen. Vil du heller betale 0 kroner i dag, kan du leie siden til eie, fra 1 350 i måneden uten binding, og siden er din når 12 måneder er betalt. Du får alltid en fast pris fra meg før jeg begynner. Og du får se utkastet først, så du vet nøyaktig hva du betaler for."
+    "Alle sidene du har i dag, i nytt design, koster 8 990 kroner eks. mva. Med tekstene skrevet om for Google og AI-søk koster det 15 900. Oppskaler, med priskalkulator eller booking og tre måneder SEO, begynner på 24 900. Uansett nivå eier du alt med en gang, du endrer tekst og bilder selv i et redigeringspanel, og hosting er med i prisen. Vil du heller betale 0 kroner i dag, kan du leie siden til eie, fra 990 i måneden uten binding, og siden er din når 12 måneder er betalt. Du får alltid en fast pris fra meg før jeg begynner. Og du får se utkastet først, så du vet nøyaktig hva du betaler for."
   ],
   [
     "Hvorfor er prisen lavere enn hos andre?",
