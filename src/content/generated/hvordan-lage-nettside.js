@@ -12,13 +12,16 @@ export default {
      hele klyngen (153 visninger på «lage nettside», pos 42-62) mens artikkelen
      fikk en håndfull. FAQ-siden er slått sammen hit med 301 i vercel.json, og
      kortsvaret derfra står nå øverst her, så «hvordan lager man en nettside»
-     (pos 15) har et svar i første avsnitt. Mål igjen rundt 25. november. */
+     (pos 15) har et svar i første avsnitt. Mål igjen rundt 25. november.
+
+     7. des 2026: lenke fra steg 5 til /blogg/seo-optimalisert-nettside, som
+     hadde 253 visninger på «seo nettside» (pos 20) og ingen interne lenker. */
   title: "Lage nettside: 5 steg, selv eller med hjelp",
   description: "Slik lager du nettside i fem steg: domene, mål, tekst, bygging og måling. Pluss timene det tar selv, og når det lønner seg å sette det bort.",
   publishDate: "2026-08-13",
   keywords: ["lage nettside", "hvordan lage nettside", "lage nettside selv", "lage hjemmeside"],
   hero: "/blogg/hvordan-lage-nettside.webp",
-  updatedDate: "2026-11-26",
+  updatedDate: "2026-12-07",
   svar: "Slik lager man en nettside: sikre domenet, bestem hva siden skal få folk til å gjøre, skriv teksten, bygg den, og koble på måling. Rekkefølgen betyr mer enn verktøyet. Gjør du det selv, går det med 20 til 40 timer. Setter du det bort til meg, tar det 1 til 2 uker fra du sier ja.",
   faq: [
     { q: "Hvor lang tid tar det å lage en nettside selv?", a: "Regn med 20 til 40 timer med et enkelt byggeverktøy, når research, tekst og design er med." },
@@ -51,7 +54,7 @@ Nå velger du verktøy: et byggeverktøy som Wix eller Squarespace, WordPress, e
 
 ### 5. Koble på måling og meld siden inn til Google
 
-Legg inn Google Search Console, som viser hva folk søkte på før de fant deg, og et enkelt besøksverktøy. Begge er gratis. Send inn sitemapen i Search Console samme dag som siden går live. Kobler du på måling i etterkant, mister du tallene fra de første månedene, og det er akkurat den perioden du vil sammenligne mot senere.
+Legg inn Google Search Console, som viser hva folk søkte på før de fant deg, og et enkelt besøksverktøy. Begge er gratis. Send inn sitemapen i Search Console samme dag som siden går live. Kobler du på måling i etterkant, mister du tallene fra de første månedene, og det er akkurat den perioden du vil sammenligne mot senere. Resten av det som bør være på plass før lansering, står i [SEO på en ny nettside](/blogg/seo-optimalisert-nettside).
 
 ## Når gjør-det-selv faktisk er riktig valg
 
