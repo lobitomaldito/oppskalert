@@ -587,6 +587,10 @@ export const prisSporsmal = [
   },
 ];
 
+// Oppslag på id, så svarene under kan lese prisene i stedet for å gjenta dem.
+const pakke = (id) => prismodeller.find((p) => p.id === id);
+const drift = (id) => driftNivaer.find((n) => n.id === id);
+
 /* De fem søkeordsdrevne landingssidene. Fire til fem spørsmål hver, valgt
    ut fra hva folk faktisk spør om akkurat det temaet. */
 export const landingsSporsmal = {
@@ -709,6 +713,58 @@ export const landingsSporsmal = {
     {
       q: 'Kan jeg legge inn og endre produkter selv?',
       a: 'Ja. Du får lagerstyring og ordreoversikt du klarer å bruke uten opplæring. Å legge til et produkt, justere en pris eller se hva som er solgt skal du kunne gjøre selv, uten å sende meg en e-post om det.',
+    },
+  ],
+  /* /priser/hvilken-pakke (6.12.2026). Spørsmålene er de en ekte lead
+     (samtaleterapeut) stilte før hun ville velge nivå, uten navn. Siden er
+     mest en lenke i følgemailene, så den svarer fullt ut der /priser bare
+     har kortene. Prisene leses fra prismodeller og driftNivaer over, og
+     vilkårene står i tilbud/MAL.md. `lenke` vises under svaret av FAQ.jsx. */
+  pakke: [
+    {
+      q: 'Hva inngår i søkeordsanalysen og SEO-arbeidet i Synlig?',
+      a: 'Søkeordsjekken er det første jeg gjør. Jeg finner hva kundene dine skriver i Google når de leter etter det du tilbyr, med søkevolum for bransjen og stedet ditt, og ser hvilke sider som ligger øverst på de søkene i dag. Så skriver jeg tekstene på siden om etter det: hver side får ett søk den skal svare på, med egen tittel, beskrivelse og overskrifter, og svaret står først, slik Google og AI-søk henter det ut. Du leser og godkjenner tekstene før siden går ut. Søkeordsjekken og tekstene gjøres én gang, mens siden bygges.',
+    },
+    {
+      /* Bekreftet av Aleksander 6.12.2026: krav på profilen og retting av
+         adressen i alle nivåer, løpende arbeid med profilen i Oppskaler. */
+      q: 'Er optimalisering av Google-bedriftsprofilen med?',
+      a: 'Uansett nivå hjelper jeg deg å gjøre krav på profilen og rette adressen og opplysningene der. Løpende arbeid med profilen er med i Oppskaler. Google-omtalene dine legges inn på nettsiden i alle tre nivåene.',
+      lenke: { tekst: 'Hva Google-bedriftsprofilen er, og hvordan den settes opp', rute: '/vanlige-sporsmal/google-bedriftsprofil' },
+    },
+    {
+      q: 'Jobber du med teknisk tilrettelegging for søkemotorer og AI-tjenester?',
+      a: 'Ja, i alle tre nivåene. Siden leveres som ferdig tekst, så Google og AI-tjenester som ChatGPT kan lese den uten å kjøre JavaScript. Den får sidekart, egen tittel og beskrivelse per side og strukturerte data om virksomheten, og gamle adresser sendes videre til de nye, så du beholder plassene du har i Google. Search Console og Analytics settes opp, så du ser tallene selv. Forskjellen mellom nivåene ligger i tekstene: i Enkel beholder du tekstene du har, i Synlig skriver jeg dem om etter det kundene dine søker på.',
+    },
+    {
+      q: 'Kan jeg få en vurdering av hvordan jeg ligger an i Google før vi setter i gang?',
+      a: 'Ja, gratis og uten forpliktelser. Den gratis nettsidesjekken henter forsiden din slik Google og ChatGPT gjør, og gir en karakter fra A til F på noen sekunder. Vil du vite hvor du dukker opp på søkene kundene dine bruker, sjekker jeg det for deg før du bestemmer deg.',
+      lenke: { tekst: 'Gratis nettsidesjekk', rute: '/gratis-nettsidesjekk' },
+    },
+    {
+      q: 'Får alle sidene jeg har i dag nye tekster i Synlig, eller bare noen?',
+      a: 'Alle. I Synlig skriver jeg om tekstene på forsiden og på alle undersidene du har i dag. Antallet sider endrer ikke prisen. Nye sider som skal lages etter at siden er levert, avtaler vi pris på for seg.',
+    },
+    {
+      q: 'Hva er forskjellen på SEO i Synlig og de tre månedene i Oppskaler?',
+      a: `Synlig er arbeidet som gjøres én gang, mens siden bygges: søkeordsjekken og de nye tekstene. Oppskaler har det samme, og i tillegg tre måneder med SEO etter at siden er ute: en rapport hver måned med vanlige ord om hvem som fant deg og på hvilke søk, en sjekk av om ChatGPT og Google AI nevner deg, én ny side eller artikkel i måneden, og retting av det rapporten finner. Etter de tre månedene velger du selv: SEO-avtalen fra ${drift('seo').fra} kr i måneden, serviceavtalen til ${drift('service').fra} kr, eller ingen av dem.`,
+    },
+    {
+      q: 'Er sikkerhetsoppdateringer, backup og vedlikehold med i hostingen?',
+      a: `Hosting, sikker forbindelse (SSL) og retting av feil fra min side er med i prisen på alle nivåer. Siden er håndkodet uten WordPress, så det finnes ingen plugins som må holdes oppdatert. Sikkerhets- og programvareoppdateringer, backup og endringene du ber om ligger i serviceavtalen til ${drift('service').fra} kr i måneden, uten binding. Velger du leie til eie, er serviceavtalen med de første tolv månedene.`,
+    },
+    {
+      q: 'Eier jeg siden, tekstene og innholdet når den er ferdig?',
+      a: 'Ja. Med engangspris eier du siden med en gang, og domenet står i ditt navn. Med leie til eie er tekstene, bildene og domenet dine hele veien, og siden blir din når tolv måneder er betalt.',
+      lenke: { tekst: 'Hva eierskap betyr i praksis', rute: '/vanlige-sporsmal/eier-jeg-nettsiden-selv' },
+    },
+    {
+      q: 'Er leie til eie eks. mva., og hva skjer om jeg vil avslutte før tolv måneder?',
+      a: `Ja, alle priser er eks. mva, også månedsprisene: ${pakke('enkel').mnd} kr for Enkel, ${pakke('medium').mnd} kr for Synlig og fra ${pakke('komplett').mnd} kr for Oppskaler, uten binding. Sier du opp før tolv måneder er betalt, gjør vi opp resten av byggesummen og siden blir din, eller siden tas ned når den betalte perioden er slutt. Tekstene, bildene og domenet er dine uansett.`,
+    },
+    {
+      q: 'Hvilket nivå passer hvis investeringen skal stå i forhold til hvor mye jeg jobber?',
+      a: `Det kommer an på hvor mange nye kunder du vil ha fra nettet. Har du nok å gjøre og vil ha en ryddig side folk finner fram på, holder Enkel til ${pakke('enkel').fra} kr. Vil du ha flere henvendelser fra folk som søker på det du gjør, er Synlig til ${pakke('medium').fra} kr riktig, fordi tekstene er det Google og AI-søk leser. Oppskaler passer når du har plass til flere kunder og vil se hver måned hva siden gir. Vil du spre kostnaden, kan alle nivåene leies til eie fra ${pakke('enkel').mnd} kr i måneden.`,
     },
   ],
 };
