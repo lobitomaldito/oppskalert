@@ -155,8 +155,8 @@ const DriftPage = () => (
         selger hosting, men rangerte ikke på ordet fordi det ikke sto
         noe sted. Se SEO.md punkt 12. */}
     <SEO
-      title="Webhosting og drift av nettside"
-      description="Hosting er med i prisen på alle nettsider jeg bygger. Serviceavtale fra 550 kr/mnd, SEO fra 2 990 og SEO med annonser fra 4 490. Ingen bindingstid."
+      title="Drift av nettside og webhosting fra 550 kr/mnd"
+      description="Hosting er med i prisen på alle nettsider jeg bygger. Serviceavtale fra 550 kr/mnd, SEO fra 2 990 og SEO med annonser fra 4 490. Ingen binding."
       keywords={['webhosting', 'drift av nettside', 'support nettside abonnement', 'vedlikehold nettside']}
       canonical="https://oppskalert.no/drift"
       jsonLd={[driftSchema, lagFaqSchema(driftFaq)]}

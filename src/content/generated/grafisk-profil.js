@@ -1,9 +1,10 @@
 export default {
   slug: "grafisk-profil",
   klynge: "design",
-  title: "Grafisk profil: hva den består av, og hvorfor helhet gir tillit",
-  description: "Hva en grafisk profil består av, hva en liten bedrift faktisk trenger, og hvorfor det samme uttrykket overalt gjør at kundene stoler mer på deg.",
+  title: "Grafisk profil: hva en liten bedrift trenger",
+  description: "Logo, farger, skrifter og bildestil: hva en grafisk profil består av, hva en liten bedrift trenger, og hvordan profilen brukes på nettsiden.",
   publishDate: "2026-11-12",
+  updatedDate: "2026-12-11",
   keywords: ["grafisk profil", "grafisk profil liten bedrift", "hva er en grafisk profil"],
   hero: "/blogg/grafisk-profil.webp",
   svar: "En grafisk profil er reglene for hvordan bedriften ser ut: logo med varianter, et lite sett farger, én eller to skrifter, en bildestil og en tone. For en liten bedrift holder det med noen få sider som sier hvordan hver del brukes, så nettside, Google-profil, visittkort og bil ser ut som samme bedrift.",
