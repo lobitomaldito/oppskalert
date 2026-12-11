@@ -372,21 +372,21 @@ const homeSchema = {
   url: 'https://oppskalert.no',
   telephone: kontakt.tel,
   founder: { '@type': 'Person', name: kontakt.navn, url: 'https://oppskalert.no/om', sameAs: [kontakt.linkedin] },
+  /* Ingen kundeadresse (Aleksander 11.12.2026): Oppskalert tar ikke imot
+     kunder noe sted, så gateadresse og koordinater er tatt ut. Gateadressen
+     her var også en annen enn den i Google-profilen. By og land står. */
   address: {
     '@type': 'PostalAddress',
-    streetAddress: 'Ostadalsveien 66',
     addressLocality: 'Oslo',
-    postalCode: '0753',
     addressCountry: 'NO',
   },
-  geo: { '@type': 'GeoCoordinates', latitude: 59.9482, longitude: 10.6483 },
   /* areaServed og priceRange sto tidligere i en egen ProfessionalService på
      /webdesign-oslo. To URL-er som meldte seg som samme foretak på samme
      adresse delte de lokale signalene i to. Målt 24. august 2026 lå forsiden
      på 17,7 og /webdesign-oslo på 61,6 for «webdesign i oslo». Nodene er
      slått sammen her, der Google allerede rangerer foretaket.
      12.11.2026: hele landet. Viken ble oppløst i 2024, og arbeidet krever
-     verken oppmøte eller kontor i nærheten. Adressen over står. */
+     verken oppmøte eller kontor i nærheten. */
   areaServed: { '@type': 'Country', name: 'Norge' },
   priceRange: 'fra 8 990 kr',
   openingHoursSpecification: {
