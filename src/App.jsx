@@ -125,8 +125,8 @@ const Hero = () => {
           <span className="tittel-merke"><Merkeord /></span>
         </h1>
         <p data-reveal className="inn" style={{ '--d': '220ms' }}>
-          Oppskalert hjelper norske bedrifter å få flere kunder. Jeg står
-          for webdesign og hjemmeside, og sørger for at kundene finner deg
+          Oppskalert er et lite webbyrå som hjelper småbedrifter i hele Norge
+          å få flere kunder. Jeg står for webdesign og hjemmeside, og sørger for at kundene finner deg
           på Google og i AI-søk.
         </p>
         <div data-reveal className="hero-handling inn" style={{ '--d': '320ms' }}>
@@ -371,7 +371,7 @@ const homeSchema = {
   description: 'Webdesign og nye nettsider for norske bedrifter, til fast pris. Du ser et gratis utkast før du betaler.',
   url: 'https://oppskalert.no',
   telephone: kontakt.tel,
-  founder: { '@type': 'Person', name: kontakt.navn },
+  founder: { '@type': 'Person', name: kontakt.navn, url: 'https://oppskalert.no/om', sameAs: [kontakt.linkedin] },
   address: {
     '@type': 'PostalAddress',
     streetAddress: 'Ostadalsveien 66',
@@ -395,7 +395,9 @@ const homeSchema = {
     opens: '09:00',
     closes: '17:00',
   },
-  sameAs: ['https://oppskalert.no'],
+  /* Google-profilen, så AI-ene og Google knytter siden til samme foretak
+     (SEO-revisjon 11.12.2026: sameAs pekte bare på siden selv). */
+  sameAs: [vurdering.url],
 };
 
 /* Fargene til ClickSpark. Lerretet trenger ekte fargekoder, ikke
@@ -438,7 +440,7 @@ const Home = () => (
         «hjemmeside» (322 visninger, plass 12,8) manglet. */}
     <SEO
       title="Webdesign for bedrifter, til fast pris"
-      description="Webdesign og ny hjemmeside for bedrifter i hele Norge, fast pris fra 8 990 kr. Du ser et gratis utkast før du betaler en krone."
+      description="Webbyrå for småbedrifter i hele Norge: webdesign og ny hjemmeside til fast pris fra 8 990 kr. Du ser et gratis utkast før du betaler en krone."
       keywords={['webdesign for bedrifter', 'webdesign firma', 'hjemmeside', 'hjemmeside til bedrift', 'nettside til fast pris']}
       canonical="https://oppskalert.no/"
       jsonLd={homeJsonLd}

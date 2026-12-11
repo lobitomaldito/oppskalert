@@ -1,12 +1,12 @@
 export default {
   slug: "hva-koster-nettside",
   klynge: "pris",
-  title: "Hva koster en nettside i 2027? Prisene mine",
-  description: "Hva koster en nettside i 2027? Her er de ekte prisene mine per nivå, fra ny side med tekstene du har til stor struktur, uten et vagt «fra»-tall.",
+  title: "Hva koster en nettside? Fra 8 990 kr hos meg",
+  description: "En nettside hos meg koster 8 990 kr, 15 900 kr eller fra 24 900 kr eks. mva. Hva som er med på hvert nivå, og hva siden koster etter levering.",
   publishDate: "2026-08-20",
   keywords: ["hva koster en nettside", "pris på nettside", "nettside til bedrift pris"],
   hero: "/blogg/hva-koster-nettside.webp",
-  updatedDate: "2026-11-26",
+  updatedDate: "2026-12-11",
   svar: "En nettside hos meg koster 8 990 kr for alle sidene du har i dag i nytt design, 15 900 kr med tekstene skrevet om for Google, og fra 24 900 kr med booking eller priskalkulator og tre måneder oppfølging av søkene. Alle tall er eks. mva, og du får fast pris skriftlig før jeg begynner.",
   faq: [
     { q: "Er prisene med eller uten mva?", a: "Alle prisene er eks. mva. Du får en fast pris skriftlig før jeg begynner, og den endrer seg ikke underveis." },

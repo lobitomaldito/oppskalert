@@ -1,5 +1,5 @@
 import { hentPosthog, posthogNa } from './posthog';
-import { demoClient } from './demoRequest';
+import { hentDemoClient } from './demoRequest';
 
 // Én kilde til sannhet for sporing. Alle event-kall går gjennom track()/
 // identify() her i stedet for å ringe posthog direkte, så et bytte av
@@ -23,7 +23,7 @@ const anonId = () => {
 
 async function logOwnEvent(event, properties) {
   try {
-    await demoClient.from('analytics_events').insert([
+    await (await hentDemoClient()).from('analytics_events').insert([
       {
         event,
         properties,

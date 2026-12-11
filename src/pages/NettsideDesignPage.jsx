@@ -51,8 +51,8 @@ const punkter = [
 const NettsideDesignPage = () => (
   <Shell>
     <SEO
-      title="Nettsidedesign for små bedrifter, fast pris"
-      description="Design av nettsider for norske bedrifter. Egen visuell retning, ingen maler, og struktur bygget for at besøkende faktisk skal ta kontakt. Se et ferdig utkast før du bestemmer deg."
+      title="Nettsidedesign fra 8 990 kr, se utkastet først"
+      description="Design av nettside for norske småbedrifter, fra 8 990 kr eks. mva. Egen visuell retning uten maler, og du ser et ferdig utkast før du betaler."
       keywords={['nettside design', 'design nettsider', 'webdesign', 'designe nettside']}
       canonical={CANONICAL}
       jsonLd={designSchema}

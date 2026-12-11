@@ -26,13 +26,32 @@ const STATIC_PATHS = [
   ...caser.map((c) => `/arbeid/${c.slug}`),
 ];
 
+/* Sist endret for pengesidene, ført for hånd (SEO-revisjon 11.12.2026: 64 av 116
+   adresser hadde ingen lastmod, og /nettside-design var ikke lest av Google på fire
+   uker). Endrer du en av disse sidene, sett datoen her samme dag. */
+const SIST_ENDRET = {
+  '/': '2026-12-11',
+  '/arbeid': '2026-12-08',
+  '/priser': '2026-12-11',
+  '/drift': '2026-12-11',
+  '/sokemotoroptimalisering': '2026-11-26',
+  '/webdesign-oslo': '2026-11-26',
+  '/nettside-design': '2026-12-11',
+  '/nettside-til-bedrift': '2026-11-26',
+  '/ny-nettside': '2026-11-26',
+  '/lage-nettbutikk': '2026-11-26',
+  '/metode': '2026-11-26',
+  '/om': '2026-11-23',
+  '/kontakt': '2026-11-23',
+};
+
 const escapeXml = (s) =>
   String(s).replace(/[<>&'"]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', "'": '&apos;', '"': '&quot;' }[c]));
 
 
 export default async function handler(req, res) {
   const urls = [
-    ...STATIC_PATHS.map((path) => ({ loc: `${SITE_URL}${path}`, lastmod: null })),
+    ...STATIC_PATHS.map((path) => ({ loc: `${SITE_URL}${path}`, lastmod: SIST_ENDRET[path] || null })),
     /* SEO-rutinen 26. okt 2026: lastmod var alltid publishDate. Artikkelen
        /blogg/hvordan-lage-nettside ble skrevet om 28. sep, men sitemapen sa
        fortsatt 13. aug, og GSC viste sist crawlet 14. aug. Fire uker etter

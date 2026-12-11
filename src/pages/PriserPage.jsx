@@ -106,7 +106,7 @@ const PriserPage = () => (
   <Shell>
     <SEO
       title="Pris på nettside, fast og uten overraskelser"
-      description="Pris på hjemmeside og nettside: alle sidene dine i nytt design 8 990 kr, med tekster skrevet for Google 15 900 kr, Oppskaler fra 24 900 kr. Hosting inkludert, fast pris og gratis utkast før du bestemmer deg."
+      description="Pris på nettside for småbedrifter i Norge: 8 990 kr i nytt design, 15 900 kr med tekster for Google, fra 24 900 kr. Hosting og utkast inkludert."
       keywords={['nettside pris', 'pris på hjemmeside', 'hjemmesider pris', 'priser for hjemmeside']}
       canonical="https://oppskalert.no/priser"
       jsonLd={[prisFaqSchema, priserSchema]}
@@ -120,8 +120,8 @@ const PriserPage = () => (
         <p className="etikett inn">Priser</p>
         <h1><StigendeOrd tekst="Fast pris på nettside og drift." /></h1>
         <p className="inn" style={{ '--d': '140ms' }}>
-          Du får en fast pris fra meg før jeg skriver en linje kode, og du ser utkastet
-          innen 48 timer. Prisen endrer seg ikke underveis.
+          Prisene gjelder småbedrifter i hele Norge. Du får en fast pris fra meg før jeg
+          skriver en linje kode, og du ser utkastet innen 48 timer. Prisen endrer seg ikke underveis.
         </p>
       </div>
       <figure className="sidetopp-bilde">

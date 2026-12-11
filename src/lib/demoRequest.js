@@ -1,5 +1,3 @@
-import { createClient } from '@supabase/supabase-js';
-
 // Klient for analytics_events, pinnet til "oppskalert"-prosjektet så
 // sporingen virker uavhengig av appens VITE_SUPABASE_URL. Anon-nøkkelen er
 // offentlig med vilje, og analytics_events har kun en INSERT-policy for
@@ -24,9 +22,15 @@ const DEMO_SUPABASE_ANON_KEY =
 // tvers av faner. Med flere faner åpne kolliderer de om samme lock-navn og
 // kaster en uhåndtert "Lock ... was released because another request stole
 // it"-exception, fanget opp av PostHog error tracking i produksjon.
-export const demoClient = createClient(DEMO_SUPABASE_URL, DEMO_SUPABASE_ANON_KEY, {
-  auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
-});
+//
+// Lastes først ved første hendelse (SEO-revisjon 11.12.2026): supabase-js lå i
+// bunten på hver side og trakk LCP på mobil til 4,8 s på forsiden.
+let klient = null;
+export const hentDemoClient = () =>
+  (klient ??= import('@supabase/supabase-js').then(({ createClient }) =>
+    createClient(DEMO_SUPABASE_URL, DEMO_SUPABASE_ANON_KEY, {
+      auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
+    })));
 
 /**
  * Sender skjemaet til api/demo-request.js, som skriver til Supabase med

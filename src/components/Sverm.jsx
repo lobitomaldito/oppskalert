@@ -1,6 +1,5 @@
 import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
-import { toganger } from '../lib/site';
 import { Penn, PilOpp, Sok, Telefon } from './Ikon';
 
 /* Svermen rundt overskriften i heroen (1.12.2026). Elleve ting som svever
@@ -95,7 +94,10 @@ const Sverm = () => {
   const bilde = (slug) => (
     <img
       src={`/websider/${slug}.webp`}
-      srcSet={toganger(`/websider/${slug}.webp`)}
+      /* Vist 7 til 15em bredt. Med 1x/2x hentet 3x-telefoner 1800 px-fila
+         til et bilde på 130 px (SEO-revisjon 11.12.2026, LCP 4,8 s). */
+      srcSet={`/websider/${slug}.webp 900w, /websider/${slug}@2x.webp 1800w`}
+      sizes="15em"
       alt=""
       width="900"
       height="563"
